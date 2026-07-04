@@ -27,3 +27,16 @@ Reason:
 - Existing projects often carry historical constraints.
 - The skill's goal is AI handoff enablement, not business refactoring.
 
+## DEC-0004: Separate Public Fork Productization From Conservative Existing Upgrade
+
+Use a dedicated `open-source-fork` route when a public repository is copied into a
+new project name and then rebranded, productized, or prepared as a public-facing
+project.
+
+Reason:
+
+- Conservative existing upgrades preserve README content and prefer append-only changes.
+- Public fork/productization work treats README, social preview, bilingual assets, and
+  attribution as part of the product surface.
+- A separate route prevents agents from passing baseline checks while missing the
+  open-source README mother-template contract.

@@ -1,5 +1,18 @@
 # Changelog
 
+## Unreleased
+
+### 新增
+
+- **公开仓库派生工作流** [references/workflow-open-source-fork.md](../references/workflow-open-source-fork.md)：下载/克隆/复制公开仓库到新项目名并产品化升级时，强制使用开源 README 母版、默认中文根 README、完整英文 README、顶部介绍图和双语图片资产。
+- **开源 README 校验** [scripts/check-open-source-readme.sh](../scripts/check-open-source-readme.sh)：检测 `Original README follows`、缺失 social preview、缺失 `zh-CN/en` 图片引用、英文 README 过短等问题。
+
+### 改造
+
+- `SKILL.md`：新增 `open-source-fork` 路由，避免把“公开仓库复制到新项目并产品化升级”误判为普通老项目非侵入升级。
+- `scripts/check-project-baseline.sh`：新增 `--open-source` flag，可组合 `--existing --open-source` 阻断公开 README 交付缺口。
+- `references/readme-rules.md`：明确公开 fork 不得用短前言 + `Original README follows` 代替母版重写。
+
 ## 0.3.0
 
 资产强制校验版本。修复 adaishu-site-platform 实战暴露的"scaffold 误报为初始化完成"问题。

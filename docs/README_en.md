@@ -12,7 +12,7 @@
 
 ---
 
-## What Is This?
+## 项目概述 · What Is This?
 
 `platform-project-skill` is a `SKILL.md`-format skill package for AI agents (Claude Code, Codex, Cursor, OpenClaw). It covers two workflows:
 
@@ -33,7 +33,7 @@ The agent reads `SKILL.md`, picks the right route (`new` / `existing` / `partial
 
 ---
 
-## Quick Start
+## 快速开始 · Quick Start
 
 ### Install
 
@@ -61,6 +61,8 @@ scripts/create-platform-project.sh my-platform /path/to/parent "My Platform" "�
 ```
 
 **What you get in 30 seconds:**
+
+## 目录结构 · Generated Structure
 
 ```text
 my-platform/
@@ -109,7 +111,7 @@ scripts/upgrade-existing-project.sh /path/to/existing-project --with-platform-do
 
 ---
 
-## Core Concepts
+## 核心特色 · Core Concepts
 
 ### Dual-Path Routing
 
@@ -126,11 +128,32 @@ One skill covers both workflows. The agent auto-detects the route:
 
 ![Existing project AI upgrade flow](../assets/architecture/en/existing-project-upgrade-flow.png)
 
+## 功能模块 · Modules
+
+- **New project scaffolding**: copy from the bundled `omni-platform` template, replace naming, and create a full platform baseline.
+- **Existing-project upgrade**: add AI handoff files and an upgrade report without touching business code or build tooling.
+- **Open-source fork productization**: enforce the canonical README structure, social preview, bilingual images, and attribution checks for copied public repositories.
+- **Asset validation**: register every generated README image and verify README ↔ manifest consistency.
+- **Graphify handoff**: generate or preserve `graphify-out/GRAPH_REPORT.md` for architecture navigation.
+
+## 技术栈 · Tech Stack
+
+| Layer | Technology or asset | Purpose |
+|---|---|---|
+| Skill entry | `SKILL.md` | Route selection and hard constraints |
+| References | `references/*.md` | Progressive-disclosure workflow and rule files |
+| Scripts | Bash | Inspect, create, upgrade, validate, register assets |
+| Template | `assets/templates/omni-platform/` | Offline new-project mother template |
+| Visual assets | `image_gen` outputs | README architecture, design, and flow images |
+| Validation | `verify-assets.sh` + `check-project-baseline.sh` | Enforce asset and baseline gates |
+
+## 系统架构 · Architecture
+
 ### Non-Invasive Principle
 
 The existing-project upgrade never modifies files that already exist. It only adds the AI handoff layer on top of whatever structure is already there.
 
-### Validation Gate
+## 开发与验证 · Validation Gate
 
 Every delivery must pass a gate before the agent can report completion:
 
@@ -147,6 +170,13 @@ scripts/check-project-baseline.sh /path/to/project
 
 State model: `scaffold_done → asset_done → validation_done → initialization_done`  
 The agent cannot use the word "done" until `STATE=initialization_done`.
+
+## 开发指南 · Development Guide
+
+- Add reusable procedural rules to `references/` instead of bloating `SKILL.md`.
+- Add deterministic checks to `scripts/` when a failure can be detected mechanically.
+- Preserve the non-invasive default for existing projects; use dedicated routes for public fork productization.
+- Register every generated image through `scripts/register-asset.sh`.
 
 ---
 
@@ -179,6 +209,16 @@ The agent cannot use the word "done" until `STATE=initialization_done`.
 
 Requirements: Bash 4.0+ (macOS built-in satisfies this). Optional: `image_gen` for generating final architecture diagrams.
 
+## 项目状态 · Project Status
+
+| Item | Status |
+|---|---|
+| Current version | `0.3.0` plus unreleased workflow hardening |
+| New project route | Production-usable with asset/state gates |
+| Existing project route | Conservative and non-invasive |
+| Open-source fork route | Added as an explicit route for productized public repository copies |
+| Validation | README gate, asset verification, baseline checks |
+
 ---
 
 ## FAQ
@@ -200,6 +240,14 @@ The state model is `scaffold_done → asset_done → validation_done → initial
 ## Contributing
 
 Issues and PRs are welcome! See the [main README](../README.md#参与贡献) for contribution guidelines.
+
+## 版本说明 · Version Notes
+
+| Version | Notes |
+|---|---|
+| `0.3.0` | Added asset manifest, image-generation gates, state model, and completion reporting rules |
+| `0.2.0` | Hardened template sync, existing-project upgrade, and baseline validation |
+| `0.1.0-alpha` | Initial dual workflow for new projects and existing project AI handoff |
 
 ---
 

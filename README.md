@@ -206,6 +206,9 @@ scripts/check-project-baseline.sh /path/to/project
 
 # 老项目（manifest 可缺失，降级为 WARN）
 scripts/check-project-baseline.sh --existing /path/to/project
+
+# 公开仓库派生 / 产品化 fork（强制检查中文根 README、英文对照 README、顶部图、双语图片）
+scripts/check-project-baseline.sh --existing --open-source /path/to/project
 ```
 
 ---
@@ -330,7 +333,8 @@ platform-project-skill/
 | `scripts/create-platform-project.sh <slug> <parent> [name] [cn]` | 从 omni-platform 母版创建新平台项目 |
 | `scripts/upgrade-existing-project.sh <path> [flags]` | 非侵入式升级老项目，补齐 AI 接手层 |
 | `scripts/verify-assets.sh <path>` | 校验资产注册表，检测孤儿图和缺失图 |
-| `scripts/check-project-baseline.sh [--existing] <path>` | 完整基线校验：README gate + 资产 + 目录结构 |
+| `scripts/check-open-source-readme.sh <path>` | 校验公开仓库派生 README：默认中文、完整英文版、顶部介绍图、双语图片 |
+| `scripts/check-project-baseline.sh [--existing] [--open-source] <path>` | 完整基线校验：README gate + 资产 + 目录结构；`--open-source` 会追加公开 README 母版检查 |
 | `scripts/register-asset.sh <project> <image-path>` | 注册新生成的图片到 `asset-manifest.json` |
 | `scripts/add-star-history.sh <project> <owner>/<repo>` | 首次公开发布后向中英文 README 写入真实 Star History，并用于二次提交 |
 | `scripts/sync-omni-template.sh` | 从上游同步 omni-platform 母版到最新版本 |
@@ -387,6 +391,9 @@ for f in scripts/*.sh; do bash -n "$f" && echo "ok: $f"; done
 
 # 3. 完整基线校验
 scripts/check-project-baseline.sh .
+
+# 4. 若是公开仓库派生 / 产品化 fork，追加 open-source README 校验
+scripts/check-project-baseline.sh --existing --open-source /path/to/forked-project
 ```
 
 三项全绿才算验证通过。任何 `STATE=failed` 或孤儿图警告均不允许使用"完成"措辞。

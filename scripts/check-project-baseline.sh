@@ -2,25 +2,29 @@
 set -euo pipefail
 
 # 用法:
-#   check-project-baseline.sh [--strict|--existing] <project-path>
+#   check-project-baseline.sh [--strict|--existing] [--open-source] <project-path>
 #
 # 模式:
 #   --strict   (默认) 严格模式 — node_modules/dist/.DS_Store 视为 FAIL
 #   --existing 老项目模式 — 上述视为 WARN
 
 MODE="strict"
-if [[ "${1:-}" == "--existing" ]]; then
-  MODE="existing"
-  shift
-elif [[ "${1:-}" == "--strict" ]]; then
-  MODE="strict"
-  shift
-fi
+OPEN_SOURCE=0
+while [[ $# -gt 0 ]]; do
+  case "$1" in
+    --existing) MODE="existing"; shift ;;
+    --strict) MODE="strict"; shift ;;
+    --open-source) OPEN_SOURCE=1; shift ;;
+    --) shift; break ;;
+    -*) echo "usage: check-project-baseline.sh [--strict|--existing] [--open-source] <project-path>" >&2; exit 2 ;;
+    *) break ;;
+  esac
+done
 
 PROJECT_PATH="${1:-}"
 
 if [[ -z "$PROJECT_PATH" ]]; then
-  echo "usage: check-project-baseline.sh [--strict|--existing] <project-path>" >&2
+  echo "usage: check-project-baseline.sh [--strict|--existing] [--open-source] <project-path>" >&2
   exit 2
 fi
 
@@ -234,6 +238,18 @@ else
   echo "WARN assets/asset-manifest.json 不存在，跳过资产校验"
   if [[ "$MODE" != "existing" ]]; then
     echo "FAIL strict 模式下 manifest 必须存在 (由 create-platform-project.sh 自动生成)"
+    status=1
+  fi
+fi
+
+# ---- open-source README baseline ----
+if [[ "$OPEN_SOURCE" -eq 1 ]]; then
+  echo "---- check-open-source-readme ----"
+  set +e
+  bash "$SCRIPT_DIR_LOCAL/check-open-source-readme.sh" "$PROJECT_PATH"
+  osr_status=$?
+  set -e
+  if [[ "$osr_status" -ne 0 ]]; then
     status=1
   fi
 fi

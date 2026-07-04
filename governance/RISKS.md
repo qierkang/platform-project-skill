@@ -28,6 +28,11 @@
 - `omni-platform` 是子串：若用户业务字符串恰好含该 substring，会被一并替换
 - **应对**：派生后必跑 `check-project-baseline.sh` 的残留扫描；目前长串 `omni-platform-{front,mobile,server}` 已优先匹配
 
+### R-007 公开仓库派生被误判为普通老项目升级
+- 下载/克隆公开仓库到新项目名后，如果只走 `existing`，模型容易保留原 README 并追加短说明，漏掉默认中文 README、完整英文 README、顶部 social preview 和双语图片。
+- **应对**：触发 `open-source-fork` 路由，并运行 `check-project-baseline.sh --existing --open-source <path>`。
+- **检测**：`check-open-source-readme.sh` 检测 `Original README follows`、缺失 social preview、缺失 `zh-CN/en` 图片引用和英文 README 过短。
+
 ## Closed Risks (0.2.x 已修)
 
 | ID | 描述 | 修复版本 |
@@ -38,6 +43,7 @@
 | C-104 | README ↔ 资产无双向校验，孤儿图和未登记引用都不报错 | 0.3.0 |
 | C-105 | check-baseline 输出无机读 STATE 行，模型容易"自由发挥" | 0.3.0 |
 | C-106 | workflow 无 Stop Conditions，image_gen 可被静默跳过 | 0.3.0 |
+| C-107 | 公开仓库派生只按老项目升级交付，README 母版和双语资产缺失 | Unreleased (`open-source-fork` + `check-open-source-readme.sh`) |
 
 ## Closed Risks (0.1.x 已修)
 

@@ -2,6 +2,10 @@
 
 Use this workflow when the target directory already contains a project.
 
+Do not use this route for a copied public repository that the user wants to rename,
+rebrand, productize, publish, or upgrade into a public-facing project. Use
+`references/workflow-open-source-fork.md` instead.
+
 ## Goal
 
 Add an AI collaboration and handoff layer without changing the existing project shape.
@@ -31,6 +35,8 @@ Add an AI collaboration and handoff layer without changing the existing project 
    - graphify-out
    - Docker or deployment entry
 4. Build an upgrade plan before editing. Prefer additions over rewrites.
+   - If the plan includes public README polish, project rebranding, UI productization,
+     or bilingual README images, switch to `workflow-open-source-fork.md`.
 5. Add missing AI handoff files:
    - `AGENTS.md`
    - `CLAUDE.md`

@@ -8,6 +8,7 @@
 |---|---|
 | [workflow-new-project.md](workflow-new-project.md) | 新项目 / 空目标目录 |
 | [workflow-existing-project.md](workflow-existing-project.md) | 已有代码的项目 |
+| [workflow-open-source-fork.md](workflow-open-source-fork.md) | 下载/克隆/复制公开仓库到新项目名，并要求产品化、换品牌、升级 UI、开源 README 或双语资产 |
 | [workflow-hybrid.md](workflow-hybrid.md) | 已有项目想从 omni-platform 母版重塑（基座派生） |
 
 ## State & Reporting (HARD RULE)
