@@ -16,7 +16,7 @@
   - `omni-platform-server`
 - README 中的项目名、端口、定位、模块描述
 - `.env.example` 中的项目变量与数据库名
-- Docker Compose 中的 service name、container name、volume name
+- Docker Compose 中的应用 service name、container name，以及 fallback 基础设施 profile 中的 service/volume name
 
 ## 3. 默认保留的母版能力
 
@@ -33,3 +33,9 @@
 4. 改 `.env.example` 与 `docker-compose.yml`
 5. 在 `docs/requirements/` 补真实需求
 6. 在 `assets/platform/architecture/` 补新的业务架构总图，并按子项目补 `assets/<子项目名>/...` 专属图片
+
+## 5. 基础设施派生口径
+
+- 默认先复用共享 PostgreSQL / Redis。
+- 只为当前项目创建独立 database / schema / role / Redis namespace。
+- 当前环境没有共享基础设施时，再使用 `.env.standalone.example` 和 `standalone-infra` profile 启动独立容器。

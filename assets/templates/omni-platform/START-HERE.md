@@ -31,3 +31,4 @@
 - 安装全部依赖：`pnpm install:all`
 - 构建全部子项目：`pnpm build`
 - Docker 启动：`pnpm docker:up`
+- 无共享数据库/Redis 时：`cp .env.standalone.example .env && docker compose --profile standalone-infra up -d --build`

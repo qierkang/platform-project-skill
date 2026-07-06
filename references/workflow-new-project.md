@@ -20,31 +20,33 @@ Create a new `*-platform` project that closely follows `assets/templates/omni-pl
 1. 创建：`scripts/create-platform-project.sh <slug> <parent> "<Display Name>" "<中文名>"`
 2. 校验脚本输出含 `STATE=scaffold_done`
 3. 母版占位图已被脚本删除；`assets/asset-manifest.json` 与包含 14 项（7 类 × 2 语言）的 `assets/.asset-todo.json` 已就位
+4. 基础设施默认按 [shared-infrastructure-rules.md](shared-infrastructure-rules.md) 执行：优先复用共享 PostgreSQL / Redis，只在共享服务不存在或用户明确要求隔离时启用 `standalone-infra` profile。
 
 ### B. asset（**禁止跳过**）
 
-4. 读 `assets/.asset-todo.json`，按 `image_type + locale` 逐张调用 `image_gen`：
+5. 读 `assets/.asset-todo.json`，按 `image_type + locale` 逐张调用 `image_gen`：
    - 7 类图片全部生成 `zh-CN` 与 `en` 两套，共 14 张
    - 路径统一为 `assets/<scope>/<category>/<locale>/<filename>.png`
    - `zh-CN` 只使用简体中文标签（代码标识符除外）
    - `en` 只使用英文标签
-5. 每张图落盘后立即：`scripts/register-asset.sh <project-path> <image-relative-path> [prompt-file]`
-6. 跑 `scripts/verify-assets.sh <project-path>`，必须看到 `STATE=asset_done`
+6. 每张图落盘后立即：`scripts/register-asset.sh <project-path> <image-relative-path> [prompt-file]`
+7. 跑 `scripts/verify-assets.sh <project-path>`，必须看到 `STATE=asset_done`
 
 ### C. README 引用同步
 
-7. 更新默认中文根 `README.md`、`assets/README.md` 与子项目 README，引用 `zh-CN` 图片
-8. 更新 `docs/README_en.md`，引用全部对应的 `en` 图片
+8. 更新默认中文根 `README.md`、`assets/README.md` 与子项目 README，引用 `zh-CN` 图片
+9. 更新 `docs/README_en.md`，引用全部对应的 `en` 图片
 
 ### D. validation
 
-9. `scripts/check-project-baseline.sh <project-path>` → `STATE=validation_done`
-10. `~/.claude/scripts/readme-gate.py --readme <README.md>`（根 + 三个子项目各一次）
-11. `cd <project> && docker compose config -q`
+10. `scripts/check-project-baseline.sh <project-path>` → `STATE=validation_done`
+11. `~/.claude/scripts/readme-gate.py --readme <README.md>`（根 + 三个子项目各一次）
+12. `cd <project> && docker compose config -q`
+13. `cd <project> && docker compose --profile standalone-infra config -q`
 
 ### E. report
 
-12. 按 [completion-report-template.md](completion-report-template.md) 输出最终回复
+14. 按 [completion-report-template.md](completion-report-template.md) 输出最终回复
 
 ## Stop Conditions（**任何一个触发都不能继续宣称完成**）
 

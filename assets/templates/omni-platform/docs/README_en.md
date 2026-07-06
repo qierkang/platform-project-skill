@@ -54,6 +54,14 @@ pnpm install:all
 docker compose up -d --build
 ```
 
+By default, Docker Compose starts the app services and reuses shared PostgreSQL / Redis.
+If no shared infrastructure exists, use the standalone fallback:
+
+```bash
+cp .env.standalone.example .env
+docker compose --profile standalone-infra up -d --build
+```
+
 Default endpoints:
 
 - Admin: `http://127.0.0.1:7061`
@@ -65,6 +73,7 @@ Default endpoints:
 ```bash
 pnpm build
 docker compose config -q
+docker compose --profile standalone-infra config -q
 ```
 
 ## Author

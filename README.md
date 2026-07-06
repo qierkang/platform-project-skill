@@ -88,6 +88,8 @@ scripts/upgrade-existing-project.sh /path/to/existing-project
 
 `platform-project-skill` 是一套专为 AI 编程工作流设计的项目脚手架技能包——新项目 30 秒建好完整骨架（目录 · Docker · README · AGENTS.md · CLAUDE.md · graphify 基线），老项目 60 秒补齐 AI 接手层，业务代码零修改。面向使用 Claude Code / Codex / Cursor 的开发者和团队，消除每次搭项目时的重复劳动，让 AI Agent 第一天就能高效接手任何项目。
 
+默认基础设施策略：优先复用当前环境已有 PostgreSQL / Redis。共享服务可达时只创建项目自己的 database / schema / role / namespace；只有共享基础设施不存在或用户明确要求隔离时，才启用 `standalone-infra` profile 创建独立数据库/Redis 容器。
+
 > **English summary**: `platform-project-skill` is a `SKILL.md`-format AI agent skill for Claude Code, Codex, and Cursor. It scaffolds new platform projects from the `omni-platform` template in 30 seconds (fully offline), and non-invasively adds an AI handoff layer (`AGENTS.md`, `CLAUDE.md`, `START-HERE.md`) to any existing project — without touching business code. Any agent supporting the `SKILL.md` format can invoke it directly.
 >
 > If this saves you time, a ⭐ helps others find it.
@@ -97,6 +99,7 @@ scripts/upgrade-existing-project.sh /path/to/existing-project
 - **双路径工作流**：新项目初始化（`new`）和老项目 AI 升级（`existing`）由同一个 skill 统一覆盖，路由自动识别
 - **非侵入式升级**：老项目默认只补 AI 接手层，业务代码、目录结构、技术栈一律不动
 - **母版驱动**：`assets/templates/omni-platform/` 是新项目的唯一来源，禁止从 AI 记忆重建，保证一致性
+- **共享基础设施优先**：新项目默认复用已有 PostgreSQL / Redis，只在共享服务不存在或明确要求隔离时启用独立容器 fallback
 - **可校验交付**：内置 README gate + 资产注册校验 + 基线检查，`STATE=initialization_done` 才允许报告完成
 - **脚本化自动化**：扫描、创建、升级、校验、同步全部封装为独立 Bash 脚本，可单独调用，也可组合执行
 

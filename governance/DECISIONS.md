@@ -40,3 +40,18 @@ Reason:
   attribution as part of the product surface.
 - A separate route prevents agents from passing baseline checks while missing the
   open-source README mother-template contract.
+
+## DEC-0005: Prefer Shared Infrastructure Before Standalone Containers
+
+Generated platform projects must reuse shared PostgreSQL / Redis first. The bundled
+template keeps standalone PostgreSQL / Redis only behind the `standalone-infra`
+Compose profile.
+
+Reason:
+
+- The user's local and server environments already maintain shared database/cache
+  containers.
+- Creating one database container per project scatters data, increases operational
+  cleanup cost, and makes migration harder.
+- A fallback profile still keeps projects runnable on clean machines where shared
+  infrastructure does not exist.

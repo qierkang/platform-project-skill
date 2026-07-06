@@ -11,6 +11,7 @@
     "dev:server": "pnpm --filter omni-platform-server dev",
     "build": "pnpm -r build",
     "docker:up": "docker compose up -d --build",
+    "docker:up:standalone": "cp .env.standalone.example .env && docker compose --profile standalone-infra up -d --build",
     "docker:down": "docker compose down"
   }
 }

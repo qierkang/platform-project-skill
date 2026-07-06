@@ -133,6 +133,7 @@ One skill covers both workflows. The agent auto-detects the route:
 - **New project scaffolding**: copy from the bundled `omni-platform` template, replace naming, and create a full platform baseline.
 - **Existing-project upgrade**: add AI handoff files and an upgrade report without touching business code or build tooling.
 - **Open-source fork productization**: enforce the canonical README structure, social preview, bilingual images, and attribution checks for copied public repositories.
+- **Shared infrastructure first**: generated projects reuse existing PostgreSQL / Redis by default; standalone containers are only a fallback through the `standalone-infra` profile.
 - **Asset validation**: register every generated README image and verify README ↔ manifest consistency.
 - **Graphify handoff**: generate or preserve `graphify-out/GRAPH_REPORT.md` for architecture navigation.
 

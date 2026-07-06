@@ -51,7 +51,7 @@
 - **多端拆分明确**：根目录直接拆成 `omni-platform-front / omni-platform-mobile / omni-platform-server`，避免把所有代码混成单体工程。
 - **README 作为强制入口**：按共享知识库模板生成完整成品，并保留 `START-HERE` 作为首次接手入口。
 - **资产与文档分层**：`assets/` 专门存图，`docs/` 专门存需求、设计、架构、测试、部署等文档，职责边界清晰。
-- **Docker 基线内置**：根目录预置 `docker-compose.yml`，子项目各自提供 `Dockerfile`，便于本地和开发环境统一编排。
+- **共享基础设施优先**：根目录预置 `docker-compose.yml`，默认复用共享 PostgreSQL / Redis；只有共享服务不可用时才启用独立容器 profile。
 - **适合继续二开**：当前既能做测试模板，也能继续派生真实业务平台项目。
 - **根级统一命令**：已经补齐 `pnpm doctor / install:all / build / docker:up / docker:down` 这类母版级统一入口。
 
@@ -119,13 +119,13 @@
 | 前端 | React + Vite + TypeScript | 管理后台基线 |
 | 移动端 | React + Vite + TypeScript | H5 / 移动 Web 基线 |
 | 后端 | Node.js + Fastify + TypeScript | API 服务基线 |
-| 数据层 | PostgreSQL + Redis | Docker 编排预置依赖 |
-| 基础设施 | Docker Compose | 本地和开发环境统一启动 |
+| 数据层 | PostgreSQL + Redis | 默认复用共享基础设施 |
+| 基础设施 | Docker Compose | 默认编排三端应用，fallback 才启动独立数据库/缓存 |
 | 开发工具 | pnpm workspace / tsx / TypeScript | 构建与开发工具链 |
 
 关键依赖：
 
-- `docker compose`：统一启动数据库、缓存和三端服务。
+- `docker compose`：默认启动三端应用并连接共享 PostgreSQL / Redis。
 - `README gate`：保证初始化出来的 README 不是极简空壳。
 
 ## 🏗️ 系统架构
@@ -224,12 +224,21 @@ cp .env.example .env
 | `FRONT_PORT` | 是 | 管理后台端口 |
 | `MOBILE_PORT` | 是 | 移动端端口 |
 | `POSTGRES_DB` | 是 | PostgreSQL 数据库名 |
+| `POSTGRES_HOST` | 是 | PostgreSQL 主机，默认复用共享服务 |
+| `REDIS_HOST` | 是 | Redis 主机，默认复用共享服务 |
 | `API_BASE_URL` | 是 | 前端和移动端对接的 API 地址 |
 
 ### 启动项目
 
 ```bash
 docker compose up -d --build
+```
+
+如果当前环境没有共享 PostgreSQL / Redis，再启用独立基础设施 profile：
+
+```bash
+cp .env.standalone.example .env
+docker compose --profile standalone-infra up -d --build
 ```
 
 如果只本地开发单独启动：
@@ -259,7 +268,8 @@ cd omni-platform-mobile && pnpm dev
 |---|---|
 | `pnpm doctor` | 检查 Node、pnpm、Docker、Docker Compose |
 | `pnpm install:all` | 安装全部三端依赖 |
-| `docker compose up -d --build` | 启动完整本地平台 |
+| `docker compose up -d --build` | 启动三端应用并连接共享 PostgreSQL / Redis |
+| `pnpm docker:up:standalone` | 无共享基础设施时，启动独立 PostgreSQL / Redis fallback |
 | `docker compose down` | 停止整个平台 |
 | `pnpm dev:server` | 启动服务端开发模式 |
 | `pnpm dev:front` | 启动管理后台开发模式 |
@@ -331,13 +341,23 @@ docker compose build
 
 ### Docker 部署
 
+默认复用共享 PostgreSQL / Redis：
+
 ```bash
 docker compose up -d --build
 ```
 
+无共享基础设施时再启用 fallback：
+
+```bash
+cp .env.standalone.example .env
+docker compose --profile standalone-infra up -d --build
+```
+
 ### 部署建议
 
-- 本地开发优先使用根目录 `docker-compose.yml`
+- 本地开发优先使用根目录 `docker-compose.yml` 连接共享基础设施
+- 不要为每个项目默认创建独立 PostgreSQL / Redis 容器；只有共享服务不可用或明确要求隔离时，才启用 `standalone-infra`
 - 后续真实项目上线时，可在此基础上再拆开发版与部署版 compose 文件
 - 若需要日志、构建产物、配置挂载，可在 `docker-compose.yml` 增加 `volumes` 段，并在 `.env` 中收口对应路径与端口
 

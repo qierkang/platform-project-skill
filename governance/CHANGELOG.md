@@ -4,12 +4,15 @@
 
 ### 新增
 
+- **共享基础设施优先规则** [references/shared-infrastructure-rules.md](../references/shared-infrastructure-rules.md)：新项目默认复用已有 PostgreSQL / Redis；只有共享服务不可用或明确要求隔离时，才启用独立容器 fallback。
 - **公开仓库派生工作流** [references/workflow-open-source-fork.md](../references/workflow-open-source-fork.md)：下载/克隆/复制公开仓库到新项目名并产品化升级时，强制使用开源 README 母版、默认中文根 README、完整英文 README、顶部介绍图和双语图片资产。
 - **开源 README 校验** [scripts/check-open-source-readme.sh](../scripts/check-open-source-readme.sh)：检测 `Original README follows`、缺失 social preview、缺失 `zh-CN/en` 图片引用、英文 README 过短等问题。
 
 ### 改造
 
 - `SKILL.md`：新增 `open-source-fork` 路由，避免把“公开仓库复制到新项目并产品化升级”误判为普通老项目非侵入升级。
+- `assets/templates/omni-platform/docker-compose.yml`：PostgreSQL / Redis 改为 `standalone-infra` profile，默认应用容器连接共享基础设施。
+- `assets/templates/omni-platform/.env.example`：默认改为 `127.0.0.1:5432` 与 `127.0.0.1:6379`；新增 `.env.standalone.example` 作为无共享基础设施时的 fallback。
 - `scripts/check-project-baseline.sh`：新增 `--open-source` flag，可组合 `--existing --open-source` 阻断公开 README 交付缺口。
 - `references/readme-rules.md`：明确公开 fork 不得用短前言 + `Original README follows` 代替母版重写。
 

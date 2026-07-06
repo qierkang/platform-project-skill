@@ -60,7 +60,9 @@ docs/
 
 - 根目录统一提供 `docker-compose.yml`
 - 各子项目可各自带 `Dockerfile`
-- 本地默认通过 `docker compose up -d postgres redis server front mobile` 启动
+- 默认优先复用共享 PostgreSQL / Redis 基础设施，不为单个项目启动独立数据库或缓存容器
+- 只有当前环境没有共享 PostgreSQL / Redis，或用户明确要求隔离时，才使用 `standalone-infra` profile 启动独立容器
+- 共享基础设施默认端口：PostgreSQL `127.0.0.1:5432`，Redis `127.0.0.1:6379`
 - 端口统一由根级 `.env` 管理
 
 ## 开发规则

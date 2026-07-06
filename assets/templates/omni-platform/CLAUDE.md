@@ -20,6 +20,7 @@ docs/                    需求、设计、架构、测试、部署、接口、�
 
 - 根目录 `docker-compose.yml` 负责统一编排
 - 子项目 `Dockerfile` 负责各自构建
+- 默认复用共享 PostgreSQL / Redis；仅在共享基础设施不可用或明确要求隔离时启用 `standalone-infra`
 - 本项目默认只面向 `local / dev` 场景验证
 
 ## 首次接手建议
