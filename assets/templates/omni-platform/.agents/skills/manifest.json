@@ -1,0 +1,205 @@
+{
+  "schema_version": 2,
+  "baseline": [
+    "karpathy-guidelines",
+    "frontend-development",
+    "frontend-code-review",
+    "backend-development",
+    "backend-code-review",
+    "project-verification",
+    "handoff-project-safe",
+    "ui-experience-orchestrator"
+  ],
+  "selection": {
+    "required_facts": [
+      "surface",
+      "stack",
+      "motion",
+      "phase"
+    ],
+    "routing_skills": [
+      "karpathy-guidelines",
+      "frontend-development",
+      "ui-experience-orchestrator"
+    ],
+    "surfaces": [
+      "admin",
+      "data",
+      "brand",
+      "standard",
+      "mobile"
+    ],
+    "stacks": [
+      "react",
+      "other"
+    ],
+    "motion_levels": [
+      "none",
+      "micro",
+      "rich",
+      "advanced"
+    ],
+    "phases": [
+      "plan",
+      "build",
+      "review"
+    ],
+    "primary_ui_profiles": [
+      "ui-enterprise-react",
+      "ui-data-framework-neutral",
+      "ui-visual-premium",
+      "ui-mobile-premium"
+    ],
+    "composable_profiles": [
+      "motion-gsap",
+      "motion-gsap-advanced",
+      "ui-polish"
+    ]
+  },
+  "profiles": {
+    "ui-enterprise-react": {
+      "kind": "primary-ui",
+      "description": "React management consoles and data-heavy product surfaces.",
+      "match": {
+        "surfaces": [
+          "admin",
+          "data"
+        ],
+        "stacks": [
+          "react"
+        ]
+      },
+      "skills": [
+        "frontend-development",
+        "ui-experience-orchestrator",
+        "ant-design-experience",
+        "ui-ux-pro-max-design-system",
+        "data-product-ux"
+      ],
+      "conflicts_with": [
+        "ui-visual-premium",
+        "ui-mobile-premium",
+        "ui-data-framework-neutral"
+      ]
+    },
+    "ui-visual-premium": {
+      "kind": "primary-ui",
+      "description": "Brand, marketing, showcase, and visually differentiated web surfaces.",
+      "match": {
+        "surfaces": [
+          "brand"
+        ],
+        "stacks": [
+          "react",
+          "other"
+        ]
+      },
+      "skills": [
+        "frontend-development",
+        "ui-experience-orchestrator",
+        "taste-visual-direction",
+        "ui-ux-pro-max-design-system"
+      ],
+      "conflicts_with": [
+        "ui-enterprise-react",
+        "ui-mobile-premium",
+        "ui-data-framework-neutral"
+      ]
+    },
+    "ui-mobile-premium": {
+      "kind": "primary-ui",
+      "description": "Touch-first mobile or H5 surfaces without desktop Ant Design assumptions.",
+      "match": {
+        "surfaces": [
+          "mobile"
+        ],
+        "stacks": [
+          "react",
+          "other"
+        ]
+      },
+      "skills": [
+        "frontend-development",
+        "ui-experience-orchestrator",
+        "taste-visual-direction",
+        "ui-ux-pro-max-design-system"
+      ],
+      "conflicts_with": [
+        "ui-enterprise-react",
+        "ui-visual-premium",
+        "ui-data-framework-neutral"
+      ]
+    },
+    "motion-gsap": {
+      "kind": "composable",
+      "description": "Purposeful rich motion that exceeds CSS micro-interactions.",
+      "match": {
+        "motion_levels": [
+          "rich"
+        ]
+      },
+      "skills": [
+        "frontend-development",
+        "gsap-motion"
+      ],
+      "conflicts_with": []
+    },
+    "motion-gsap-advanced": {
+      "kind": "composable",
+      "description": "Timelines, scroll-linked sequences, and advanced GSAP plugins.",
+      "match": {
+        "motion_levels": [
+          "advanced"
+        ]
+      },
+      "skills": [
+        "frontend-development",
+        "gsap-motion",
+        "gsap-motion-advanced"
+      ],
+      "conflicts_with": [
+        "motion-gsap"
+      ]
+    },
+    "ui-polish": {
+      "kind": "composable",
+      "description": "Post-implementation visual and interaction refinement.",
+      "match": {
+        "phases": [
+          "review"
+        ]
+      },
+      "skills": [
+        "frontend-code-review",
+        "impeccable-ui-polish"
+      ],
+      "conflicts_with": []
+    },
+    "ui-data-framework-neutral": {
+      "kind": "primary-ui",
+      "description": "Framework-neutral management and data-product surfaces without Ant Design assumptions.",
+      "match": {
+        "surfaces": [
+          "admin",
+          "data"
+        ],
+        "stacks": [
+          "other"
+        ]
+      },
+      "skills": [
+        "frontend-development",
+        "ui-experience-orchestrator",
+        "ui-ux-pro-max-design-system",
+        "data-product-ux"
+      ],
+      "conflicts_with": [
+        "ui-enterprise-react",
+        "ui-visual-premium",
+        "ui-mobile-premium"
+      ]
+    }
+  },
+  "vendor_lock": "../vendor-skills.lock.json",
+  "vendor_notices": "../VENDOR-NOTICES.md"
+}

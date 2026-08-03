@@ -1,0 +1,4 @@
+interface:
+  display_name: "UI UX Pro Max Design System"
+  short_description: "Turn visual direction into maintainable UI tokens and component rules"
+  default_prompt: "Use $ui-ux-pro-max-design-system to update the project design-system contract for this interface."

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Backend Development"
+  short_description: "Build and review typed Fastify APIs with safe boundaries"
+  default_prompt: "Use $backend-development to implement or review this server request with explicit contracts and validation."

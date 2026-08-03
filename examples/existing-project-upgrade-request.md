@@ -1,18 +1,35 @@
-# Existing Project Upgrade Request Example
+# 老项目升级调用示例
 
-User request:
+## 推荐：保守升级
 
 ```text
-使用 platform-project-skill 帮我升级这个老项目：/path/to/existing-project。只补 AI 接手能力，不要改业务代码。
+使用 $platform-project-skill 按 existing 路由升级这个老项目：<项目绝对路径>。
+
+先运行 inspect-project 和 upgrade-existing-project.sh --dry-run，只读分析后告诉我项目类型、缺口、计划修改文件和风险；确认属于安全补齐后再执行。
+
+目标：补齐 AGENTS.md、CLAUDE.md、START-HERE.md、AI 接手说明和升级报告。保留现有业务代码、目录结构、技术栈、构建方式、部署方式和已有 README 内容。不要重命名、搬目录、全仓格式化、删除文件、安装全局 MCP、自动索引或添加 graphify Hook。
+
+完成后运行 existing baseline 和适用的 README gate，报告新增、修改、明确未改动的内容以及未验证项。不要提交、推送或发布。
 ```
 
-Expected route:
+## 完整认知升级
 
-- Load `references/workflow-existing-project.md`
-- Load `references/non-invasive-upgrade.md`
-- Run `scripts/inspect-project.sh /path/to/existing-project`
-- Run `scripts/upgrade-existing-project.sh /path/to/existing-project --dry-run` 先看计划
-- 确认后再去掉 `--dry-run` 执行；如需视觉资产追加 `--with-assets`
-- Generate upgrade report under `docs/ai-upgrade/` (脚本会自动生成)
-- Run `scripts/check-project-baseline.sh --existing /path/to/existing-project`
+```text
+使用 $platform-project-skill 按 existing 路由升级这个老项目：<项目绝对路径>。
 
+先 inspect + dry-run，保持非侵入原则。在基础 AI 接手层之外，评估并补齐项目 README、5类项目认知图的中英文版本、图片 manifest 和人工视觉验收记录。只有确有真实页面或稳定模块边界时，才生成 front/mobile/server 的 UI 图和模块图。
+
+代码量足够且图谱有价值时，先运行 graphify doctor，再显式构建代码图谱；不要安装自动 Hook。所有最终图片使用 image_gen，逐图登记并通过 visual_acceptance_done。完成后运行适用于老项目的 baseline、README、资产和安全检查。
+
+未经确认不要改业务代码、技术栈、目录、数据库命名或部署策略，不要提交、推送或发布。
+```
+
+## 预期执行路由
+
+1. `scripts/inspect-project.sh <path>`
+2. `scripts/upgrade-existing-project.sh <path> --dry-run`
+3. 按非侵入边界执行确认后的升级
+4. 输出 `docs/ai-upgrade/report-老项目AI能力升级.md`
+5. `scripts/check-project-baseline.sh --existing <path>`
+
+如果目标是复制公开仓库后重命名、产品化或公开发布，应改走 `open-source-fork`，不要使用普通 `existing` 路由。

@@ -157,38 +157,44 @@ fi
 # 7) 创建双语资产目录
 for locale in zh-CN en; do
   mkdir -p \
+    "$TARGET_DIR/assets/platform/cognition/$locale" \
     "$TARGET_DIR/assets/platform/architecture/$locale" \
     "$TARGET_DIR/assets/platform/design/$locale" \
     "$TARGET_DIR/assets/$front_slug/design/$locale" \
     "$TARGET_DIR/assets/$front_slug/screenshots/$locale" \
     "$TARGET_DIR/assets/$mobile_slug/design/$locale" \
     "$TARGET_DIR/assets/$mobile_slug/screenshots/$locale" \
-    "$TARGET_DIR/assets/$server_slug/architecture/$locale"
+    "$TARGET_DIR/assets/$server_slug/architecture/$locale" \
+    "$TARGET_DIR/assets/$server_slug/design/$locale"
 done
 
-# 8) 生成 .asset-todo.json (7 类图片 × 2 种语言)
+# 8) 生成 .asset-todo.json（根 README 5 类认知图 × 2 语言；子项目图按需）
 cat > "$TARGET_DIR/assets/.asset-todo.json" <<EOF
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "project_slug": "${PROJECT_SLUG}",
   "created_at": "$(date -u +%FT%TZ)",
-  "todo": [
-    { "image_type": "platform-architecture",     "locale": "zh-CN", "path": "assets/platform/architecture/zh-CN/${PROJECT_SLUG}-overview.png" },
-    { "image_type": "platform-architecture",     "locale": "en",    "path": "assets/platform/architecture/en/${PROJECT_SLUG}-overview.png" },
-    { "image_type": "platform-design-baseline",  "locale": "zh-CN", "path": "assets/platform/design/zh-CN/${PROJECT_SLUG}-design-baseline.png" },
-    { "image_type": "platform-design-baseline",  "locale": "en",    "path": "assets/platform/design/en/${PROJECT_SLUG}-design-baseline.png" },
-    { "image_type": "front-ui-draft",            "locale": "zh-CN", "path": "assets/${front_slug}/design/zh-CN/front-ui-design-draft.png" },
-    { "image_type": "front-ui-draft",            "locale": "en",    "path": "assets/${front_slug}/design/en/front-ui-design-draft.png" },
-    { "image_type": "front-dashboard-concept",   "locale": "zh-CN", "path": "assets/${front_slug}/screenshots/zh-CN/front-dashboard-concept.png" },
-    { "image_type": "front-dashboard-concept",   "locale": "en",    "path": "assets/${front_slug}/screenshots/en/front-dashboard-concept.png" },
-    { "image_type": "mobile-ui-draft",           "locale": "zh-CN", "path": "assets/${mobile_slug}/design/zh-CN/mobile-ui-design-draft.png" },
-    { "image_type": "mobile-ui-draft",           "locale": "en",    "path": "assets/${mobile_slug}/design/en/mobile-ui-design-draft.png" },
-    { "image_type": "mobile-home-concept",       "locale": "zh-CN", "path": "assets/${mobile_slug}/screenshots/zh-CN/mobile-home-concept.png" },
-    { "image_type": "mobile-home-concept",       "locale": "en",    "path": "assets/${mobile_slug}/screenshots/en/mobile-home-concept.png" },
-    { "image_type": "server-architecture",       "locale": "zh-CN", "path": "assets/${server_slug}/architecture/zh-CN/server-architecture-concept.png" },
-    { "image_type": "server-architecture",       "locale": "en",    "path": "assets/${server_slug}/architecture/en/server-architecture-concept.png" }
+  "required": [
+    { "image_type": "project-hero",                         "locale": "zh-CN", "path": "assets/platform/cognition/zh-CN/${PROJECT_SLUG}-project-hero.png" },
+    { "image_type": "project-hero",                         "locale": "en",    "path": "assets/platform/cognition/en/${PROJECT_SLUG}-project-hero.png" },
+    { "image_type": "business-collaboration-flow",          "locale": "zh-CN", "path": "assets/platform/cognition/zh-CN/${PROJECT_SLUG}-business-collaboration-flow.png" },
+    { "image_type": "business-collaboration-flow",          "locale": "en",    "path": "assets/platform/cognition/en/${PROJECT_SLUG}-business-collaboration-flow.png" },
+    { "image_type": "system-architecture",                  "locale": "zh-CN", "path": "assets/platform/cognition/zh-CN/${PROJECT_SLUG}-system-architecture.png" },
+    { "image_type": "system-architecture",                  "locale": "en",    "path": "assets/platform/cognition/en/${PROJECT_SLUG}-system-architecture.png" },
+    { "image_type": "ticket-status-flow",                   "locale": "zh-CN", "path": "assets/platform/cognition/zh-CN/${PROJECT_SLUG}-ticket-status-flow.png" },
+    { "image_type": "ticket-status-flow",                   "locale": "en",    "path": "assets/platform/cognition/en/${PROJECT_SLUG}-ticket-status-flow.png" },
+    { "image_type": "deployment-integration-topology",      "locale": "zh-CN", "path": "assets/platform/cognition/zh-CN/${PROJECT_SLUG}-deployment-integration-topology.png" },
+    { "image_type": "deployment-integration-topology",      "locale": "en",    "path": "assets/platform/cognition/en/${PROJECT_SLUG}-deployment-integration-topology.png" }
   ],
-  "note": "请用 image_gen 生成 7 类 × 2 语言共 14 张图，落盘后调用 scripts/register-asset.sh 登记到 asset-manifest.json"
+  "optional": [
+    { "scope": "front",  "image_type": "ui",         "paths": { "zh-CN": "assets/${front_slug}/design/zh-CN/front-ui.png", "en": "assets/${front_slug}/design/en/front-ui.png" }, "prompt_files": { "zh-CN": "assets/prompts/subproject-image-prompt-zh-CN.md", "en": "assets/prompts/subproject-image-prompt-en.md" } },
+    { "scope": "front",  "image_type": "module-map", "paths": { "zh-CN": "assets/${front_slug}/design/zh-CN/front-module-map.png", "en": "assets/${front_slug}/design/en/front-module-map.png" }, "prompt_files": { "zh-CN": "assets/prompts/subproject-image-prompt-zh-CN.md", "en": "assets/prompts/subproject-image-prompt-en.md" } },
+    { "scope": "mobile", "image_type": "ui",         "paths": { "zh-CN": "assets/${mobile_slug}/design/zh-CN/mobile-ui.png", "en": "assets/${mobile_slug}/design/en/mobile-ui.png" }, "prompt_files": { "zh-CN": "assets/prompts/subproject-image-prompt-zh-CN.md", "en": "assets/prompts/subproject-image-prompt-en.md" } },
+    { "scope": "mobile", "image_type": "module-map", "paths": { "zh-CN": "assets/${mobile_slug}/design/zh-CN/mobile-module-map.png", "en": "assets/${mobile_slug}/design/en/mobile-module-map.png" }, "prompt_files": { "zh-CN": "assets/prompts/subproject-image-prompt-zh-CN.md", "en": "assets/prompts/subproject-image-prompt-en.md" } },
+    { "scope": "server", "image_type": "ui",         "paths": { "zh-CN": "assets/${server_slug}/design/zh-CN/server-ui.png", "en": "assets/${server_slug}/design/en/server-ui.png" }, "prompt_files": { "zh-CN": "assets/prompts/subproject-image-prompt-zh-CN.md", "en": "assets/prompts/subproject-image-prompt-en.md" } },
+    { "scope": "server", "image_type": "module-map", "paths": { "zh-CN": "assets/${server_slug}/architecture/zh-CN/server-module-map.png", "en": "assets/${server_slug}/architecture/en/server-module-map.png" }, "prompt_files": { "zh-CN": "assets/prompts/subproject-image-prompt-zh-CN.md", "en": "assets/prompts/subproject-image-prompt-en.md" } }
+  ],
+  "note": "required 的 10 张图必须由 image_gen 生成、登记并被根中英文 README 引用。optional 仅在对应子项目需要展示 UI 或模块结构时生成，生成后登记到 manifest.extra 并更新子项目 README。"
 }
 EOF
 
@@ -203,7 +209,47 @@ if [[ -f "$MANIFEST" ]]; then
   " "$MANIFEST"
 fi
 
-# 10) 输出结果（明确 STATE）
+# 10) 创建可机读的图片人工验收记录（初始均为 pending）
+python3 - "$MANIFEST" "$TARGET_DIR/assets/visual-acceptance.json" <<'PY'
+import json
+import sys
+from pathlib import Path
+
+manifest_path = Path(sys.argv[1])
+output_path = Path(sys.argv[2])
+manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+checks = {
+    "content_accuracy": "pending",
+    "text_readability": "pending",
+    "locale_consistency": "pending",
+    "relationship_accuracy": "pending",
+    "visual_consistency": "pending",
+    "privacy_security": "pending",
+    "readme_rendering": "pending",
+}
+entries = []
+for item in manifest.get("required", []):
+    entries.append({
+        "image_type": item.get("image_type"),
+        "locale": item.get("locale"),
+        "scope": "root",
+        "path": item.get("path"),
+        "sha256": None,
+        "result": "pending",
+        "checks": checks.copy(),
+        "reviewer": None,
+        "reviewed_at": None,
+        "notes": "",
+    })
+output_path.write_text(json.dumps({
+    "schema_version": 1,
+    "project_slug": manifest.get("project_slug"),
+    "updated_at": None,
+    "entries": entries,
+}, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+PY
+
+# 11) 输出结果（明确 STATE）
 cat <<EOF
 STATE=scaffold_done
 CREATED=$TARGET_DIR
@@ -217,11 +263,20 @@ DB_NAME=$SLUG_UNDERSCORE
 
 ASSET_TODO=$TARGET_DIR/assets/.asset-todo.json
 ASSET_MANIFEST=$TARGET_DIR/assets/asset-manifest.json
+VISUAL_ACCEPTANCE=$TARGET_DIR/assets/visual-acceptance.json
+CODEBASE_MEMORY=optional_project_local_not_installed
 
-WARN scaffold 完成 ≠ 初始化完成。还差 2 步:
-  1) 对 .asset-todo.json 列出的 14 张双语图运行 image_gen 生成；落盘后用 register-asset.sh 登记
-  2) 跑 verify-assets.sh + check-project-baseline.sh + readme-gate.py + docker compose config -q
+WARN scaffold 完成 ≠ 初始化完成。还差 4 步:
+  1) 跑项目内 Agent baseline、Profile 和前端体验契约校验，确认路由与门禁可用
+  2) 对 .asset-todo.json.required 的 10 张双语项目认知图运行 image_gen；落盘后用 register-asset.sh 登记
+  3) 按 docs/testing/checklist-图片人工验收.md 逐图验收并用 record-visual-acceptance.py 留证
+  4) 跑 Skill 的 validate-platform-project.sh，统一完成 Agent、体验契约、资产、结构、README 与双 Compose 校验
 
-NEXT_GENERATE=for each todo: image_gen → bash "$SKILL_ROOT/scripts/register-asset.sh" "$TARGET_DIR" <image-path> [prompt]
-NEXT_VERIFY=bash "$SKILL_ROOT/scripts/verify-assets.sh" "$TARGET_DIR" && bash "$SKILL_ROOT/scripts/check-project-baseline.sh" "$TARGET_DIR"
+NEXT_AGENT_VERIFY=bash "$TARGET_DIR/scripts/util-verify-agent-skills.sh" --baseline && bash "$TARGET_DIR/scripts/util-verify-agent-skills.sh" --profiles
+NEXT_UI_PROFILE=bash "$TARGET_DIR/scripts/util-select-agent-profiles.sh" --surface data --stack react --motion micro --phase plan
+NEXT_FRONTEND_EXPERIENCE=bash "$TARGET_DIR/scripts/util-verify-frontend-experience.sh" --contract
+NEXT_CODEBASE_MEMORY=after explicit approval, install a verified binary under "$TARGET_DIR/.local-tools/codebase-memory-mcp/bin/" and run docs/scripts/util-codebase-memory.sh doctor
+NEXT_GENERATE=for each assets/.asset-todo.json.required item: image_gen → bash "$SKILL_ROOT/scripts/register-asset.sh" "$TARGET_DIR" <image-path> [prompt]
+NEXT_VISUAL_ACCEPTANCE=python3 "$SKILL_ROOT/scripts/record-visual-acceptance.py" "$TARGET_DIR" <image-path> --reviewer <name> --result pass
+NEXT_VERIFY=bash "$SKILL_ROOT/scripts/validate-platform-project.sh" "$TARGET_DIR"
 EOF

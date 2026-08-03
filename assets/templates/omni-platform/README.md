@@ -23,18 +23,22 @@
 
 ---
 
-## 🗺️ 架构图
+## 🧭 项目认知图
 
-先看平台整体分层，再进入前端、移动端、服务端和 Docker 编排细节。
+根 README 固定提供5类项目认知图，分别回答“项目是什么、业务怎么协同、系统怎么组成、核心对象怎么流转、系统怎么部署集成”。
 
-![项目架构图](./assets/platform/architecture/zh-CN/omni-platform-overview.png)
+![项目头图](./assets/platform/cognition/zh-CN/omni-platform-project-hero.png)
 
-- 图资产目录：`./assets/platform/architecture/`
-- 本次架构图提示词留档：`./assets/prompts/architecture-image-prompt-zh-CN.md`
+![业务协同流程图](./assets/platform/cognition/zh-CN/omni-platform-business-collaboration-flow.png)
 
-![平台设计基线图](./assets/platform/design/zh-CN/omni-platform-design-baseline.png)
+![系统架构图](./assets/platform/cognition/zh-CN/omni-platform-system-architecture.png)
 
-- 设计基线图目录：`./assets/platform/design/`
+![工单状态流转图](./assets/platform/cognition/zh-CN/omni-platform-ticket-status-flow.png)
+
+![部署与集成拓扑图](./assets/platform/cognition/zh-CN/omni-platform-deployment-integration-topology.png)
+
+- 必需资产目录：`./assets/platform/cognition/zh-CN/`
+- 提示词留档：`./assets/prompts/project-cognition-image-prompt-zh-CN.md`
 
 ## 📋 项目概述
 
@@ -54,6 +58,53 @@
 - **共享基础设施优先**：根目录预置 `docker-compose.yml`，默认复用共享 PostgreSQL / Redis；只有共享服务不可用时才启用独立容器 profile。
 - **适合继续二开**：当前既能做测试模板，也能继续派生真实业务平台项目。
 - **根级统一命令**：已经补齐 `pnpm doctor / install:all / build / docker:up / docker:down` 这类母版级统一入口。
+- **高级 UI Profile**：按页面类型确定性选择 Ant Design、Taste、UI UX Pro Max、数据产品 UX、GSAP 和安全精修能力，不把全部规则同时触发。
+- **体验证据门禁**：真实页面交付必须覆盖桌面/移动、数据状态、键盘焦点、减少动效、布局稳定和动效清理。
+
+## 🤖 内置 AI 开发与高级 UI/UX 能力
+
+本项目不是只有目录骨架。初始化时已经注入8个基础 Skill、7类动态 UI Profile、外部来源锁和前端体验验收契约。Agent 会先判断页面类型、技术栈、动效等级和开发阶段，再加载最小且兼容的能力组合。
+
+基础 Skill 覆盖 karpathy-guidelines、前端开发与审查、后端开发与审查、项目验证、安全 Handoff 和 UI Experience Orchestrator；专项设计、数据与动效能力只在对应 Profile 中加载。
+
+### 动态 Profile
+
+| 页面场景 | 默认 Profile | 主要能力 |
+|---|---|---|
+| React 管理端、数据工作台 | ui-enterprise-react | Ant Design、设计系统、Data Product UX |
+| 非 React 数据界面 | ui-data-framework-neutral | 框架中立设计系统与数据体验 |
+| 官网、品牌、展示页面 | ui-visual-premium | Taste 视觉方向、UI UX Pro Max |
+| H5、移动 Web | ui-mobile-premium | 移动优先布局、触控和响应式 |
+| 丰富动效 | motion-gsap | GSAP 生命周期、性能和减少动效 |
+| 时间线与滚动联动 | motion-gsap-advanced | Timeline、ScrollTrigger 和高级动效 |
+| 页面完成后的精修 | ui-polish | Impeccable 安全审查与精修 |
+
+none/micro 动效默认使用 CSS；rich/advanced 才使用 GSAP。Ant Design 只用于 React 企业端，不会强制进入移动端或其他框架。
+
+### 能力来源
+
+| 能力 | GitHub 地址 | 项目内用途 |
+|---|---|---|
+| Ant Design | [github.com/ant-design/ant-design](https://github.com/ant-design/ant-design) | React 企业端组件与主题 |
+| GSAP Skills | [github.com/greensock/gsap-skills](https://github.com/greensock/gsap-skills) | 高质量动效、React 清理和性能 |
+| Taste Skill | [github.com/Leonxlnx/taste-skill](https://github.com/Leonxlnx/taste-skill) | 高级视觉方向与反模板化 |
+| UI UX Pro Max | [github.com/nextlevelbuilder/ui-ux-pro-max-skill](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) | Token、组件状态和设计系统 |
+| Impeccable | [github.com/pbakaus/impeccable](https://github.com/pbakaus/impeccable) | 页面实现后的安全精修 |
+| Handoff | [github.com/mattpocock/skills/tree/main/skills/productivity/handoff](https://github.com/mattpocock/skills/tree/main/skills/productivity/handoff) | docs/handoffs 下的阶段交接 |
+
+这些能力是经过审查的项目级安全适配，不会自动运行上游安装器、Hook、全局 MCP 或修改用户配置。来源 commit、许可证、本地 SHA256 和第三方声明分别记录在 .agents/vendor-skills.lock.json 与 .agents/VENDOR-NOTICES.md。
+
+### 使用方式
+
+页面开发前先选择 Profile：
+
+    bash scripts/util-select-agent-profiles.sh --surface data --stack react --motion micro --phase plan
+
+实际 UI 完成后必须填写 docs/testing/frontend-experience.json，并运行：
+
+    pnpm verify:frontend-experience
+
+只有真实构建、桌面/移动浏览器证据、完整状态、键盘焦点、响应式、减少动效、数据语义和动效清理全部通过，才能得到 STATE=frontend_experience_done。
 
 ## 👀 在线演示 / 效果预览
 
@@ -62,17 +113,11 @@
 - API 文档：`预留为 http://127.0.0.1:7060/docs`
 - 视频演示：`未配置`
 
-### 截图预览
+### 子项目视觉资产
 
-![项目架构图](./assets/platform/architecture/zh-CN/omni-platform-overview.png)
-![平台设计基线图](./assets/platform/design/zh-CN/omni-platform-design-baseline.png)
-![管理端 UI 设计稿](./assets/omni-platform-front/design/zh-CN/front-ui-design-draft.png)
-![移动端 UI 设计稿](./assets/omni-platform-mobile/design/zh-CN/mobile-ui-design-draft.png)
-
-- 平台设计基线图已落到 `./assets/platform/design/zh-CN/omni-platform-design-baseline.png`
-- 管理端 UI 设计稿已落到 `./assets/omni-platform-front/design/zh-CN/front-ui-design-draft.png`
-- 移动端 UI 设计稿已落到 `./assets/omni-platform-mobile/design/zh-CN/mobile-ui-design-draft.png`
-- 真实业务派生后，建议继续补业务首页图、核心流程图和关键页面状态图
+- 根 README 的10张双语认知图是初始化必需项。
+- 管理端、移动端和服务端的 UI 图、模块图属于按需项；只有对应子项目出现真实页面或稳定模块边界时才生成。
+- 按需图生成后必须登记到 `asset-manifest.json` 的 `extra`，再由对应子项目 README 直接引用。
 
 ## 🚦 项目状态
 
@@ -176,6 +221,10 @@
 ├── docker-compose.yml
 ├── README.md
 ├── AGENTS.md
+├── .agents/
+│   ├── skills/                 # 8个 baseline + 动态 UI Skills
+│   ├── vendor-skills.lock.json # 固定来源、许可证和本地 checksum
+│   └── VENDOR-NOTICES.md
 └── CLAUDE.md
 ```
 
@@ -190,6 +239,10 @@
 | `omni-platform-server/` | 服务端工程入口 |
 | `package.json` | 根级统一命令入口，避免每次进入子项目执行 |
 | `docker-compose.yml` | 根级统一部署编排入口 |
+| `.agents/skills/` | 项目级 Skill 真值源和 schema v2 Profile manifest |
+| `.agents/vendor-skills.lock.json` | 上游来源、固定 commit、许可证、本地 checksum 和安全适配 |
+| `scripts/util-select-agent-profiles.sh` | 根据页面事实选择最小兼容 UI Profile |
+| `scripts/util-verify-frontend-experience.sh` | 验证真实 UI 构建、浏览器、状态、无障碍与动效证据 |
 | `START-HERE.md` | 首次接手导航 |
 
 ## 🚀 快速开始
@@ -267,6 +320,8 @@ cd omni-platform-mobile && pnpm dev
 | 命令 | 说明 |
 |---|---|
 | `pnpm doctor` | 检查 Node、pnpm、Docker、Docker Compose |
+| `pnpm graphify:doctor` | 检查 graphify 环境与报告状态，不触发构建 |
+| `pnpm graphify:build` | 在明确需要时显式构建代码图谱 |
 | `pnpm install:all` | 安装全部三端依赖 |
 | `docker compose up -d --build` | 启动三端应用并连接共享 PostgreSQL / Redis |
 | `pnpm docker:up:standalone` | 无共享基础设施时，启动独立 PostgreSQL / Redis fallback |
@@ -293,6 +348,10 @@ cd omni-platform-mobile && pnpm dev
 - 改接口优先看 `omni-platform-server/`
 - 改部署优先看 `docker-compose.yml` 和 `docs/deployment/`
 - 改项目规则优先看 `README.md`、`AGENTS.md`、`CLAUDE.md`
+- 任务匹配时再读取 `.agents/skills/<name>/SKILL.md`，不要默认通读全部 Skill
+- 修改项目 Skill 后运行 `pnpm verify:agents`；检查初始化必需集合时运行 `pnpm verify:agents:baseline`
+- UI 开发前运行 scripts/util-select-agent-profiles.sh，显式提供 surface、stack、motion、phase。
+- 初始化运行 pnpm verify:frontend-experience:contract；真实页面完成后填写 docs/testing/frontend-experience.json 并运行 pnpm verify:frontend-experience。
 
 ### 二开建议
 
@@ -332,7 +391,9 @@ docker compose build
 当前已验证：
 
 - 根目录结构已按新平台规则创建
-- `README.md / AGENTS.md / CLAUDE.md / assets / docs` 已齐备
+- `README.md / AGENTS.md / CLAUDE.md / .agents/skills / assets / docs` 已齐备
+- `pnpm verify:agents:baseline` 与 `pnpm verify:agents:profiles` 输出 `STATE=agent_ready_done`
+- `pnpm verify:frontend-experience:contract` 输出 `STATE=frontend_experience_contract_done`
 - 三端目录已按 `*-front / *-mobile / *-server` 拆分
 - Docker Compose 与三端 Dockerfile 已落盘
 - 三端工程均已补成可构建最小母版

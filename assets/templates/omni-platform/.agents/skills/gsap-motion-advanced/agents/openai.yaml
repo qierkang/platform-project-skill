@@ -1,0 +1,4 @@
+interface:
+  display_name: "Advanced GSAP Motion"
+  short_description: "Implement timelines and scroll-linked motion with safe teardown"
+  default_prompt: "Use $gsap-motion-advanced only for an approved advanced timeline or scroll-linked interaction."

@@ -2,14 +2,52 @@
 
 ## Unreleased
 
+## 0.5.0
+
 ### 新增
 
+- 8个 baseline Skill：新增项目内安全 Handoff 与 UI Experience Orchestrator。
+- 确定性 UI Profile 和选择器，按 surface、stack、motion、phase 路由。
+- Ant Design、GSAP、Taste、UI UX Pro Max、Impeccable、Handoff 的固定来源与本地安全适配。
+- data-product-ux 数据产品体验能力。
+- 前端体验验收清单、证据 JSON、contract 门禁与 frontend_experience_done 状态。
+- vendor-skills.lock.json 固定来源 commit、许可证、本地 checksum、第三方 notice 和安全策略。
+
+### 改造
+
+- Skill manifest 升级为 schema v2，并验证 Profile 引用、冲突和外部来源。
+- 初始化总验证新增全部 Profile 与前端体验契约检查。
+- Handoff 只写 docs/handoffs；Impeccable 不带 Hook；Ant Design 和 GSAP 不自动安装。
+- 明确排除 Headroom，不增加代理、MCP 或用户级配置。
+- 根 README 与生成项目 README 新增完整能力介绍、动态 Profile 说明、GitHub 来源链接、安全适配边界和 UI 验收流程。
+- 刷新母版依赖与锁文件至已修复的 Fastify、`fast-uri`、`find-my-way` 和 PostCSS 版本，高危依赖审计归零。
+
+
+## 0.4.0
+
+### 新增
+
+- **Codex 项目级 Skill 基线**：新增 manifest，包含 karpathy-guidelines、frontend-development、frontend-code-review、backend-development、backend-code-review、project-verification 6 个按需 Skill。
+- **Codex 展示元数据**：每个项目 Skill 新增 `agents/openai.yaml`，提供 display name、short description 和 default prompt。
+- **Agent Skill 完整性门禁**：默认校验全部发现的 Skill，`--baseline` 按 manifest 校验初始化必需集合。
+- **统一总验证器**：新增 `scripts/validate-platform-project.sh`，独占 `STATE=validation_done/failed`。
+- **派生回归**：新增 `scripts/run-derived-regression.sh`，覆盖正负向 Skill、必需文件、MCP 越界、资产状态、README、Compose、安装与构建。
+- **两层图片契约**：根 README 固定5类项目认知图 × 2语言；front/mobile/server UI 与模块图降为按需项。
+- **图片人工验收门禁**：新增清单、逐图留证、hash 绑定和 `visual_acceptance_done/failed` 状态。
+- **英文 README gate**：新增 `en-project` profile，扩充英文母版并纳入总验证器。
+- **Graphify 显式工具**：项目内新增 doctor/build/status/verify 命令，保持无自动 Hook。
+- **Codex Skill 规则** [references/codex-project-skills.md](../references/codex-project-skills.md)：明确 AGENTS/Skill 分层、单一真值源、渐进加载和老项目 opt-in 边界。
 - **共享基础设施优先规则** [references/shared-infrastructure-rules.md](../references/shared-infrastructure-rules.md)：新项目默认复用已有 PostgreSQL / Redis；只有共享服务不可用或明确要求隔离时，才启用独立容器 fallback。
 - **公开仓库派生工作流** [references/workflow-open-source-fork.md](../references/workflow-open-source-fork.md)：下载/克隆/复制公开仓库到新项目名并产品化升级时，强制使用开源 README 母版、默认中文根 README、完整英文 README、顶部介绍图和双语图片资产。
 - **开源 README 校验** [scripts/check-open-source-readme.sh](../scripts/check-open-source-readme.sh)：检测 `Original README follows`、缺失 social preview、缺失 `zh-CN/en` 图片引用、英文 README 过短等问题。
 
 ### 改造
 
+- `state-model.md`：初始化状态链升级为 scaffold → agent readiness → assets → visual acceptance → validation。
+- `check-project-baseline.sh`：只负责结构基线，严格要求 README、AGENTS、CLAUDE、LICENSE、assets、docs，输出 `baseline_done/failed`。
+- 删除模板 `.claude/settings.json`，不再在 Edit/Write 后自动触发全量 graphify。
+- 删除全局 MCP 自动安装路径；Codebase Memory 仅保留项目内显式包装器。
+- `SKILL.md` 精简至 46 行；后端实现与审查职责拆分。
 - `SKILL.md`：新增 `open-source-fork` 路由，避免把“公开仓库复制到新项目并产品化升级”误判为普通老项目非侵入升级。
 - `assets/templates/omni-platform/docker-compose.yml`：PostgreSQL / Redis 改为 `standalone-infra` profile，默认应用容器连接共享基础设施。
 - `assets/templates/omni-platform/.env.example`：默认改为 `127.0.0.1:5432` 与 `127.0.0.1:6379`；新增 `.env.standalone.example` 作为无共享基础设施时的 fallback。

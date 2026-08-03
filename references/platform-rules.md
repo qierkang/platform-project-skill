@@ -25,6 +25,7 @@
 assets/
 ├── platform/
 │   ├── architecture/
+│   ├── cognition/
 │   ├── design/
 │   └── flow/
 ├── <base-name>-front/
@@ -35,8 +36,11 @@ assets/
 │   └── design/
 └── <base-name>-server/
     ├── architecture/
+    ├── design/
     └── api/
 ```
+
+`assets/platform/cognition/` contains the five bilingual root README requirements. UI and module images under front/mobile/server are optional and only become gated after a subproject README references them.
 
 ## Required Docs Layout
 

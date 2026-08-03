@@ -29,7 +29,18 @@ graphify-out/GRAPH_REPORT.md
 
 If graphify uses a public output directory or symlink pattern, record the actual path in `AGENTS.md` and `START-HERE.md`.
 
+## Explicit Commands
+
+Generated projects provide:
+
+```bash
+pnpm graphify:doctor  # environment + current report state; never builds
+pnpm graphify:build   # explicit full-project rebuild
+pnpm graphify:status  # machine-readable ready/not-built state
+```
+
+Do not install an Edit/Write hook, watcher, or silent `|| true` rebuild. `graphify:verify` is meaningful only after an explicit build and rejects placeholder or trivially small reports.
+
 ## Reading Rule
 
 For architecture or codebase questions, read `graphify-out/GRAPH_REPORT.md` before scanning raw files.
-

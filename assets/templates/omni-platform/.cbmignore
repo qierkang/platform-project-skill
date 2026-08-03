@@ -1,0 +1,25 @@
+# Dependencies and build outputs
+node_modules/
+dist/
+build/
+.next/
+coverage/
+.pnpm/
+
+# Runtime and generated artifacts
+tmp/
+screenshots/
+*.log
+*.map
+*.min.js
+
+# Large non-code assets and generated indexes
+assets/
+graphify-out/
+.codebase-memory/
+.local-tools/
+
+# Local and secret configuration
+.env
+.env.*
+.secrets/

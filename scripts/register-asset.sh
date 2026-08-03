@@ -2,11 +2,12 @@
 set -euo pipefail
 
 # 用法:
-#   register-asset.sh <project-path> <image-relative-path> [prompt-file-relative] [--generated-by image_gen]
+#   register-asset.sh <project-path> <image-relative-path> [prompt-file-relative]
+#     [--generated-by image_gen] [--image-type extra] [--locale zh-CN|en] [--scope front|mobile|server]
 #
 # 示例:
-#   register-asset.sh /tmp/demo-platform assets/platform/architecture/zh-CN/demo-platform-overview.png
-#   register-asset.sh /tmp/demo-platform assets/demo-front/design/en/front-ui-design-draft.png assets/prompts/front-en.md
+#   register-asset.sh <project> assets/platform/cognition/zh-CN/demo-platform-project-hero.png
+#   register-asset.sh <project> assets/demo-front/design/zh-CN/front-ui.png --image-type front-ui --locale zh-CN --scope front
 #
 # 作用:
 #   把指定图片登记到 <project>/assets/asset-manifest.json:
@@ -22,10 +23,16 @@ PROJECT_PATH=""
 IMAGE_REL=""
 PROMPT_REL=""
 GENERATED_BY="image_gen"
+IMAGE_TYPE=""
+LOCALE=""
+SCOPE=""
 
 while [[ $# -gt 0 ]]; do
   case "$1" in
     --generated-by) GENERATED_BY="$2"; shift 2 ;;
+    --image-type) IMAGE_TYPE="$2"; shift 2 ;;
+    --locale) LOCALE="$2"; shift 2 ;;
+    --scope) SCOPE="$2"; shift 2 ;;
     -h|--help) sed -n '1,20p' "$0"; exit 0 ;;
     *)
       if [[ -z "$PROJECT_PATH" ]]; then PROJECT_PATH="$1"
@@ -37,7 +44,7 @@ while [[ $# -gt 0 ]]; do
 done
 
 if [[ -z "$PROJECT_PATH" || -z "$IMAGE_REL" ]]; then
-  echo "usage: register-asset.sh <project-path> <image-relative-path> [prompt-file-relative]" >&2
+  echo "usage: register-asset.sh <project-path> <image-relative-path> [prompt-file-relative] [--generated-by name] [--image-type type] [--locale zh-CN|en] [--scope scope]" >&2
   exit 2
 fi
 
@@ -56,12 +63,12 @@ if [[ "$IMAGE_REL" == "assets/social-preview.png" ]]; then
   fi
 fi
 
-python3 - "$MANIFEST" "$IMAGE_REL" "${PROMPT_REL:-}" "$GENERATED_BY" "$IMG_ABS" <<'PY'
+python3 - "$MANIFEST" "$IMAGE_REL" "${PROMPT_REL:-}" "$GENERATED_BY" "$IMG_ABS" "$IMAGE_TYPE" "$LOCALE" "$SCOPE" <<'PY'
 import hashlib, json, sys
 from datetime import datetime, timezone
 from pathlib import Path
 
-manifest_path, image_rel, prompt_rel, generated_by, image_abs = sys.argv[1:6]
+manifest_path, image_rel, prompt_rel, generated_by, image_abs, image_type, locale, scope = sys.argv[1:9]
 sha = hashlib.sha256(Path(image_abs).read_bytes()).hexdigest()
 now = datetime.now(timezone.utc).isoformat(timespec="seconds")
 
@@ -83,11 +90,19 @@ if not hit:
             entry["generated_at"] = now
             entry["generated_by"] = generated_by
             entry["prompt_file"] = prompt_rel or None
+            if image_type:
+                entry["image_type"] = image_type
+            if locale:
+                entry["locale"] = locale
+            if scope:
+                entry["scope"] = scope
             hit = True
             break
 if not hit:
     m.setdefault("extra", []).append({
-        "image_type": "extra",
+        "image_type": image_type or "extra",
+        "locale": locale or None,
+        "scope": scope or None,
         "path": image_rel,
         "prompt_file": prompt_rel or None,
         "sha256": sha,

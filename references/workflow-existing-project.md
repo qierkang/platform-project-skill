@@ -16,6 +16,7 @@ Add an AI collaboration and handoff layer without changing the existing project 
 - `references/readme-rules.md`
 - `references/assets-rules.md`
 - `references/graphify-rules.md`
+- `references/codebase-memory-rules.md`（仅在用户明确要求项目级代码图谱时）
 
 ## Steps
 
@@ -46,17 +47,21 @@ Add an AI collaboration and handoff layer without changing the existing project 
    - If README is missing, create a complete README.
    - If README exists, preserve existing business content and append missing sections.
    - If a full rewrite is needed, ask or create a backup first.
-7. Add assets:
+7. Add assets only when requested or clearly required; the upgrade script remains opt-in through `--with-assets`:
    - `assets/platform/architecture/`
    - `assets/platform/design/`
    - `assets/platform/flow/`
    - project-specific subfolders when needed
-8. Generate final visual assets with `image_gen` and reference them from README.
-9. Generate or refresh graphify only when it helps codebase understanding.
-10. Run the baseline checker and README gate.
+8. Generate final visual assets with `image_gen` only for the approved scope and reference them from README.
+   - A full cognition upgrade uses the five bilingual root cognition types.
+   - Subproject UI and module images remain optional.
+   - Every generated image must be registered and pass hash-bound human visual acceptance.
+9. Generate or refresh graphify only when it helps codebase understanding. Run doctor first and build explicitly; never add an automatic hook.
+10. If the user explicitly requests code graph enablement, draft a project-local plan from `codebase-memory-rules.md`; do not install or index by default.
+11. Run the baseline checker and applicable locale-aware README gates.
     - Use `scripts/check-project-baseline.sh --existing <project-path>` for existing projects.
     - Treat existing `node_modules`, `dist`, or `.DS_Store` as cleanup recommendations, not automatic deletion targets.
-11. When publishing a new public GitHub repository, use the two-phase release in `references/github-publish.md`:
+12. When publishing a new public GitHub repository, use the two-phase release in `references/github-publish.md`:
     - publish the validated baseline first;
     - configure About, Topics, and Homepage;
     - run `scripts/add-star-history.sh <project-path> <owner>/<repo>`;

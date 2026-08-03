@@ -1,0 +1,4 @@
+interface:
+  display_name: "Project-Safe Handoff"
+  short_description: "Compress work into a safe repository-local handoff"
+  default_prompt: "Use $handoff-project-safe to create a concise project-local handoff for the next session."

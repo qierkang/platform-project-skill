@@ -6,11 +6,12 @@ set -euo pipefail
 #
 # 校验项 (任何一条失败 → 非零退出):
 #   A. assets/asset-manifest.json 存在
+#   A2. schema v2 required 精确包含5类项目认知图 × 2语言
 #   B. manifest.required 全部 generated_at != null
 #   C. manifest 中每条记录的图片文件存在 且 sha256 匹配文件实际 hash
 #   D. manifest 中每条记录的 sha256 不在 governance/template-image-hashes.json 中 (模板占位图复用)
 #   E. README*.md 中所有本地图片引用 都能在 manifest (required + extra) 中找到 (杜绝孤儿图)
-#   F. manifest 中每张登记的图都至少被一个 README 引用 (杜绝孤立产物)
+#   F. required 中文图必须被根 README 引用，英文图必须被 docs/README_en.md 引用
 #   G. assets/social-preview.png 小于 1 MiB，避免 GitHub Settings 上传失败
 #
 # 退出码:
@@ -34,12 +35,13 @@ fi
 PROJECT_PATH="$(cd "$PROJECT_PATH" && pwd)"
 
 python3 - "$PROJECT_PATH" "$HASH_REGISTRY" <<'PY'
-import hashlib, json, re, sys
+import hashlib, json, os, re, sys
 from pathlib import Path
 
 project = Path(sys.argv[1]).resolve()
 hash_registry_path = Path(sys.argv[2])
 SOCIAL_PREVIEW_MAX_BYTES = 1024 * 1024
+ALLOW_TEST_FIXTURES = os.environ.get("PLATFORM_ALLOW_TEST_ASSET_FIXTURES") == "1"
 
 manifest_path = project / "assets" / "asset-manifest.json"
 fails = []
@@ -57,6 +59,26 @@ manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
 required = manifest.get("required", []) or []
 extra = manifest.get("extra", []) or []
 
+# A2: schema v2 固定根 README 5 类认知图 × 2 语言
+if manifest.get("schema_version") == 2:
+    cognition_types = {
+        "project-hero",
+        "business-collaboration-flow",
+        "system-architecture",
+        "ticket-status-flow",
+        "deployment-integration-topology",
+    }
+    expected_pairs = {(image_type, locale) for image_type in cognition_types for locale in ("zh-CN", "en")}
+    actual_pairs = {(entry.get("image_type"), entry.get("locale")) for entry in required}
+    if len(required) != 10 or actual_pairs != expected_pairs:
+        missing = sorted(expected_pairs - actual_pairs)
+        unexpected = sorted(actual_pairs - expected_pairs)
+        fails.append(f"A2. schema v2 required 必须为5类认知图×2语言: missing={missing} unexpected={unexpected} count={len(required)}")
+    elif len({entry.get("path") for entry in required}) != 10:
+        fails.append("A2. schema v2 required 路径必须10项互不重复")
+    else:
+        oks.append("A2. 5类项目认知图 × 2语言契约有效")
+
 # 模板 hash 集合
 template_hashes = set()
 if hash_registry_path.is_file():
@@ -68,10 +90,16 @@ for entry in required:
     rel = entry.get("path", "")
     sha = entry.get("sha256")
     generated_at = entry.get("generated_at")
+    generated_by = entry.get("generated_by")
     image_abs = project / rel
 
     if not generated_at:
         fails.append(f"B. required 未生成: {rel} (generated_at=null)")
+        continue
+    if generated_by != "image_gen" and not (
+        ALLOW_TEST_FIXTURES and generated_by == "ci-fixture"
+    ):
+        fails.append(f"B. required 生成来源无效: {rel} (generated_by={generated_by!r})")
         continue
     if not image_abs.is_file():
         fails.append(f"C. required 文件缺失: {rel}")
@@ -92,7 +120,13 @@ for entry in required:
 for entry in extra:
     rel = entry.get("path", "")
     sha = entry.get("sha256")
+    generated_by = entry.get("generated_by")
     image_abs = project / rel
+    if generated_by != "image_gen" and not (
+        ALLOW_TEST_FIXTURES and generated_by == "ci-fixture"
+    ):
+        fails.append(f"B. extra 生成来源无效: {rel} (generated_by={generated_by!r})")
+        continue
     if not image_abs.is_file():
         warns.append(f"extra 文件缺失（已登记）: {rel}")
         continue
@@ -139,11 +173,17 @@ for readme_rel, img_rel in readme_image_refs:
     seen_e.add(key)
     fails.append(f"E. README 引用未登记: {readme_rel} → {img_rel}")
 
-# F: manifest 中每张 required 图必须被至少一个 README 引用 (extra 不强制)
-referenced = {img for _, img in readme_image_refs}
+# F: 根 README 必需项必须由对应语言入口直接引用（extra 不强制）
+refs_by_readme = {}
+for readme_rel, img_rel in readme_image_refs:
+    refs_by_readme.setdefault(str(readme_rel), set()).add(img_rel)
 for entry in required:
-    if entry.get("path") not in referenced:
-        warns.append(f"F. required 未被任何 README 引用 (孤儿图): {entry.get('path')}")
+    locale = entry.get("locale")
+    expected_readme = "README.md" if locale == "zh-CN" else "docs/README_en.md" if locale == "en" else None
+    if expected_readme is None:
+        fails.append(f"F. required locale 无效: {entry.get('path')} locale={locale!r}")
+    elif entry.get("path") not in refs_by_readme.get(expected_readme, set()):
+        fails.append(f"F. required 未被对应语言根 README 引用: {expected_readme} → {entry.get('path')}")
 
 # ---- 输出 ----
 for line in oks:

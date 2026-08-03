@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "status": "pending",
+  "scope": "",
+  "profiles": [],
+  "reviewer": null,
+  "reviewed_at": null,
+  "commands": [],
+  "viewports": {
+    "desktop": "pending",
+    "mobile": "pending"
+  },
+  "states": {
+    "loading": "pending",
+    "empty": "pending",
+    "error": "pending",
+    "success": "pending",
+    "disabled": "pending",
+    "permission": "pending",
+    "stale-data": "pending"
+  },
+  "checks": {
+    "task_clarity": "pending",
+    "data_semantics": "pending",
+    "keyboard": "pending",
+    "visible_focus": "pending",
+    "responsive": "pending",
+    "reduced_motion": "pending",
+    "stable_layout": "pending",
+    "motion_cleanup": "pending",
+    "large_data_strategy": "pending"
+  },
+  "evidence": [],
+  "notes": ""
+}

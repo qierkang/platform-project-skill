@@ -16,7 +16,7 @@
 
 `platform-project-skill` 是一套 `SKILL.md` 格式的技能包，供 AI Agent（Claude Code、Codex、Cursor、OpenClaw）使用。涵蓋兩種工作流：
 
-- **新專案**：從內建的 `omni-platform` 母版複製 → 30 秒內產生完整骨架（`README`、`AGENTS.md`、`CLAUDE.md`、`docker-compose.yml`、`docs/`、前後端工程）。完全離線，無需網路。
+- **新專案**：從內建的 `omni-platform` 母版複製 → 產生完整骨架（`README`、`AGENTS.md`、`.agents/skills`、`CLAUDE.md`、`docker-compose.yml`、`docs/`、前後端工程），並內建 Codex 開發、審查與驗證 Skill 及 OpenAI 顯示中繼資料。
 - **舊專案**：以非侵入方式為任何程式碼庫補上 AI 接手層（`AGENTS.md`、`CLAUDE.md`、`START-HERE.md`），不動業務程式碼、目錄結構或技術棧。
 
 ### 為什麼用 SKILL.md？
@@ -114,6 +114,10 @@ scripts/upgrade-existing-project.sh /path/to/existing-project --dry-run
 
 舊專案升級絕不修改已存在的檔案，只在現有結構之上補 AI 接手層。
 
+### 兩層圖片契約
+
+根 README 必須生成5類專案認知圖的中英文版本，共10張；front、mobile、server 的 UI 圖與模組圖只在子專案有真實展示需求時按需生成。
+
 ### 驗證門禁
 
 每次交付都必須通過 gate，Agent 才能宣稱完成：
@@ -123,13 +127,13 @@ scripts/upgrade-existing-project.sh /path/to/existing-project --dry-run
 for f in scripts/*.sh; do bash -n "$f" && echo "ok: $f"; done
 
 # 2. README 完整性檢查
-~/.claude/scripts/readme-gate.py --readme README.md
+python3 scripts/readme-gate.py --readme README.md
 
-# 3. 完整基線驗證
-scripts/check-project-baseline.sh /path/to/project
+# 3. 新專案統一總驗證
+scripts/validate-platform-project.sh /path/to/project
 ```
 
-狀態模型：`scaffold_done → asset_done → validation_done → initialization_done`  
+狀態模型：`scaffold_done → agent_ready_done → asset_done → visual_acceptance_done → validation_done → initialization_done`
 未達 `initialization_done` 前，Agent 不得使用「完成」字眼。
 
 ---
@@ -144,7 +148,7 @@ scripts/check-project-baseline.sh /path/to/project
 | OpenClaw | ✅ | `~/.openclaw/skills/` |
 | Windsurf | ✅ | Windsurf skills 目錄 |
 
-需求：Bash 4.0+（macOS 內建即滿足）。選用：`image_gen`（產生最終架構圖時需要）。
+需求：Bash 3.2+（macOS 內建即滿足）。選用：`image_gen`（產生最終架構圖時需要）。
 
 ---
 

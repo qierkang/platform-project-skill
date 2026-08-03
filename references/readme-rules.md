@@ -9,7 +9,7 @@ Follow the shared README style and gate:
 - `wiki/topics/README生成模板规范.md`
 - `wiki/references/README生成规则模板.md`
 - `wiki/references/README标准母版成品.md`
-- `~/.claude/scripts/readme-gate.py`
+- `scripts/readme-gate.py`
 
 ## Required Behavior
 
@@ -23,12 +23,13 @@ Follow the shared README style and gate:
   - `xyqierkang@gmail.com`
   - `https://github.com/qierkang`
 - Use direct image syntax for display images:
-  - Correct: `![架构图](./assets/platform/architecture/zh-CN/example.png)`
+  - Correct: `![系统架构图](./assets/platform/cognition/zh-CN/example-system-architecture.png)`
   - Incorrect for display: fenced `md` code block wrapping the image syntax
 - Default to a Simplified Chinese root `README.md`.
 - Add `docs/README_en.md` and link it from the root language navigation.
 - `docs/README_en.md` must be a complete English counterpart, not a short summary. Keep the same open-source README structure as the root README: social preview, hero, nav, badges, main image, pain points, overview, features, comparison, workflow, quick start, modules, tech stack, architecture, directory, command reference, development guide, validation, status, FAQ, contribution, version, acknowledgements, Star History, license, and author.
 - Reference `zh-CN` images from Chinese README files and `en` images from the English README.
+- New platform root READMEs require five project cognition image types in both locales. Subproject UI and module images remain optional until actually needed and referenced.
 - Avoid fallback phrases such as `Original README follows` in a rebuilt public README. They are a smell that the README was appended rather than rebuilt. Put upstream details under `致谢` / `Acknowledgements`, `许可证` / `License`, or a dedicated documentation page.
 - For public GitHub repositories, configure repo About metadata after push with `gh repo edit`: description, Topics, and Homepage URL. The Homepage URL should normally be the repository URL itself, e.g. `https://github.com/<owner>/<repo>`, so the GitHub About sidebar shows the clickable link.
 - When the GitHub repository does not exist yet, keep the Star History section but do not invent a live chart URL. Publish first, then run `scripts/add-star-history.sh <project-path> <owner>/<repo>`, validate both READMEs again, and push the Star History change as a second commit.
@@ -74,7 +75,8 @@ paths leaking outside governance/clean-up records.
 Run:
 
 ```bash
-~/.claude/scripts/readme-gate.py --readme README.md
+python3 scripts/readme-gate.py --readme README.md
+python3 scripts/readme-gate.py --profile en-project --readme <project-path>/docs/README_en.md
 ```
 
 If the project has subproject README files, run the same gate for each one.
@@ -89,6 +91,6 @@ After the first successful public push:
 
 ```bash
 scripts/add-star-history.sh <project-path> <owner>/<repo>
-~/.claude/scripts/readme-gate.py --readme <project-path>/README.md
-~/.claude/scripts/readme-gate.py --readme <project-path>/docs/README_en.md
+python3 scripts/readme-gate.py --readme <project-path>/README.md
+python3 scripts/readme-gate.py --readme <project-path>/docs/README_en.md
 ```

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Data Product UX"
+  short_description: "Design trustworthy dashboards, tables, filters, charts, and data states"
+  default_prompt: "Use $data-product-ux to make this data-heavy workflow understandable, efficient, and resilient."

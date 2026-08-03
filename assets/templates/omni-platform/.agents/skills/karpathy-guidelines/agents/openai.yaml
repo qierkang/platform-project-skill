@@ -1,0 +1,4 @@
+interface:
+  display_name: "Karpathy Guidelines"
+  short_description: "Make simple, focused, verifiable repository changes"
+  default_prompt: "Use $karpathy-guidelines to implement this request with the simplest coherent change and focused verification."

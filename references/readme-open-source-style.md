@@ -166,7 +166,7 @@ After the top structure, keep these sections in this order unless the project ty
 Before reporting README work as done:
 
 ```bash
-~/.claude/scripts/readme-gate.py --readme README.md
+python3 scripts/readme-gate.py --readme README.md
 ```
 
 If the project has a local README gate, run it too. Also verify:

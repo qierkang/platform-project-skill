@@ -1,0 +1,4 @@
+interface:
+  display_name: "Backend Code Review"
+  short_description: "Review server correctness, security, contracts, and data integrity"
+  default_prompt: "Use $backend-code-review to review the requested backend changes and report evidence-backed findings first."

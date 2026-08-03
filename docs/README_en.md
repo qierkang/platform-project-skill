@@ -1,6 +1,10 @@
 # Platform Project Skill — English Documentation
 
+<!-- Keywords: platform project scaffold, Codex skills, Claude Code, AI agent, UI UX profiles, Ant Design, GSAP, data product UX -->
+
 <div align="center">
+  <img src="../assets/social-preview.png" alt="Platform Project Skill social preview" width="100%" />
+  <br />
   <em>A SKILL.md-format AI agent skill that scaffolds platform projects and upgrades legacy codebases for AI-assisted development.</em>
 </div>
 
@@ -12,11 +16,11 @@
 
 ---
 
-## 项目概述 · What Is This?
+## Overview · 项目概述
 
 `platform-project-skill` is a `SKILL.md`-format skill package for AI agents (Claude Code, Codex, Cursor, OpenClaw). It covers two workflows:
 
-- **New project**: Copies from the bundled `omni-platform` template → generates a complete scaffold (`README`, `AGENTS.md`, `CLAUDE.md`, `docker-compose.yml`, `docs/`, frontend + backend stubs) in under 30 seconds. Fully offline, no network required.
+- **New project**: Copies from the bundled omni-platform template and generates the complete scaffold. The Codex layer includes eight baseline Skills, deterministic UI Profiles, pinned vendor provenance, project-safe Handoff, data-product UX, and a frontend experience evidence gate.
 - **Existing project**: Non-invasively adds an AI handoff layer (`AGENTS.md`, `CLAUDE.md`, `START-HERE.md`) to any codebase, without touching business code, directory structure, or tech stack.
 
 ![Platform Project Skill workflow overview](../assets/architecture/en/platform-project-skill-workflow.png)
@@ -33,7 +37,7 @@ The agent reads `SKILL.md`, picks the right route (`new` / `existing` / `partial
 
 ---
 
-## 快速开始 · Quick Start
+## Quick Start · 快速开始
 
 ### Install
 
@@ -60,9 +64,9 @@ Or run the script directly:
 scripts/create-platform-project.sh my-platform /path/to/parent "My Platform" "我的平台"
 ```
 
-**What you get in 30 seconds:**
+**What the generated project includes:**
 
-## 目录结构 · Generated Structure
+## Directory Structure · 生成目录
 
 ```text
 my-platform/
@@ -111,9 +115,9 @@ scripts/upgrade-existing-project.sh /path/to/existing-project --with-platform-do
 
 ---
 
-## 核心特色 · Core Concepts
+## Features · 核心特色
 
-### Dual-Path Routing
+### Workflow: Dual-Path Routing
 
 One skill covers both workflows. The agent auto-detects the route:
 
@@ -128,16 +132,45 @@ One skill covers both workflows. The agent auto-detects the route:
 
 ![Existing project AI upgrade flow](../assets/architecture/en/existing-project-upgrade-flow.png)
 
-## 功能模块 · Modules
+## Comparison
+
+| Approach | Agent-native | Non-invasive legacy upgrade | Deterministic UI Profiles | UX evidence gate |
+|---|:---:|:---:|:---:|:---:|
+| **Platform Project Skill** | Yes | Yes | Seven Profiles | Yes |
+| Generic template generator | No | No | No | No |
+| GitHub Template | No | No | Depends on template | No |
+| Rebuild from agent memory | Unstable | Risky | No conflict gate | No |
+
+## UI Profiles and Frontend Experience
+
+Version 0.5.0 adds eight baseline project Skills and deterministic UI routing based on surface, stack, motion level, and delivery phase. Generated projects include reviewed local adaptations for Ant Design, GSAP Skills, Taste Skill, UI UX Pro Max, Impeccable, and Handoff.
+
+Ant Design and GSAP dependencies remain opt-in. Handoff output stays under docs/handoffs. Impeccable provider hooks and Headroom integration are excluded. Real UI delivery requires an observed build plus desktop/mobile, state, accessibility, responsiveness, data, and motion evidence before frontend_experience_done.
+
+### Upstream Sources
+
+| Capability | Repository | Safe local role |
+|---|---|---|
+| Ant Design | [github.com/ant-design/ant-design](https://github.com/ant-design/ant-design) | Opt-in React enterprise components and theming |
+| GSAP Skills | [github.com/greensock/gsap-skills](https://github.com/greensock/gsap-skills) | Rich and advanced motion with lifecycle and reduced-motion rules |
+| Taste Skill | [github.com/Leonxlnx/taste-skill](https://github.com/Leonxlnx/taste-skill) | Stable visual-direction concepts |
+| UI UX Pro Max | [github.com/nextlevelbuilder/ui-ux-pro-max-skill](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) | Design tokens, states, accessibility, and responsive system rules |
+| Impeccable | [github.com/pbakaus/impeccable](https://github.com/pbakaus/impeccable) | Post-implementation polish with provider hooks removed |
+| Handoff | [github.com/mattpocock/skills/tree/main/skills/productivity/handoff](https://github.com/mattpocock/skills/tree/main/skills/productivity/handoff) | Repository-local handoffs under docs/handoffs |
+
+The generated project pins source commits, licenses, local SHA256 checksums, and adaptation notes in .agents/vendor-skills.lock.json. It also preserves third-party attribution in .agents/VENDOR-NOTICES.md. No upstream installer, automatic update, global MCP registration, proxy, or provider hook runs during initialization.
+
+## Modules · 功能模块
 
 - **New project scaffolding**: copy from the bundled `omni-platform` template, replace naming, and create a full platform baseline.
 - **Existing-project upgrade**: add AI handoff files and an upgrade report without touching business code or build tooling.
 - **Open-source fork productization**: enforce the canonical README structure, social preview, bilingual images, and attribution checks for copied public repositories.
 - **Shared infrastructure first**: generated projects reuse existing PostgreSQL / Redis by default; standalone containers are only a fallback through the `standalone-infra` profile.
 - **Asset validation**: register every generated README image and verify README ↔ manifest consistency.
+- **Two-tier image contract**: five project cognition images in two locales are mandatory for the root READMEs; front, mobile, and server UI/module images are optional and generated only when needed.
 - **Graphify handoff**: generate or preserve `graphify-out/GRAPH_REPORT.md` for architecture navigation.
 
-## 技术栈 · Tech Stack
+## Tech Stack · 技术栈
 
 | Layer | Technology or asset | Purpose |
 |---|---|---|
@@ -146,15 +179,15 @@ One skill covers both workflows. The agent auto-detects the route:
 | Scripts | Bash | Inspect, create, upgrade, validate, register assets |
 | Template | `assets/templates/omni-platform/` | Offline new-project mother template |
 | Visual assets | `image_gen` outputs | README architecture, design, and flow images |
-| Validation | `verify-assets.sh` + `check-project-baseline.sh` | Enforce asset and baseline gates |
+| Validation | `validate-platform-project.sh` | Orchestrate Agent, asset, structure, README, and Compose gates |
 
-## 系统架构 · Architecture
+## Architecture · 系统架构
 
 ### Non-Invasive Principle
 
 The existing-project upgrade never modifies files that already exist. It only adds the AI handoff layer on top of whatever structure is already there.
 
-## 开发与验证 · Validation Gate
+## Validation · 开发与验证
 
 Every delivery must pass a gate before the agent can report completion:
 
@@ -163,16 +196,16 @@ Every delivery must pass a gate before the agent can report completion:
 for f in scripts/*.sh; do bash -n "$f" && echo "ok: $f"; done
 
 # 2. README completeness check
-~/.claude/scripts/readme-gate.py --readme README.md
+python3 scripts/readme-gate.py --readme README.md
 
-# 3. Full baseline validation
-scripts/check-project-baseline.sh /path/to/project
+# 3. Full platform validation
+scripts/validate-platform-project.sh /path/to/project
 ```
 
-State model: `scaffold_done → asset_done → validation_done → initialization_done`  
+State model: `scaffold_done → agent_ready_done → asset_done → visual_acceptance_done → validation_done → initialization_done`
 The agent cannot use the word "done" until `STATE=initialization_done`.
 
-## 开发指南 · Development Guide
+## Development Guide · 开发指南
 
 - Add reusable procedural rules to `references/` instead of bloating `SKILL.md`.
 - Add deterministic checks to `scripts/` when a failure can be detected mechanically.
@@ -181,7 +214,7 @@ The agent cannot use the word "done" until `STATE=initialization_done`.
 
 ---
 
-## Command Reference
+## Commands · Command Reference
 
 ![Platform Project Skill resource map](../assets/architecture/en/skill-resource-map.png)
 
@@ -191,7 +224,11 @@ The agent cannot use the word "done" until `STATE=initialization_done`.
 | `scripts/create-platform-project.sh <slug> <parent> [name] [cn]` | Create new platform project from `omni-platform` template |
 | `scripts/upgrade-existing-project.sh <path> [flags]` | Non-invasively upgrade existing project |
 | `scripts/verify-assets.sh <path>` | Validate asset registry, detect orphan/missing images |
-| `scripts/check-project-baseline.sh [--existing] <path>` | Full baseline check: README gate + assets + directory |
+| `scripts/record-visual-acceptance.py <project> <image> ...` | Record reviewer, checks, timestamp, and current image hash |
+| `scripts/verify-visual-acceptance.py <project>` | Require current human acceptance evidence for all generated images |
+| `scripts/check-project-baseline.sh [--existing] <path>` | Structural baseline; emits `baseline_done/failed` |
+| `scripts/validate-platform-project.sh <path>` | Total new-project gate; exclusively emits `validation_done/failed` |
+| `scripts/run-derived-regression.sh [--full]` | Derive and test a real project; full mode installs and builds all packages |
 | `scripts/register-asset.sh <project> <image-path>` | Register a new image to `asset-manifest.json` |
 | `scripts/add-star-history.sh <project> <owner>/<repo>` | Add verified Star History links after the first public push for the required second commit |
 | `scripts/sync-omni-template.sh` | Sync the bundled `omni-platform` template to latest |
@@ -208,17 +245,17 @@ The agent cannot use the word "done" until `STATE=initialization_done`.
 | OpenClaw | ✅ | `~/.openclaw/skills/` |
 | Windsurf | ✅ | Windsurf skills directory |
 
-Requirements: Bash 4.0+ (macOS built-in satisfies this). Optional: `image_gen` for generating final architecture diagrams.
+Requirements: Bash 3.2+ (the macOS built-in Bash satisfies this). Optional: `image_gen` for generating final architecture diagrams.
 
-## 项目状态 · Project Status
+## Project Status · 项目状态
 
 | Item | Status |
 |---|---|
-| Current version | `0.3.0` plus unreleased workflow hardening |
+| Current version | `0.5.0` |
 | New project route | Production-usable with asset/state gates |
 | Existing project route | Conservative and non-invasive |
 | Open-source fork route | Added as an explicit route for productized public repository copies |
-| Validation | README gate, asset verification, baseline checks |
+| Validation | Unified total validator plus full derived-project CI regression |
 
 ---
 
@@ -234,7 +271,7 @@ For draft discussion: yes. For README display images: no. Final display images m
 Any agent that supports the `SKILL.md` format: Claude Code, Codex, Cursor, OpenClaw, Windsurf. Copy the skill directory to the agent's skills path and restart.
 
 **How do I know when a project is fully initialized?**  
-The state model is `scaffold_done → asset_done → validation_done → initialization_done`. The agent must not report completion until `STATE=initialization_done`. Run `scripts/check-project-baseline.sh` to verify.
+The state model is `scaffold_done → agent_ready_done → asset_done → visual_acceptance_done → validation_done → initialization_done`. The agent must not report completion until `STATE=initialization_done`. Run the generated project's `pnpm verify:agents:baseline`, finish visual acceptance, then run the total validator.
 
 ---
 
@@ -242,15 +279,34 @@ The state model is `scaffold_done → asset_done → validation_done → initial
 
 Issues and PRs are welcome! See the [main README](../README.md#参与贡献) for contribution guidelines.
 
-## 版本说明 · Version Notes
+## Version · 版本说明
 
 | Version | Notes |
 |---|---|
+| `0.5.0` | Added deterministic UI Profiles, safe external Skill adaptations, data-product UX, vendor provenance, and frontend experience evidence gates |
+| `0.4.0` | Added safe MCP boundaries, six manifest-backed Skills, bilingual cognition assets, hash-bound visual acceptance, locale-aware README gates, explicit graphify tooling, and full derived regression |
 | `0.3.0` | Added asset manifest, image-generation gates, state model, and completion reporting rules |
 | `0.2.0` | Hardened template sync, existing-project upgrade, and baseline validation |
 | `0.1.0-alpha` | Initial dual workflow for new projects and existing project AI handoff |
 
 ---
+
+## Acknowledgements
+
+Platform Project Skill builds on the wider Claude Code, Codex CLI, graphify, Agent Skills, codebase-memory-mcp, and open-source UI engineering ecosystem. The exact UI and workflow sources integrated by version 0.5.0 are listed in the Upstream Sources section and the generated vendor lock.
+
+## Star History
+
+If this project helps your team create safer and more capable AI-ready projects, consider starring [github.com/qierkang/platform-project-skill](https://github.com/qierkang/platform-project-skill).
+
+<a href="https://www.star-history.com/?type=date&repos=qierkang%2Fplatform-project-skill">
+  <img alt="Star History Chart" src="https://api.star-history.com/chart?repos=qierkang/platform-project-skill&type=date&legend=top-left" />
+</a>
+
+## Author
+
+- Email: xyqierkang@gmail.com
+- GitHub: [github.com/qierkang](https://github.com/qierkang)
 
 ## License
 

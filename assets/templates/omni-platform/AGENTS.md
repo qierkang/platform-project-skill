@@ -15,6 +15,8 @@ omni-platform-front/     管理后台基线（PC Admin）
 omni-platform-mobile/    移动端基线（H5 / 移动 Web）
 ```
 
+每个子项目包含自己的 `AGENTS.md`。进入子目录工作时，根规则与最近的子项目规则共同生效；子项目文件只补充局部技术约束，不复制根级治理全文。
+
 ## 根目录约束
 
 - `assets/`：存放架构图、设计图、流程图和视觉资产
@@ -25,6 +27,7 @@ omni-platform-mobile/    移动端基线（H5 / 移动 Web）
   - GitHub：`https://github.com/qierkang`
 - `AGENTS.md`：面向 Codex 的项目接手口径
 - `CLAUDE.md`：面向 Claude / 通用模型的项目接手口径
+- `.agents/skills/`：面向 Codex 的项目级 Skill 单一真值源；按任务匹配后再读取完整 `SKILL.md`
 
 ## 文档与资产结构
 
@@ -82,6 +85,29 @@ docs/
 6. 服务端任务优先读 `omni-platform-server/README.md` 和 `omni-platform-server/src/main.ts`
 7. 架构问题先读 `graphify-out/GRAPH_REPORT.md`，不要读取 `graphify-out/cache/`
 
+## Codex 项目 Skills
+
+不要在每次任务中通读全部 Skill。先根据任务匹配 `description`，再加载对应目录：
+
+| Skill | 使用场景 |
+|---|---|
+| `karpathy-guidelines` | 任何会修改代码或运行配置的任务 |
+| `frontend-development` | 管理端或移动端 React/TypeScript 开发 |
+| `frontend-code-review` | 前端 diff、文件或待提交改动审查 |
+| `backend-development` | Fastify/TypeScript API 开发 |
+| `backend-code-review` | 服务端正确性、安全、契约和数据完整性审查 |
+| `project-verification` | 构建、测试、Docker、HTTP、浏览器验证 |
+| `handoff-project-safe` | 阶段收口、会话切换和项目内交接 |
+| `ui-experience-orchestrator` | 页面设计或实现前选择唯一主 UI Profile，并按需叠加动效与精修 |
+
+- `.agents/skills/` 是 Skill 真值目录，不在 `AGENTS.md` 重复完整工作流。
+- `SKILL.md` 只保留触发条件和执行骨架，详细清单放在 Skill 自己的 `references/`。
+- 修改任意项目 Skill 后运行 `pnpm verify:agents`；验证初始化必需集合时运行 `pnpm verify:agents:baseline`。
+- UI 工作开始前必须确定 surface、stack、motion、phase，并运行 scripts/util-select-agent-profiles.sh；禁止同时选择多个主 UI Profile。
+- Ant Design 只用于 React 管理端或数据产品；移动端和既有其他组件体系不得被强制替换。
+- rich/advanced 动效才启用 GSAP；none/micro 优先 CSS。ui-polish 只在真实页面运行后启用。
+- 实际 UI 交付必须填写 docs/testing/frontend-experience.json 并通过 pnpm verify:frontend-experience；初始化只验证 --contract。
+
 ## Assets 规则
 
 1. `assets/` 采用“根级统一资产仓 + 按平台与子项目分区”的方式，不在 `omni-platform-front / mobile / server` 内再重复创建独立 `assets/`
@@ -105,9 +131,10 @@ docs/
 
 ## 设计图生成规则
 
-1. 每类 README 图片必须生成 `zh-CN` 和 `en` 两套；默认中文 README 引用中文图，`docs/README_en.md` 引用英文图
-2. 平台母版设计基线图放到 `assets/platform/design/{zh-CN,en}/omni-platform-design-baseline.png`
-3. 管理端 UI 图放到 `assets/omni-platform-front/design/{zh-CN,en}/front-ui-design-draft.png`
-4. 移动端 UI 图放到 `assets/omni-platform-mobile/design/{zh-CN,en}/mobile-ui-design-draft.png`
-4. 上述图片必须通过 `image_gen` 生成最终视觉图，不得用 Mermaid、SVG、HTML 截图或本地脚本伪装成最终图片
-5. 新增设计图后，必须同步更新 `assets/README.md`、根 README 和对应子项目 README 的引用路径
+1. 根 README 必须生成5类项目认知图的 `zh-CN` 和 `en` 两套，共10张；中文根 README 与 `docs/README_en.md` 分别直接引用对应语言版本
+2. 5类认知图统一放到 `assets/platform/cognition/{zh-CN,en}/`：项目头图、业务协同流程、系统架构、工单状态流转、部署与集成拓扑
+3. 管理端、移动端、服务端的 UI 图和模块图属于按需项，不得为了凑齐初始化数量生成空洞占位图
+4. 按需图生成后必须登记到 `asset-manifest.json.extra`，并由对应子项目 README 直接引用
+5. 所有最终图片必须通过 `image_gen` 生成，不得用 Mermaid、SVG、HTML 截图或本地脚本伪装
+6. 新增图片后，必须同步更新 `assets/README.md` 和实际使用该图的 README 引用路径
+7. required 和所有已生成 optional 图片必须按 `docs/testing/checklist-图片人工验收.md` 留证，`visual_acceptance_done` 前不得报告初始化完成

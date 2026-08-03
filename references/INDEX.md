@@ -30,6 +30,9 @@
 | [github-publish.md](github-publish.md) | 把 skill / 项目发布到 GitHub 公开仓库（安全扫描、社区文件、social preview、Topics/Homepage、首次发布后 Star History 二次提交、隔离发布） |
 | [assets-rules.md](assets-rules.md) | 设计 assets/ 布局或生成图片 |
 | [graphify-rules.md](graphify-rules.md) | 决定是否生成 / 刷新 graphify |
+| [codebase-memory-rules.md](codebase-memory-rules.md) | 安装、注册和索引 codebase-memory-mcp |
+| [codex-project-skills.md](codex-project-skills.md) | 新项目生成 `.agents/skills`、Codex 元数据与 Skill 完整性门禁 |
+| [ui-experience-profiles.md](ui-experience-profiles.md) | UI Profile 路由、外部 Skill 安全适配、数据体验与前端验收门禁 |
 | [name-replacement-rules.md](name-replacement-rules.md) | 派生新项目时做名称替换 |
 | [upgrade-report-template.md](upgrade-report-template.md) | 写老项目升级报告 |
 

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Frontend Code Review"
+  short_description: "Review frontend changes for correctness, accessibility, and regressions"
+  default_prompt: "Use $frontend-code-review to review the current frontend changes and report findings first."

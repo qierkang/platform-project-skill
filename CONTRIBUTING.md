@@ -36,8 +36,8 @@ git checkout -b fix/your-fix-name
 
 # 3. 修改后本地验证（必须全绿）
 for f in scripts/*.sh; do bash -n "$f" && echo "ok: $f"; done
-~/.claude/scripts/readme-gate.py --readme README.md
-scripts/check-project-baseline.sh .
+python3 scripts/readme-gate.py --readme README.md
+scripts/run-derived-regression.sh
 
 # 4. 提交并推送
 git commit -m "fix: 描述你的修改"
@@ -51,7 +51,7 @@ git push -u origin fix/your-fix-name
 提 PR 前请确认以下全部通过 —— CI 也会自动验证这些：
 
 - [ ] 所有脚本通过 `bash -n <script>` 语法校验
-- [ ] README 通过 `~/.claude/scripts/readme-gate.py --readme README.md`（`pass: true`）
+- [ ] README 通过 `python3 scripts/readme-gate.py --readme README.md`（`pass: true`）
 - [ ] 没有引入 `.DS_Store` / `node_modules` / `dist` 等噪音文件
 - [ ] README 展示图用 `![说明](路径)` 直接引用，不放进代码块
 - [ ] 修改母版 `assets/templates/omni-platform/` 时，走 `sync-omni-template.sh`，不手动编辑

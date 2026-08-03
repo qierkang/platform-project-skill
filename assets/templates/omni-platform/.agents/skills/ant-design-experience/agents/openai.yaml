@@ -1,0 +1,4 @@
+interface:
+  display_name: "Ant Design Experience"
+  short_description: "Build tailored React admin and data interfaces with Ant Design"
+  default_prompt: "Use $ant-design-experience for this React enterprise interface after confirming the ui-enterprise-react Profile."

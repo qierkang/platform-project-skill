@@ -128,3 +128,11 @@
 - 生成页面时必须遵守：优先保留三端分层、文档入口、部署入口和稳定的工程化观感。
 - 允许自由发挥的范围：首页封面、架构展示区、轻动效和说明卡片排版。
 - 如果视觉与内容冲突，优先级规则：信息结构优先于装饰，功能识别优先于视觉炫技。
+
+## 10. UI Profile Contract
+
+- 默认页面事实：surface=admin、stack=react、motion=micro、phase=plan。
+- 管理端或数据产品默认选择 ui-enterprise-react；移动端选择 ui-mobile-premium。
+- motion=none 或 micro 时不启用 GSAP；只有 rich 或 advanced 才加载对应动效 Profile。
+- ui-polish 只在真实页面实现并可运行后启用。
+- 每次具体页面开发都应重新核对四项事实，不把模板默认值当成永久业务结论。

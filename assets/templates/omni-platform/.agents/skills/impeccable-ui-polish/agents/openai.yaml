@@ -1,0 +1,4 @@
+interface:
+  display_name: "Impeccable UI Polish"
+  short_description: "Audit and refine a running interface without hooks or config changes"
+  default_prompt: "Use $impeccable-ui-polish to find and fix concrete UI and interaction defects in the running page."

@@ -8,6 +8,9 @@ tmp/*
 screenshots/*
 assets/**/*.tmp
 graphify-out/*
+.local-tools/
+.codebase-memory/
+tmp/codebase-memory-mcp/
 !tmp/.gitkeep
 !screenshots/.gitkeep
 !graphify-out/

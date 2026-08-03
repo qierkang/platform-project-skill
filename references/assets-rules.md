@@ -6,13 +6,24 @@ Use one root-level `assets/` directory as the visual asset source of truth. Do n
 
 ## Required Image Types for New Platform Projects
 
-- Platform architecture image
-- Platform design baseline image
-- Front UI design draft
-- Front dashboard concept
-- Mobile UI design draft
-- Mobile home concept
-- Server architecture or API topology image
+- Project hero
+- Business collaboration flow
+- System architecture
+- Ticket status flow（非工单项目替换为核心业务对象状态图）
+- Deployment and integration topology
+
+These five project cognition types are root README requirements. Generate each in `zh-CN` and `en`, for 10 required images total.
+
+## Optional Subproject Images
+
+Front, mobile, and server UI images and module maps are optional. Generate them only when the corresponding subproject has a real interface, stable module boundary, or explicit documentation need. Register generated optional images into `asset-manifest.json.extra` and reference them from the owning subproject README. Missing optional images must not block initialization.
+
+Example:
+
+```bash
+scripts/register-asset.sh <project> assets/<base>-front/design/zh-CN/front-ui.png \
+  --image-type front-ui --locale zh-CN --scope front
+```
 
 ## Bilingual Asset Contract (HARD RULE)
 
@@ -24,10 +35,10 @@ Generate every required image type in both locales:
 Store the locale as the final directory segment before the filename:
 
 ```text
-assets/platform/architecture/zh-CN/<slug>-overview.png
-assets/platform/architecture/en/<slug>-overview.png
-assets/<base>-front/design/zh-CN/front-ui-design-draft.png
-assets/<base>-front/design/en/front-ui-design-draft.png
+assets/platform/cognition/zh-CN/<slug>-project-hero.png
+assets/platform/cognition/en/<slug>-project-hero.png
+assets/platform/cognition/zh-CN/<slug>-system-architecture.png
+assets/platform/cognition/en/<slug>-system-architecture.png
 ```
 
 Keep both versions equivalent in image type, information hierarchy, dimensions, and visual style. Do not place English text in the `zh-CN` version except for code identifiers; do not place Chinese text in the `en` version.
@@ -39,16 +50,16 @@ Keep both versions equivalent in image type, information hierarchy, dimensions, 
 3. GitHub social preview PNG files are size-gated: `assets/social-preview.png` MUST be smaller than 1 MiB (`1048576` bytes). If the generated file is larger, compress or regenerate it before registration, README handoff, commit, or GitHub upload.
 4. Do not use Mermaid, SVG, HTML, screenshots, Graphviz, or local image scripts as substitutes for final visual images unless the user explicitly asks for editable diagrams or code-generated diagrams.
 5. 派生项目的图片 sha256 不允许与 `governance/template-image-hashes.json` 中任一条目相同（即"占位图复用"）—— 一旦命中，`verify-assets.sh` 直接 FAIL。
-6. 每张登记的图必须被至少一个 README 引用，否则视为"孤儿图"（warn）；未在 manifest 登记却被 README 引用，视为 FAIL。
+6. required 中文图必须被根 `README.md` 引用，英文图必须被 `docs/README_en.md` 引用，否则 FAIL；未在 manifest 登记却被 README 引用同样 FAIL。
+7. optional 图只在真实需要时生成；生成后必须登记到 `extra` 并由对应子项目 README 引用。
 
 ## Prompt Assets
 
 Use locale-aware prompt templates under `assets/prompts/`:
 
-- `architecture-image-prompt-zh-CN.md`
-- `architecture-image-prompt-en.md`
+- `project-cognition-image-prompt-zh-CN.md`
+- `project-cognition-image-prompt-en.md`
 - `ui-design-image-prompt.md`
-- `project-baseline-image-prompt.md`
 
 ## README References
 
@@ -60,3 +71,9 @@ After generating images:
 4. Update `docs/README_en.md` with `en` paths.
 5. Update subproject README files when the images are subproject-specific.
 6. Ensure image Markdown is not placed in fenced code blocks.
+
+## Human Visual Acceptance (HARD RULE)
+
+After final README references are in place, review every required image and every generated optional image against `docs/testing/checklist-图片人工验收.md`. Record each result with `scripts/record-visual-acceptance.py`; the record binds reviewer, time, seven checks, and the current image sha256. `scripts/verify-visual-acceptance.py` must output `STATE=visual_acceptance_done` before total validation can pass.
+
+Changing an accepted image invalidates its hash-bound evidence and requires a new review. CI fixtures may use reviewer `ci-fixture` only when `PLATFORM_ALLOW_TEST_ASSET_FIXTURES=1`; that evidence is never valid for a real project delivery.

@@ -1,0 +1,4 @@
+interface:
+  display_name: "UI Experience Orchestrator"
+  short_description: "Route UI work to compatible design, data, motion, and polish profiles"
+  default_prompt: "Use $ui-experience-orchestrator to classify this interface task and select the smallest compatible UI Profile set."

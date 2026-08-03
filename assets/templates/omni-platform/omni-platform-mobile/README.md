@@ -25,9 +25,9 @@
 
 先看整体平台分层，再理解当前移动端在多端体系中的位置。
 
-![移动端示意图](../assets/omni-platform-mobile/screenshots/zh-CN/mobile-home-concept.png)
+![系统架构图](../assets/platform/cognition/zh-CN/omni-platform-system-architecture.png)
 
-![移动端 UI 设计稿](../assets/omni-platform-mobile/design/zh-CN/mobile-ui-design-draft.png)
+移动端 UI 图和模块图是按需资产。出现真实页面或稳定模块边界后，再生成并登记 `assets/omni-platform-mobile/design/{zh-CN,en}/mobile-ui.png` 与 `mobile-module-map.png`。
 
 ## 📋 项目概述
 
@@ -56,12 +56,9 @@
 
 ### 截图预览
 
-![项目架构图](../assets/platform/architecture/zh-CN/omni-platform-overview.png)
-![移动端示意图](../assets/omni-platform-mobile/screenshots/zh-CN/mobile-home-concept.png)
-![移动端 UI 设计稿](../assets/omni-platform-mobile/design/zh-CN/mobile-ui-design-draft.png)
-
-- 当前示意图已落到 `../assets/omni-platform-mobile/screenshots/zh-CN/mobile-home-concept.png`
-- 当前 UI 设计稿已落到 `../assets/omni-platform-mobile/design/zh-CN/mobile-ui-design-draft.png`
+- 系统架构图见本页开头。
+- 当前初始化不强制生成移动端 UI 图或模块图。
+- 生成按需图后，先登记到 manifest，再在本节加入直接 Markdown 图片引用。
 
 ## 🚦 项目状态
 

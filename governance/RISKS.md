@@ -7,10 +7,6 @@
 - **应对**：每次外部母版变更后必须跑 `scripts/sync-omni-template.sh <source>`，并在 `governance/CHANGELOG.md` 记录
 - **检测**：派生新项目时若用户反馈"模板里没有 X"，立即评估是否需要同步
 
-### R-002 graphify hook 在没装 Python 的机器上静默失败
-- `.claude/settings.json` 里的 hook 用 `command -v python3 >/dev/null 2>&1 &&` 保护，不会报错但也不会跑 graphify
-- **应对**：派生项目的 README 显式提示需要 `python3 + graphify` 才能让 hook 生效
-
 ### R-003 老项目的 `assets/` 用作框架约定路径
 - Go embed / Java resources / Python 包，根 `assets/` 可能有特殊语义
 - **应对**：`upgrade-existing-project.sh` 默认不写 `assets/platform/*`，必须显式 `--with-assets`
@@ -33,6 +29,38 @@
 - **应对**：触发 `open-source-fork` 路由，并运行 `check-project-baseline.sh --existing --open-source <path>`。
 - **检测**：`check-open-source-readme.sh` 检测 `Original README follows`、缺失 social preview、缺失 `zh-CN/en` 图片引用和英文 README 过短。
 
+### R-008 项目 Skill 与真实代码栈漂移
+- `.agents/skills` 可能在框架、目录或命令变化后继续描述旧行为。
+- **应对**：初始化生成 manifest schema v2 声明的8个 baseline Skill；其他 UI 能力必须由 Profile 声明并通过 vendor lock 追溯。
+- **检测**：修改 Skill 后运行 `pnpm verify:agents`，初始化回归运行 `pnpm verify:agents:baseline`；技术栈或包脚本变化时同步审查触发描述、路径与验证命令。
+
+### R-009 Agent 适配链接失效
+- 后续若为 Claude/Codex 旧目录增加逐项符号链接，源 Skill 删除或重命名可能留下 dangling link。
+- **应对**：`.agents/skills` 保持单一真值源，适配层只使用逐 Skill 符号链接，不复制正文。
+- **检测**：`scripts/util-verify-agent-skills.sh` 检测可选 `.claude/skills` 与 `.codex/skills` 中的失效链接。
+
+### R-011 CI 图片只验证资产机制，不验证视觉质量
+- 派生 CI 使用显式标记的 `ci-fixture` 字节文件测试 manifest、hash、引用和状态机，不代表真实项目图片交付。
+- **应对**：生产校验只接受 `generated_by=image_gen`；测试 fixture 必须显式设置 `PLATFORM_ALLOW_TEST_ASSET_FIXTURES=1` 且 reviewer 固定为 `ci-fixture`。
+- **检测**：真实初始化必须逐图调用 `image_gen`，并以非 fixture reviewer 完成 hash 绑定的7项人工验收。
+
+## Open Risks (0.5.0)
+
+### R-012 外部 Skill 上游漂移
+- 固定 commit 会逐渐落后于上游，新规则和安全修复不会自动进入项目。
+- 应对：只在明确维护任务中比较上游 diff，更新 vendor lock 后跑全部 Profile、负向门禁和完整派生回归。
+- 禁止：初始化时联网自动更新或运行上游安装器。
+
+### R-013 Profile 路由事实填写错误
+- surface、stack、motion、phase 如果判断错误，选择器仍可能给出形式正确但不适用的组合。
+- 应对：UI Orchestrator 必须先读技术栈、设计基线和真实页面目标；无法确认时采用最小能力并公开假设。
+- 检测：回归覆盖 React 数据端、框架中立数据端、标准微交互和非法枚举。
+
+### R-014 前端体验证据依赖真实人工与浏览器行为
+- JSON schema 可以验证字段、状态和证据路径，不能单独证明截图内容真实或用户任务一定顺畅。
+- 应对：保留 reviewer、时间、真实 build 和浏览器证据；高风险页面继续做人工任务验收和视觉检查。
+- 禁止：用初始化模板、空页面或 CI fixture 对真实项目宣称 frontend_experience_done。
+
 ## Closed Risks (0.2.x 已修)
 
 | ID | 描述 | 修复版本 |
@@ -43,7 +71,12 @@
 | C-104 | README ↔ 资产无双向校验，孤儿图和未登记引用都不报错 | 0.3.0 |
 | C-105 | check-baseline 输出无机读 STATE 行，模型容易"自由发挥" | 0.3.0 |
 | C-106 | workflow 无 Stop Conditions，image_gen 可被静默跳过 | 0.3.0 |
-| C-107 | 公开仓库派生只按老项目升级交付，README 母版和双语资产缺失 | Unreleased (`open-source-fork` + `check-open-source-readme.sh`) |
+| C-107 | 公开仓库派生只按老项目升级交付，README 母版和双语资产缺失 | 0.4.0 (`open-source-fork` + `check-open-source-readme.sh`) |
+| C-108 | 全局 MCP 自动安装/注册/索引可造成跨项目资源失控 | 0.4.0（项目内显式包装器 + 无自动索引） |
+| C-109 | Edit/Write 后自动全量 graphify 且吞错，造成性能与可观测性风险 | 0.4.0（移除 Hook，改为按需显式运行） |
+| C-110 | `validation_done` 被结构子检查提前输出，无法代表完整验证 | 0.4.0（总验证器独占状态） |
+| C-111 | 英文母版过短且未进入专用 README gate | 0.4.0（完整英文母版 + `en-project` profile） |
+| C-112 | 图片 hash 合法但内容错误仍可通过机器门禁 | 0.4.0（逐图人工验收、reviewer、时间与 hash 绑定） |
 
 ## Closed Risks (0.1.x 已修)
 

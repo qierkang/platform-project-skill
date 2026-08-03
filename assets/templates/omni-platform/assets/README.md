@@ -8,7 +8,7 @@
 - 根级统一管理：所有图片都放在根目录 `assets/` 下，避免三端各自复制。
 - 按作用域分区：平台总图放 `platform/`，子项目专属图放各自目录。
 - README 可直接引用：根 README 用 `./assets/...`，子项目 README 用 `../assets/...`。
-- 双语成对生成：每类图片都保留 `zh-CN/` 与 `en/` 两个版本。
+- 根 README 必需的项目认知图双语成对生成；子项目图按实际引用语言生成。
 
 ## 当前目录约定
 
@@ -16,6 +16,7 @@
 assets/
 ├── platform/
 │   ├── architecture/{zh-CN,en}/
+│   ├── cognition/{zh-CN,en}/
 │   ├── design/{zh-CN,en}/
 │   └── flow/
 ├── omni-platform-front/
@@ -26,6 +27,7 @@ assets/
 │   └── design/{zh-CN,en}/
 └── omni-platform-server/
     ├── architecture/{zh-CN,en}/
+    ├── design/{zh-CN,en}/
     └── api/
 ```
 
@@ -33,31 +35,34 @@ assets/
 
 ### 平台级资产
 
-- 放平台整体架构、总流程、统一视觉规范
+- `cognition/` 固定存放项目头图、业务协同流程、系统架构、工单状态流转、部署与集成拓扑
+- `architecture/`、`design/`、`flow/` 存放其他按需平台资产
 - 目录：
+  - `assets/platform/cognition/`
   - `assets/platform/architecture/`
   - `assets/platform/design/`
   - `assets/platform/flow/`
 
 ### 管理端资产
 
-- 放管理端首页截图、后台页面设计图、交互稿
+- 放按需生成的管理端 UI、模块图、页面截图和交互稿
 - 目录：
   - `assets/omni-platform-front/screenshots/`
   - `assets/omni-platform-front/design/`
 
 ### 移动端资产
 
-- 放 H5 页面截图、移动端设计图、流程页草图
+- 放按需生成的移动端 UI、模块图、页面截图和流程页草图
 - 目录：
   - `assets/omni-platform-mobile/screenshots/`
   - `assets/omni-platform-mobile/design/`
 
 ### 服务端资产
 
-- 放接口拓扑图、模块架构图、API 说明图
+- 放按需生成的服务端 UI、模块架构图、接口拓扑图和 API 说明图
 - 目录：
   - `assets/omni-platform-server/architecture/`
+  - `assets/omni-platform-server/design/`
   - `assets/omni-platform-server/api/`
 
 ## README 引用示例
@@ -65,29 +70,46 @@ assets/
 ### 根目录 README
 
 ```md
-![平台总架构图](./assets/platform/architecture/zh-CN/omni-platform-overview.png)
+![系统架构图](./assets/platform/cognition/zh-CN/omni-platform-system-architecture.png)
 ```
 
 ### 管理端 README
 
 ```md
-![平台总架构图](../assets/platform/architecture/zh-CN/omni-platform-overview.png)
+![系统架构图](../assets/platform/cognition/zh-CN/omni-platform-system-architecture.png)
 ```
 
 ### 管理端专属截图
 
 ```md
-![管理端首页截图](../assets/omni-platform-front/screenshots/zh-CN/front-home.png)
+![管理端 UI](../assets/omni-platform-front/design/zh-CN/front-ui.png)
 ```
 
-## 当前已生成资产
+## 必需与按需资产
 
-每类资产均保留两份：
+根 README 必需生成5类项目认知图，每类保留两份：
 
 - 简体中文：`<category>/zh-CN/<filename>.png`
 - English：`<category>/en/<filename>.png`
 
-新项目共需生成 7 类 × 2 语言 = 14 张图片，并全部登记到 `asset-manifest.json`。
+新项目必需生成5类 × 2语言 = 10张图片，并全部登记到 `asset-manifest.json.required`：
+
+- 项目头图
+- 业务协同流程图
+- 系统架构图
+- 工单状态流转图（非工单项目替换为核心业务对象状态图）
+- 部署与集成拓扑图
+
+front、mobile、server 的 UI 图与模块图是按需项。只有生成并在子项目 README 引用时，才登记到 `asset-manifest.json.extra`；未产生真实需求时不阻断初始化。
+
+登记按需图时同时记录类型、语言和作用域，例如：
+
+```bash
+<platform-project-skill>/scripts/register-asset.sh <项目根> assets/omni-platform-front/design/zh-CN/front-ui.png \
+  --image-type front-ui --locale zh-CN --scope front
+```
+
+生成和登记后，按 `docs/testing/checklist-图片人工验收.md` 人工确认，再用 `<platform-project-skill>/scripts/record-visual-acceptance.py` 留证。只有 `verify-visual-acceptance.py` 输出 `STATE=visual_acceptance_done` 才能进入最终验证。
 
 ## 结论
 

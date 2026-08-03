@@ -1,0 +1,147 @@
+{
+  "schema_version": 1,
+  "updated_at": "2026-07-22",
+  "policy": {
+    "mode": "project-local-adapted-guidance",
+    "automatic_install": false,
+    "automatic_update": false,
+    "global_mcp": false,
+    "provider_hooks": false,
+    "notes": "Pinned sources are provenance records. Generated projects contain reviewed local adaptations, not upstream installers or hooks."
+  },
+  "sources": [
+    {
+      "id": "ant-design",
+      "repository": "https://github.com/ant-design/ant-design",
+      "commit": "afe2c19fc03442ded9675a1260126bbda1108ca8",
+      "license": "MIT",
+      "upstream_type": "react-component-library",
+      "local_skills": [
+        "ant-design-experience"
+      ],
+      "adaptations": [
+        "dependency is opt-in",
+        "React admin/data only",
+        "no automatic package installation"
+      ],
+      "local_checksums": {
+        "ant-design-experience": "sha256:7aa167a4a06ef7160ab53ca51544aa2f17c83beb61437d6c09bee229886343f4"
+      }
+    },
+    {
+      "id": "gsap-skills",
+      "repository": "https://github.com/greensock/gsap-skills",
+      "commit": "aed9cfd3277740755f6bfc1155c7aa645403b760",
+      "license": "MIT",
+      "upstream_type": "agent-skills",
+      "local_skills": [
+        "gsap-motion",
+        "gsap-motion-advanced"
+      ],
+      "upstream_paths": [
+        "skills/gsap-core",
+        "skills/gsap-react",
+        "skills/gsap-performance",
+        "skills/gsap-timeline",
+        "skills/gsap-scrolltrigger",
+        "skills/gsap-plugins"
+      ],
+      "adaptations": [
+        "two-level motion profile",
+        "reduced-motion required",
+        "no scroll hijacking",
+        "lifecycle cleanup required"
+      ],
+      "local_checksums": {
+        "gsap-motion": "sha256:6e68296b5eb7e394939e2adbfaf83074fb0fb569575f773b0af282f45b89e2d2",
+        "gsap-motion-advanced": "sha256:c645b7c891bb9c2e6ec1b99bfca49edb1e68ede254120d4aac94ada2ef62dafe"
+      }
+    },
+    {
+      "id": "taste-skill",
+      "repository": "https://github.com/Leonxlnx/taste-skill",
+      "commit": "98565e65bc3274ddf6eb0838734341714057178b",
+      "license": "MIT",
+      "upstream_type": "agent-skills",
+      "local_skills": [
+        "taste-visual-direction"
+      ],
+      "upstream_paths": [
+        "skills/taste-skill-v1/SKILL.md"
+      ],
+      "adaptations": [
+        "stable v1 concepts",
+        "project DESIGN.md remains source of truth",
+        "stage-specific trigger"
+      ],
+      "local_checksums": {
+        "taste-visual-direction": "sha256:3292eb9d9b1d7296a44a4b3d3c7fa57333da2709c7924eebc1cf36b37a960f29"
+      }
+    },
+    {
+      "id": "ui-ux-pro-max-skill",
+      "repository": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill",
+      "commit": "1307d97a72e6c1cda572cb65471ae5ce82995218",
+      "license": "MIT",
+      "upstream_type": "agent-skills",
+      "local_skills": [
+        "ui-ux-pro-max-design-system"
+      ],
+      "upstream_paths": [
+        ".claude/skills/ui-ux-pro-max/SKILL.md"
+      ],
+      "adaptations": [
+        "design-system scope only",
+        "no installer",
+        "no symlink creation",
+        "project-local references"
+      ],
+      "local_checksums": {
+        "ui-ux-pro-max-design-system": "sha256:814304b8e4530fd7f399c9a92af5c23823366d0823160ccebfd356f1e8f710e1"
+      }
+    },
+    {
+      "id": "impeccable",
+      "repository": "https://github.com/pbakaus/impeccable",
+      "commit": "386f9883cfe1f0d6a87f3e346070374598d61e09",
+      "license": "Apache-2.0",
+      "upstream_type": "agent-skill-and-provider-hooks",
+      "local_skills": [
+        "impeccable-ui-polish"
+      ],
+      "upstream_paths": [
+        ".agents/skills/impeccable/SKILL.md"
+      ],
+      "adaptations": [
+        "review-only phase",
+        "all provider hooks removed",
+        "no root document overwrite",
+        "no installer execution"
+      ],
+      "local_checksums": {
+        "impeccable-ui-polish": "sha256:1e6ac096a8d6cb25558853e4cfba40f36abaeae6685269724c0bd1fdc93f13a5"
+      }
+    },
+    {
+      "id": "mattpocock-handoff",
+      "repository": "https://github.com/mattpocock/skills",
+      "commit": "ed37663cc5fbef691ddfecd080dff42f7e7e350d",
+      "license": "MIT",
+      "upstream_type": "agent-skills",
+      "local_skills": [
+        "handoff-project-safe"
+      ],
+      "upstream_paths": [
+        "skills/productivity/handoff/SKILL.md"
+      ],
+      "adaptations": [
+        "project-local docs/handoffs output",
+        "no system mktemp",
+        "no raw transcript or secrets"
+      ],
+      "local_checksums": {
+        "handoff-project-safe": "sha256:fbc0171677bf9d4f59e647ed93bac253511f4828b85a34698c188162bc448d1f"
+      }
+    }
+  ]
+}

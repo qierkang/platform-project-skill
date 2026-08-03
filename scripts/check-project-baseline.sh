@@ -35,22 +35,47 @@ fi
 
 PROJECT_PATH="$(cd "$PROJECT_PATH" && pwd)"
 status=0
+IS_PLATFORM_SCAFFOLD=0
+if [[ -f "$PROJECT_PATH/pnpm-workspace.yaml" ]] && \
+   find "$PROJECT_PATH" -mindepth 1 -maxdepth 1 -type d -name '*-front' -print -quit | grep -q . && \
+   find "$PROJECT_PATH" -mindepth 1 -maxdepth 1 -type d -name '*-mobile' -print -quit | grep -q . && \
+   find "$PROJECT_PATH" -mindepth 1 -maxdepth 1 -type d -name '*-server' -print -quit | grep -q .; then
+  IS_PLATFORM_SCAFFOLD=1
+fi
 
-check_path() {
+check_required_file() {
   local path="$1"
-  if [[ -e "$PROJECT_PATH/$path" ]]; then
+  if [[ -f "$PROJECT_PATH/$path" ]]; then
     echo "OK $path"
+  elif [[ "$MODE" == "existing" ]]; then
+    echo "WARN missing or not a file: $path"
   else
-    echo "WARN missing $path"
+    echo "FAIL missing or not a file: $path"
+    status=1
   fi
 }
 
-check_path "README.md"
-check_path "AGENTS.md"
+check_required_dir() {
+  local path="$1"
+  if [[ -d "$PROJECT_PATH/$path" ]]; then
+    echo "OK $path"
+  elif [[ "$MODE" == "existing" ]]; then
+    echo "WARN missing or not a directory: $path"
+  else
+    echo "FAIL missing or not a directory: $path"
+    status=1
+  fi
+}
+
+check_required_file "README.md"
+check_required_file "AGENTS.md"
 if [[ -f "$PROJECT_PATH/CLAUDE.md" || -f "$PROJECT_PATH/.claude/CLAUDE.md" ]]; then
   echo "OK CLAUDE.md"
-else
+elif [[ "$MODE" == "existing" ]]; then
   echo "WARN missing CLAUDE.md"
+else
+  echo "FAIL missing CLAUDE.md"
+  status=1
 fi
 # LICENSE：新项目必须存在（缺失即 FAIL），老项目降级为 WARN
 if [[ -f "$PROJECT_PATH/LICENSE" || -f "$PROJECT_PATH/LICENSE.md" || -f "$PROJECT_PATH/LICENSE.txt" ]]; then
@@ -61,8 +86,32 @@ else
   echo "FAIL missing LICENSE"
   status=1
 fi
-check_path "assets"
-check_path "docs"
+check_required_dir "assets"
+check_required_dir "docs"
+
+if [[ "$IS_PLATFORM_SCAFFOLD" -eq 1 ]]; then
+  check_required_file ".agents/skills/manifest.json"
+  check_required_file ".agents/vendor-skills.lock.json"
+  check_required_file ".agents/VENDOR-NOTICES.md"
+  check_required_file "scripts/util-verify-agent-skills.sh"
+  check_required_file "scripts/util-select-agent-profiles.sh"
+  check_required_file "scripts/util-verify-frontend-experience.sh"
+  check_required_file "docs/testing/checklist-前端体验验收.md"
+  check_required_file "docs/testing/frontend-experience.json"
+  check_required_file "docs/handoffs/README.md"
+fi
+
+child_agents_count="$(find "$PROJECT_PATH" -mindepth 2 -maxdepth 2 -type f -name 'AGENTS.md' 2>/dev/null | wc -l | tr -d ' ')"
+if [[ "$IS_PLATFORM_SCAFFOLD" -eq 0 ]]; then
+  echo "SKIP child AGENTS.md gate (not a generated multi-package platform scaffold)"
+elif [[ "$child_agents_count" -ge 3 ]]; then
+  echo "OK child AGENTS.md ($child_agents_count)"
+elif [[ "$MODE" == "existing" ]]; then
+  echo "WARN child AGENTS.md coverage is optional in existing mode ($child_agents_count found)"
+else
+  echo "FAIL expected package-level AGENTS.md files (found $child_agents_count, need at least 3)"
+  status=1
+fi
 
 # ---- noise scan (SIGPIPE 安全) ----
 noise_lines=()
@@ -153,95 +202,7 @@ else
   echo "OK no template-source residue"
 fi
 
-# ---- README 校验 (代码块包图 + 路径存在) ----
-set +e
-python3 - "$PROJECT_PATH" "$MODE" <<'PY'
-from pathlib import Path
-import re
-import sys
-
-root = Path(sys.argv[1])
-mode = sys.argv[2]
-bad = []
-missing_images = []
-skip_dirs = {
-    "assets", "references", "examples", "governance",
-    "node_modules", "dist", "graphify-out", ".git", "tmp",
-}
-for path in root.rglob("README.md"):
-    if any(part in skip_dirs for part in path.relative_to(root).parts[:-1]):
-        continue
-    try:
-        text = path.read_text(encoding="utf-8", errors="ignore")
-    except Exception:
-        continue
-    for match in re.finditer(r"```(?:md|markdown)\s+.*?!\[[^\]]+\]\([^)]+\).*?```", text, re.S):
-        bad.append(str(path))
-        break
-    for image_path in re.findall(r"!\[[^\]]*\]\(([^)]+)\)", text):
-        if image_path.startswith(("http://", "https://", "#")):
-            continue
-        try:
-            resolved = (path.parent / image_path).resolve()
-        except Exception:
-            missing_images.append(f"{path}: {image_path}")
-            continue
-        if not resolved.exists():
-            missing_images.append(f"{path}: {image_path}")
-
-exit_code = 0
-if bad:
-    print("FAIL README image markdown inside fenced code block:")
-    for item in bad:
-        print(" ", item)
-    exit_code = 1
-if missing_images:
-    if mode == "existing":
-        print("WARN README image path does not exist (existing project mode):")
-        for item in missing_images:
-            print(" ", item)
-    else:
-        print("FAIL README image path does not exist:")
-        for item in missing_images:
-            print(" ", item)
-        exit_code = 1
-if not bad and not missing_images:
-    print("OK README image markdown is renderable")
-    print("OK README image paths exist")
-
-sys.exit(exit_code)
-PY
-py_status=$?
-set -e
-
-if [[ "$py_status" -ne 0 ]]; then
-  status=1
-fi
-
-# ---- 资产校验 (verify-assets.sh) ----
-# 仅在 manifest 存在时跑（老项目模式或部分场景下可能无 manifest，此时仅 WARN）
 SCRIPT_DIR_LOCAL="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-if [[ -f "$PROJECT_PATH/assets/asset-manifest.json" ]]; then
-  echo "---- verify-assets ----"
-  set +e
-  bash "$SCRIPT_DIR_LOCAL/verify-assets.sh" "$PROJECT_PATH"
-  va_status=$?
-  set -e
-  if [[ "$va_status" -ne 0 ]]; then
-    if [[ "$MODE" == "existing" ]]; then
-      echo "WARN verify-assets 失败（existing 模式下降级为 WARN）"
-    else
-      status=1
-    fi
-  fi
-else
-  echo "WARN assets/asset-manifest.json 不存在，跳过资产校验"
-  if [[ "$MODE" != "existing" ]]; then
-    echo "FAIL strict 模式下 manifest 必须存在 (由 create-platform-project.sh 自动生成)"
-    status=1
-  fi
-fi
-
 # ---- open-source README baseline ----
 if [[ "$OPEN_SOURCE" -eq 1 ]]; then
   echo "---- check-open-source-readme ----"
@@ -255,9 +216,9 @@ if [[ "$OPEN_SOURCE" -eq 1 ]]; then
 fi
 
 if [[ "$status" -eq 0 ]]; then
-  echo "STATE=validation_done"
+  echo "STATE=baseline_done"
 else
-  echo "STATE=validation_failed"
+  echo "STATE=baseline_failed"
 fi
 
 exit "$status"

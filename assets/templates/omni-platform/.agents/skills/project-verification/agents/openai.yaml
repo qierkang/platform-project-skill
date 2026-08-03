@@ -1,0 +1,4 @@
+interface:
+  display_name: "Project Verification"
+  short_description: "Prove changes with focused build, runtime, Docker, and browser evidence"
+  default_prompt: "Use $project-verification to verify the current change and report real commands and evidence."

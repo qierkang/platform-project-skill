@@ -1,0 +1,4 @@
+interface:
+  display_name: "GSAP Motion"
+  short_description: "Implement purposeful, accessible, and cleanly scoped rich motion"
+  default_prompt: "Use $gsap-motion for this approved rich interaction while preserving performance and reduced-motion behavior."

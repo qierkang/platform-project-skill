@@ -61,8 +61,8 @@ Switch from `existing` to this route when any of these are true:
     - `scripts/verify-assets.sh <project-path>`;
     - `scripts/check-open-source-readme.sh <project-path>`;
     - `scripts/check-project-baseline.sh --existing --open-source <project-path>`;
-    - `~/.claude/scripts/readme-gate.py --readme <project-path>/README.md`;
-    - `~/.claude/scripts/readme-gate.py --readme <project-path>/docs/README_en.md`.
+    - `python3 scripts/readme-gate.py --readme <project-path>/README.md`;
+    - `python3 scripts/readme-gate.py --readme <project-path>/docs/README_en.md`.
 
 ## Output Contract
 
