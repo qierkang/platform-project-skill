@@ -133,7 +133,7 @@ python3 scripts/readme-gate.py --readme README.md
 scripts/validate-platform-project.sh /path/to/project
 ```
 
-狀態模型：`scaffold_done → agent_ready_done → asset_done → visual_acceptance_done → validation_done → initialization_done`
+狀態模型：`scaffold_done → agent_ready_done → style_preview_done → style_direction_done → asset_done → visual_acceptance_done → validation_done → initialization_done`
 未達 `initialization_done` 前，Agent 不得使用「完成」字眼。
 
 ---
@@ -158,7 +158,7 @@ scripts/validate-platform-project.sh /path/to/project
 不會。`upgrade-existing-project.sh` 只建立新檔案，絕不修改、移動或刪除既有檔案。
 
 **架構圖可以用 Mermaid 或 SVG 取代 `image_gen` 嗎？**  
-草稿討論可以；README 展示圖不行。最終展示圖必須是由 `image_gen` 產生並經 `register-asset.sh` 註冊的 `.png`。
+草稿討論可以；README 展示圖不行。正式圖片前必須完成5張低清預覽和使用者確認的 `style-direction.md`；最終 `.png` 由 Codex 原生 `imagegen` 產生，並連同已保存提示詞經 `register-asset.sh` 註冊。
 
 **哪些 Agent 可以使用這個技能？**  
 任何支援 `SKILL.md` 格式的 Agent：Claude Code、Codex、Cursor、OpenClaw、Windsurf。將技能目錄複製到對應路徑後重啟即可。

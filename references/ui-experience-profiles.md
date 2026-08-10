@@ -8,7 +8,7 @@ Profiles provide deterministic routing. They do not install dependencies, hooks,
 
 ## Required Facts
 
-Before UI work, determine four facts:
+Before UI work, determine five facts:
 
 | Fact | Allowed values |
 |---|---|
@@ -16,13 +16,15 @@ Before UI work, determine four facts:
 | stack | react, other |
 | motion | none, micro, rich, advanced |
 | phase | plan, build, review |
+| artifact | implementation, prototype, wireframe, design-system |
 
-Run the generated project selector with all four facts. Do not choose multiple primary UI Profiles.
+Run the generated project selector with all five facts. `artifact` defaults to `implementation` for backward compatibility, but agents must pass it explicitly when the requested deliverable is an HTML design artifact. Do not combine the isolated prototype Profile with implementation, motion, or polish Profiles.
 
 ## Routing
 
 | Condition | Profile |
 |---|---|
+| HTML prototype, wireframe, or design-system preview | ui-prototype-html only |
 | admin or data plus React | ui-enterprise-react |
 | admin or data plus another framework | ui-data-framework-neutral |
 | brand or showcase | ui-visual-premium |
@@ -33,6 +35,8 @@ Run the generated project selector with all four facts. Do not choose multiple p
 | review phase | add ui-polish |
 
 None and micro motion use CSS or native behavior first. UI polish is never an initial design source.
+
+`ui-prototype-html` uses the reviewed Baoyu Design adaptation and writes only to `docs/design/prototypes/`. It may inspect the real project design system, but it must not change production source, dependencies, or build tools. Once the user approves a prototype, switch to `artifact=implementation` for real application work.
 
 ## Quality Boundary
 
@@ -45,4 +49,5 @@ A Profile selection is guidance, not acceptance evidence. UI delivery requires a
 - GSAP is split into rich and advanced motion Profiles.
 - Impeccable is review-only and includes no provider hooks.
 - Handoff writes only to docs/handoffs.
+- Baoyu Design is prototype/HTML-only, has no installer or external publishing integration, and cannot substitute HTML screenshots for formal raster assets.
 - Headroom is intentionally excluded.

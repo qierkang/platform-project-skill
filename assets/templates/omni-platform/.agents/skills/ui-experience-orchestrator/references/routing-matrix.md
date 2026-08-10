@@ -2,13 +2,14 @@
 
 | Facts | Primary Profile | Additional Profile |
 |---|---|---|
-| admin or data plus React | ui-enterprise-react | motion by level; polish only in review |
-| brand | ui-visual-premium | motion by level; polish only in review |
-| mobile | ui-mobile-premium | motion only when touch behavior remains primary |
-| standard | baseline frontend-development | motion by level; polish only in review |
+| artifact=prototype, wireframe, or design-system | ui-prototype-html | none; Baoyu Design owns the isolated HTML artifact workflow |
+| artifact=implementation plus admin or data plus React | ui-enterprise-react | motion by level; polish only in review |
+| artifact=implementation plus brand | ui-visual-premium | motion by level; polish only in review |
+| artifact=implementation plus mobile | ui-mobile-premium | motion only when touch behavior remains primary |
+| artifact=implementation plus standard | baseline frontend-development | motion by level; polish only in review |
 | none or micro motion | no GSAP Profile | CSS and native behavior first |
 | rich motion | current primary | motion-gsap |
 | advanced motion | current primary | motion-gsap-advanced |
 | review phase | current primary | ui-polish |
 
-Only one primary UI Profile may be selected. Composable Profiles must not silently change the primary component system or design source of truth.
+Only one implementation Profile or the isolated `ui-prototype-html` Profile may be selected. Prototype work must not silently change the production component system, dependencies, or design source of truth.

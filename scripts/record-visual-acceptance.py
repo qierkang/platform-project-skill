@@ -38,6 +38,8 @@ def main() -> None:
     manifest_path = project / "assets" / "asset-manifest.json"
     acceptance_path = project / "assets" / "visual-acceptance.json"
     image_rel = args.image
+    if image_rel.startswith("assets/style-previews/"):
+        raise SystemExit("style previews are excluded from formal visual acceptance")
     image_path = (project / image_rel).resolve()
     image_path.relative_to(project)
 

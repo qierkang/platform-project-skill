@@ -19,7 +19,7 @@
 
 先 inspect + dry-run，保持非侵入原则。在基础 AI 接手层之外，评估并补齐项目 README、5类项目认知图的中英文版本、图片 manifest 和人工视觉验收记录。只有确有真实页面或稳定模块边界时，才生成 front/mobile/server 的 UI 图和模块图。
 
-代码量足够且图谱有价值时，先运行 graphify doctor，再显式构建代码图谱；不要安装自动 Hook。所有最终图片使用 image_gen，逐图登记并通过 visual_acceptance_done。完成后运行适用于老项目的 baseline、README、资产和安全检查。
+代码量足够且图谱有价值时，先运行 graphify doctor，再显式构建代码图谱；不要安装自动 Hook。图片先生成5张低清候选并等待选择，形成 `style-direction.md` 后再用 Codex 原生 `imagegen` 生成正式图，逐图连同提示词登记并通过 visual_acceptance_done。完成后运行适用于老项目的 baseline、README、资产和安全检查。
 
 未经确认不要改业务代码、技术栈、目录、数据库命名或部署策略，不要提交、推送或发布。
 ```

@@ -27,7 +27,7 @@
 <div align="center">
 
 [![License](https://img.shields.io/badge/License-MIT-blue.svg?style=for-the-badge)](LICENSE)
-[![Version](https://img.shields.io/badge/version-0.5.0-informational.svg?style=for-the-badge)](#版本说明)
+[![Version](https://img.shields.io/badge/version-0.6.0-informational.svg?style=for-the-badge)](#版本说明)
 [![Status](https://img.shields.io/badge/status-生产可用-success.svg?style=for-the-badge)](#项目状态)
 [![Bash](https://img.shields.io/badge/Bash-3.2+-4EAA25.svg?style=for-the-badge&logo=gnubash&logoColor=white)](scripts/)
 [![Template](https://img.shields.io/badge/template-omni--platform-orange.svg?style=for-the-badge)](#母版资产)
@@ -80,7 +80,7 @@ scripts/upgrade-existing-project.sh /path/to/existing-project
 | 🛡️ **非侵入原则** | 老项目只补 AI 接手层，不移动源码、不重构目录、不替换技术栈 |
 | ✅ **可校验交付** | 内置 README gate、资产校验、基线检查，完成前必须过验证，不允许虚报 |
 | 📦 **母版内置** | `omni-platform` 母版快照随 skill 一起发布，无需网络拉取，离线可用 |
-| 🤖 **Codex 项目级能力** | 新项目内置 .agents/skills 单一真值源、8个 baseline Skill、7类动态 UI Profile 和 OpenAI 展示元数据 |
+| 🤖 **Codex 项目级能力** | 新项目内置 .agents/skills 单一真值源、8个 baseline Skill、8类动态 UI Profile 和 OpenAI 展示元数据 |
 | 🎨 **高级 UI/UX 链路** | Ant Design、Taste、UI UX Pro Max、GSAP、Impeccable 与 Data Product UX 按阶段组合，不互相争抢规则 |
 | 🧪 **体验证据门禁** | 真实页面必须提供构建、桌面/移动、状态、无障碍、数据语义和动效清理证据 |
 | 🔌 **兼容主流 Agent** | Claude Code、Codex、Cursor、OpenClaw……任何支持 SKILL.md 的 Agent 均可调用 |
@@ -89,11 +89,11 @@ scripts/upgrade-existing-project.sh /path/to/existing-project
 
 ## 项目概述
 
-**platform-project-skill** 是一套专为 AI 编程工作流设计的项目脚手架技能包——新项目生成完整骨架（目录 · Docker · README · AGENTS.md · CLAUDE.md · graphify 基线），同时注入8个基础 Skill、7类动态 UI Profile、数据产品体验规则和可验证的前端交付门禁；老项目则非侵入式补齐 AI 接手层，业务代码零修改。新项目提供可选的项目级 codebase-memory-mcp 安全包装脚本，但不会下载二进制、注册全局 MCP、启动 watcher 或自动索引。
+**platform-project-skill** 是一套专为 AI 编程工作流设计的项目脚手架技能包——新项目生成完整骨架（目录 · Docker · README · AGENTS.md · CLAUDE.md · graphify 基线），同时注入8个基础 Skill、8类动态 UI Profile、Baoyu Design 高保真 HTML 原型能力、数据产品体验规则和可验证的前端交付门禁；老项目则非侵入式补齐 AI 接手层，业务代码零修改。新项目提供可选的项目级 codebase-memory-mcp 安全包装脚本，但不会下载二进制、注册全局 MCP、启动 watcher 或自动索引。
 
 默认基础设施策略：优先复用当前环境已有 PostgreSQL / Redis。共享服务可达时只创建项目自己的 database / schema / role / namespace；只有共享基础设施不存在或用户明确要求隔离时，才启用 `standalone-infra` profile 创建独立数据库/Redis 容器。
 
-> **English summary**: platform-project-skill is a SKILL.md-format scaffold and governance system for Claude Code, Codex, and Cursor. It creates an offline multi-package platform baseline with eight core Skills, seven deterministic UI Profiles, pinned third-party provenance, data-product UX guidance, and evidence-gated frontend delivery. Existing-project upgrades remain inspect-first and non-invasive.
+> **English summary**: platform-project-skill is a SKILL.md-format scaffold and governance system for Claude Code, Codex, and Cursor. It creates an offline multi-package platform baseline with eight core Skills, eight deterministic UI Profiles, isolated Baoyu Design HTML prototyping, pinned third-party provenance, data-product UX guidance, and evidence-gated frontend delivery. Existing-project upgrades remain inspect-first and non-invasive.
 >
 > If this saves you time, a ⭐ helps others find it.
 
@@ -125,12 +125,13 @@ scripts/upgrade-existing-project.sh /path/to/existing-project
 | handoff-project-safe | 把当前任务压缩成项目内可接手交接 | 阶段收口或切换会话 |
 | ui-experience-orchestrator | 选择正确的 UI、数据、动效和精修 Profile | 每次页面设计或实现前 |
 
-### 7类动态 UI Profile
+### 8类动态 UI Profile
 
-Profile 由 surface、stack、motion、phase 四项事实决定，而不是由 Agent 凭感觉选择。
+Profile 由 surface、stack、motion、phase、artifact 五项事实决定，而不是由 Agent 凭感觉选择。`prototype / wireframe / design-system` 只进入隔离的 Baoyu HTML 工作流；`implementation` 才进入真实项目技术栈。
 
 | Profile | 适用页面 | 组合能力 |
 |---|---|---|
+| ui-prototype-html | 高保真 HTML 原型、线框、设计系统预览 | Baoyu Design 方法、交互状态、localhost 浏览器验证；不改生产代码 |
 | ui-enterprise-react | React 管理后台、运营平台、数据产品 | Ant Design + 设计系统 + Data Product UX |
 | ui-data-framework-neutral | Vue、Svelte 等非 React 数据界面 | 设计系统 + Data Product UX，不强制 Ant Design |
 | ui-visual-premium | 官网、品牌页、展示型 Web | Taste 视觉方向 + UI UX Pro Max |
@@ -151,6 +152,7 @@ Profile 由 surface、stack、motion、phase 四项事实决定，而不是由 A
 | UI UX Pro Max | 设计 Token、组件状态、响应式和设计系统 | [github.com/nextlevelbuilder/ui-ux-pro-max-skill](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) | 只承担设计系统阶段，不做第二个视觉总监 |
 | Impeccable | 页面实现后的视觉与交互精修 | [github.com/pbakaus/impeccable](https://github.com/pbakaus/impeccable) | 移除 provider Hook、安装器和根文档覆盖 |
 | Handoff | 把阶段成果压缩成下一位 Agent 可继续执行的交接 | [github.com/mattpocock/skills/tree/main/skills/productivity/handoff](https://github.com/mattpocock/skills/tree/main/skills/productivity/handoff) | 只写 docs/handoffs，不使用系统临时目录 |
+| Baoyu Design | 高保真 HTML 原型、线框、交互探索和设计系统预览 | [github.com/JimLiu/baoyu-design](https://github.com/JimLiu/baoyu-design) | 固定 commit 的项目内安全适配；只写 docs/design/prototypes，不替代生产代码或位图 |
 
 所有外部来源都在 .agents/vendor-skills.lock.json 中固定 commit、许可证、本地 SHA256 和安全适配记录，并由 .agents/VENDOR-NOTICES.md 保留第三方声明。初始化不会运行上游安装器、自动更新、全局 MCP、代理服务或 provider Hook；Headroom 已明确排除。
 
@@ -169,9 +171,9 @@ Profile 由 surface、stack、motion、phase 四项事实决定，而不是由 A
 ### 一次页面任务如何执行
 
     业务目标与真实数据
-      → 确认 surface / stack / motion / phase
-      → 选择一个主 UI Profile
-      → 必要时用 image_gen 生成设计稿
+      → 确认 surface / stack / motion / phase / artifact
+      → HTML 设计产物选择 ui-prototype-html；真实实现选择一个生产 UI Profile
+      → 必要时按图片编排门禁用 Codex 原生 imagegen 生成设计稿
       → 实现页面、数据状态和交互
       → 按需启用 GSAP
       → 页面运行后执行 ui-polish
@@ -181,7 +183,7 @@ Profile 由 surface、stack、motion、phase 四项事实决定，而不是由 A
 
 示例：
 
-    bash scripts/util-select-agent-profiles.sh --surface data --stack react --motion advanced --phase review
+    bash scripts/util-select-agent-profiles.sh --surface data --stack react --motion advanced --phase review --artifact implementation
 
 该组合会选择 ui-enterprise-react、motion-gsap-advanced 和 ui-polish，但不会加载移动端 Profile 或无关后端 Skill。
 
@@ -189,7 +191,7 @@ Profile 由 surface、stack、motion、phase 四项事实决定，而不是由 A
 
 | 方案 | Agent 直接调用 | 老项目非侵入升级 | 动态 UI Profile | UX 证据门禁 | 离线母版 | Graphify |
 |---|:---:|:---:|:---:|:---:|:---:|:---:|
-| **Platform Project Skill** | ✅ | ✅ | ✅ 7类 | ✅ | ✅ | ✅ |
+| **Platform Project Skill** | ✅ | ✅ | ✅ 8类 | ✅ | ✅ | ✅ |
 | 手动搭建 | ❌ | ❌ | ❌ | ❌ | ✅ | ❌ |
 | Cookiecutter / Yeoman | ❌ | ❌ | ❌ | ❌ | ✅ | ❌ |
 | GitHub Template | ❌ | ❌ | ❌ | ❌ | 取决于模板 | ❌ |
@@ -313,7 +315,7 @@ scripts/check-project-baseline.sh --existing --open-source /path/to/project
 - 批量替换项目名、目录名、服务名和 README 身份信息
 - 自动生成 README.md、AGENTS.md、CLAUDE.md、START-HERE.md
 - 初始化8个 baseline Skill，并附带按需 UI Profile Skill；安全 Handoff 与 UI 路由器默认可用
-- 确定性 UI Profile：企业数据端、框架中立数据端、高级视觉、移动端、GSAP 动效和 Impeccable 精修按 surface/stack/motion/phase 路由
+- 确定性 UI Profile：Baoyu HTML 原型与企业数据端、框架中立数据端、高级视觉、移动端、GSAP 动效和 Impeccable 精修按 surface/stack/motion/phase/artifact 路由
 - 外部能力通过 vendor lock 固定来源、commit、许可证、本地 checksum 和安全适配；不运行上游安装器、Hook 或全局配置
 - 数据产品体验门禁覆盖表格、筛选、图表、批量操作、数据状态、响应式、无障碍和动效清理
 - 每个 Skill 使用精确 `description` 触发，复杂清单按需下沉到 `references/`，并提供 `agents/openai.yaml`
@@ -330,12 +332,15 @@ scripts/check-project-baseline.sh --existing --open-source /path/to/project
 
 ### 资产与图谱管理
 
+- 正式生图前先生成同一项目概览的5张低清风格候选，展示后等待用户选择；当前用户明确要求跳过时必须记录授权原文
+- 通过轻量编排层路由 Baoyu 的 Cover / Infographic / XHS / Comic 策划能力，最终位图统一交给 Codex 原生 `imagegen`
+- 用户一次性确认 palette、rendering、mood、typography、text level、locale、reference 和 required/optional 范围后，写入 `assets/style-direction.md`
 - 根 README 强制生成5类项目认知图：项目头图、业务协同流程、系统架构、工单状态流转、部署与集成拓扑
 - 每类认知图生成 `zh-CN` 与 `en` 两套，共10张；中文根 README 与英文 README 分别引用对应版本
 - front、mobile、server 的 UI 图和模块图改为按需项，没有真实展示需求时不阻断初始化
 - 每张 required 和已生成 optional 图必须通过7项人工验收并留下 reviewer、时间和当前 hash 证据
 - 维护架构图、设计图、流程图的 prompt 模板（`assets/prompts/`）
-- 最终展示图必须通过 `image_gen` 生成，通过 `register-asset.sh` 注册到 manifest
+- 最终展示图必须继承 `style-direction.md`，通过 Codex 原生 `imagegen` 生成，并通过 `register-asset.sh` 注册到 manifest
 - `verify-assets.sh` 检测孤儿图和未注册资产，防止 README 断链
 - 运行 `pnpm graphify:doctor` 检查图谱环境；仅在明确需要时执行 `pnpm graphify:build`
 
@@ -346,14 +351,15 @@ scripts/check-project-baseline.sh --existing --open-source /path/to/project
 | 层级 | 技术 / 资产 | 说明 |
 |---|---|---|
 | Skill 入口 | `SKILL.md` | 触发描述、路由规则和最小执行约束 |
-| UI Profile | `.agents/skills/manifest.json` | surface/stack/motion/phase 的确定性路由、冲突和组合规则 |
+| UI Profile | `.agents/skills/manifest.json` | surface/stack/motion/phase/artifact 的确定性路由、冲突和组合规则 |
 | 外部来源治理 | `.agents/vendor-skills.lock.json` | 固定 commit、许可证、本地 SHA256 与安全适配 |
 | 前端体验门禁 | `util-verify-frontend-experience.sh` | 构建、浏览器、数据状态、无障碍、响应式和动效证据 |
 | 规则文档 | `references/*.md` | 新项目、老项目、README、assets、graphify 详细规则，按需加载 |
 | 自动化脚本 | Bash | 扫描、创建、升级、校验、同步，每个脚本均可独立调用 |
 | 母版资产 | `assets/templates/omni-platform/` | 官方平台母版快照，新项目的唯一来源 |
 | 架构图 | `assets/architecture/{zh-CN,en}/*.png` | skill 自身的中英文工作流图和资源地图 |
-| 视觉生成 | `image_gen` | 最终架构图、设计图、流程图的生成工具 |
+| 图片编排 | `image-orchestration.md` | Baoyu 场景策划路由、5图预览、一次确认与风格方向门禁 |
+| 视觉生成 | Codex `imagegen` | 从已保存提示词生成最终位图 |
 | README 校验 | `scripts/readme-gate.py` | README 内容完整性与结构合规检查 |
 
 ---
@@ -375,7 +381,7 @@ scripts/inspect-project.sh          ← 扫描项目现状
 │ create-platform-    │ upgrade-existing-             │
 │ project.sh          │ project.sh                    │
 │     ↓               │     ↓                         │
-│ image_gen（架构图）  │ verify-assets.sh              │
+│ 5图预览 → 用户选择   │ style-direction → imagegen    │
 └─────────────────────┴──────────────────────────────┘
     ↓
 scripts/check-project-baseline.sh
@@ -440,16 +446,19 @@ platform-project-skill/
 | `scripts/create-platform-project.sh <slug> <parent> [name] [cn]` | 从 omni-platform 母版创建新平台项目 |
 | `scripts/upgrade-existing-project.sh <path> [flags]` | 非侵入式升级老项目，补齐 AI 接手层 |
 | `scripts/verify-assets.sh <path>` | 校验资产注册表，检测孤儿图和缺失图 |
+| `scripts/record-style-preview.py <project> ...` | 登记单张低清风格候选及提示词，不进入正式资产 |
+| `scripts/verify-style-previews.py <project>` | 校验5张差异化候选或当前用户的显式跳过授权 |
+| `scripts/verify-style-direction.py <project>` | 校验用户一次性确认的项目视觉方向 |
 | `scripts/record-visual-acceptance.py <project> <image> ...` | 逐图记录人工验收人、时间、hash 和7项检查结果 |
 | `scripts/verify-visual-acceptance.py <project>` | 验证全部 required 与已生成 optional 图片具有当前人工验收证据 |
 | `scripts/check-open-source-readme.sh <path>` | 校验公开仓库派生 README：默认中文、完整英文版、顶部介绍图、双语图片 |
 | `scripts/check-project-baseline.sh [--existing] [--open-source] <path>` | 结构基线校验，输出 `baseline_done/failed`；`--open-source` 追加公开 README 检查 |
 | `scripts/validate-platform-project.sh <path>` | 新项目统一总验证，覆盖 Agent baseline/Profile、前端体验契约、资产、结构、README 与双 Compose，独占 `validation_done/failed` |
 | `assets/templates/omni-platform/scripts/util-verify-agent-skills.sh` | 校验8个 baseline、全部 Profile、vendor lock、Skill 元数据和禁止副作用规则 |
-| `assets/templates/omni-platform/scripts/util-select-agent-profiles.sh` | 根据 surface/stack/motion/phase 确定性选择 UI Profile |
+| `assets/templates/omni-platform/scripts/util-select-agent-profiles.sh` | 根据 surface/stack/motion/phase/artifact 确定性选择 UI Profile |
 | `assets/templates/omni-platform/scripts/util-verify-frontend-experience.sh` | 初始化校验体验契约，真实 UI 交付校验浏览器、状态、可访问性与动效证据 |
 | `scripts/run-derived-regression.sh [--full]` | 在 Skill 自身 `tmp/` 派生并执行正负向回归；`--full` 追加安装与构建 |
-| `scripts/register-asset.sh <project> <image-path>` | 注册新生成的图片到 `asset-manifest.json` |
+| `scripts/register-asset.sh <project> <image-path> <prompt-path>` | 在 style_direction_done 后注册正式图片到 `asset-manifest.json` |
 | `scripts/add-star-history.sh <project> <owner>/<repo>` | 首次公开发布后向中英文 README 写入真实 Star History，并用于二次提交 |
 | `scripts/sync-omni-template.sh` | 从上游同步 omni-platform 母版到最新版本 |
 
@@ -482,11 +491,13 @@ scripts/sync-omni-template.sh
 ### 新增图片资产
 
 ```bash
-# 1. 用 image_gen 生成图片
-# 2. 注册到 manifest
-scripts/register-asset.sh <project> assets/platform/cognition/zh-CN/<slug>-project-hero.png
+# 1. 对同一项目概览生成5张 normal/1K 预览与提示词，展示并等待选择
+# 2. 一次性确认并写 assets/style-direction.md
+# 3. 用 Codex 原生 imagegen 从已保存、继承 style-direction 的提示词生成正式图
+# 4. 注册到 manifest
+scripts/register-asset.sh <project> assets/platform/cognition/zh-CN/<slug>-project-hero.png assets/prompts/project-cognition-image-prompt-zh-CN.md
 
-# 3. 校验无孤儿图
+# 5. 校验无孤儿图
 scripts/verify-assets.sh .
 ```
 
@@ -529,7 +540,7 @@ scripts/check-project-baseline.sh --existing --open-source /path/to/forked-proje
 ## 项目状态
 
 - 当前状态：`生产可用`
-- 版本阶段：`0.5.0 · Stable`
+- 版本阶段：`0.6.0 · Stable`
 - 维护方式：随 `omni-platform` 母版持续同步
 - 兼容范围：`macOS / Linux · Bash 3.2+ · Claude Code / Codex / Cursor / OpenClaw`
 - 已知风险与回归证据：见 [governance/RISKS.md](./governance/RISKS.md)
@@ -545,7 +556,7 @@ scripts/check-project-baseline.sh --existing --open-source /path/to/forked-proje
 scripts/create-platform-project.sh my-platform /path/to/parent "My Platform" "我的平台"
 ```
 
-执行完成后，必须等 `STATE=initialization_done` 才向用户报告完成。流程：`scaffold_done → agent_ready_done → asset_done → visual_acceptance_done → validation_done → initialization_done`，禁止跨越任何阶段。
+执行完成后，必须等 `STATE=initialization_done` 才向用户报告完成。流程：`scaffold_done → agent_ready_done → style_preview_done → style_direction_done → asset_done → visual_acceptance_done → validation_done → initialization_done`，禁止跨越任何阶段。
 </details>
 
 <details>
@@ -562,7 +573,7 @@ scripts/create-platform-project.sh my-platform /path/to/parent "My Platform" "�
 <details>
 <summary><strong>架构图可以用 Mermaid / SVG 代替 image_gen 吗？</strong></summary>
 
-不可以。README 里的展示图必须通过 `image_gen` 生成最终 `.png`，并通过 `register-asset.sh` 注册到 `asset-manifest.json`。
+不可以。README 里的展示图必须先完成风格预览和用户确认，再通过 Codex 原生 `imagegen` 生成最终 `.png`，并通过 `register-asset.sh` 注册到 `asset-manifest.json`。
 
 Mermaid / SVG / HTML 只用于过程讨论和草稿，不是最终交付物。`verify-assets.sh` 会检测未注册的孤儿图并报错阻断流程。
 </details>
@@ -611,7 +622,8 @@ gate 通过 + 所有占位符已替换 = README done。否则不允许向用户�
 | 版本 | 状态 | 变更摘要 |
 |------|------|---------|
 | `Unreleased` | 开发中 | 后续兼容性与母版演进 |
-| `0.5.0` | 当前 | 确定性 UI Profile、安全外部 Skill 适配、数据产品 UX、前端体验证据门禁 |
+| `0.6.0` | 当前 | Baoyu HTML 原型隔离路由、图片场景编排、5图风格预览与视觉方向门禁 |
+| `0.5.0` | 归档 | 确定性 UI Profile、安全外部 Skill 适配、数据产品 UX、前端体验证据门禁 |
 | `0.4.0` | 归档 | 安全 MCP、6-Skill 基线、双语认知图、hash 绑定人工验收、locale gate、显式 graphify、完整派生 CI |
 | `0.3.0` | 归档 | 双路径工作流、资产注册校验、README gate 集成 |
 | `0.2.0` | 归档 | 老项目升级脚本、non-invasive 原则落地 |

@@ -99,11 +99,12 @@ docs/
 | `project-verification` | 构建、测试、Docker、HTTP、浏览器验证 |
 | `handoff-project-safe` | 阶段收口、会话切换和项目内交接 |
 | `ui-experience-orchestrator` | 页面设计或实现前选择唯一主 UI Profile，并按需叠加动效与精修 |
+| `baoyu-design-prototyping` | 高保真 HTML 原型、线框、交互探索和设计系统预览；不得作为生产代码或正式图片 |
 
 - `.agents/skills/` 是 Skill 真值目录，不在 `AGENTS.md` 重复完整工作流。
 - `SKILL.md` 只保留触发条件和执行骨架，详细清单放在 Skill 自己的 `references/`。
 - 修改任意项目 Skill 后运行 `pnpm verify:agents`；验证初始化必需集合时运行 `pnpm verify:agents:baseline`。
-- UI 工作开始前必须确定 surface、stack、motion、phase，并运行 scripts/util-select-agent-profiles.sh；禁止同时选择多个主 UI Profile。
+- UI 工作开始前必须确定 surface、stack、motion、phase、artifact，并运行 scripts/util-select-agent-profiles.sh；prototype/wireframe/design-system 只选 ui-prototype-html，implementation 才进入生产 UI Profile。
 - Ant Design 只用于 React 管理端或数据产品；移动端和既有其他组件体系不得被强制替换。
 - rich/advanced 动效才启用 GSAP；none/micro 优先 CSS。ui-polish 只在真实页面运行后启用。
 - 实际 UI 交付必须填写 docs/testing/frontend-experience.json 并通过 pnpm verify:frontend-experience；初始化只验证 --contract。
@@ -131,10 +132,15 @@ docs/
 
 ## 设计图生成规则
 
-1. 根 README 必须生成5类项目认知图的 `zh-CN` 和 `en` 两套，共10张；中文根 README 与 `docs/README_en.md` 分别直接引用对应语言版本
-2. 5类认知图统一放到 `assets/platform/cognition/{zh-CN,en}/`：项目头图、业务协同流程、系统架构、工单状态流转、部署与集成拓扑
-3. 管理端、移动端、服务端的 UI 图和模块图属于按需项，不得为了凑齐初始化数量生成空洞占位图
-4. 按需图生成后必须登记到 `asset-manifest.json.extra`，并由对应子项目 README 直接引用
-5. 所有最终图片必须通过 `image_gen` 生成，不得用 Mermaid、SVG、HTML 截图或本地脚本伪装
-6. 新增图片后，必须同步更新 `assets/README.md` 和实际使用该图的 README 引用路径
-7. required 和所有已生成 optional 图片必须按 `docs/testing/checklist-图片人工验收.md` 留证，`visual_acceptance_done` 前不得报告初始化完成
+1. 图片先走 `platform-project-skill/references/image-orchestration.md`：项目头图用 Cover 策划，架构/流程/拓扑用 Infographic 策划，多页卡片和漫画只作为已确认 optional 场景；最终统一由 Codex 原生 `imagegen` 渲染
+2. 正式生图前必须对同一项目概览生成5张 `16:9`、`normal` / `1K` 候选与提示词，展示后等待用户选择；除非当前用户明确授权跳过，不得直接生成正式图
+3. 预览仅放 `assets/style-previews/`，不得登记、写入正式 README 或进入 visual acceptance；深蓝/青色霓虹最多1张，且无品牌依据时不得作为默认
+4. 用户选择后一次性确认 palette、rendering、mood、typography、text level、locale、references、required/optional 范围和布局变化权限，写入 `assets/style-direction.md`
+5. `style_preview_done` 和 `style_direction_done` 前不得登记正式图片；所有正式提示词继承 `style-direction.md`
+6. 根 README 必须生成5类项目认知图的 `zh-CN` 和 `en` 两套，共10张；中文根 README 与 `docs/README_en.md` 分别直接引用对应语言版本
+7. 5类认知图统一放到 `assets/platform/cognition/{zh-CN,en}/`：项目头图、业务协同流程、系统架构、工单状态流转、部署与集成拓扑
+8. 管理端、移动端、服务端的 UI 图和模块图属于按需项，不得为了凑齐初始化数量生成空洞占位图
+9. 按需图生成后必须登记到 `asset-manifest.json.extra`，并由对应子项目 README 直接引用
+10. 所有最终图片必须通过 Codex 原生 `imagegen` 生成，不得用 Mermaid、SVG、HTML 截图或本地脚本伪装
+11. 新增图片后，必须同步更新 `assets/README.md` 和实际使用该图的 README 引用路径
+12. required 和所有已生成 optional 图片必须按 `docs/testing/checklist-图片人工验收.md` 留证，`visual_acceptance_done` 前不得报告初始化完成

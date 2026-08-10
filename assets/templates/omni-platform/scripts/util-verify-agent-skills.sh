@@ -56,7 +56,7 @@ const baseline = uniqueStrings(manifest.baseline, 'manifest baseline', false)
 const profiles = manifest.profiles && typeof manifest.profiles === 'object' && !Array.isArray(manifest.profiles) ? manifest.profiles : {}
 if (Object.keys(profiles).length === 0) fail('manifest profiles must be a non-empty object')
 const selection = manifest.selection && typeof manifest.selection === 'object' ? manifest.selection : {}
-for (const key of ['required_facts','routing_skills','surfaces','stacks','motion_levels','phases','primary_ui_profiles','composable_profiles']) {
+for (const key of ['required_facts','routing_skills','surfaces','stacks','motion_levels','phases','artifacts','primary_ui_profiles','composable_profiles']) {
   uniqueStrings(selection[key], 'manifest selection.' + key, false)
 }
 const declared = new Set(baseline)

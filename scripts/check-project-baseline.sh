@@ -99,6 +99,10 @@ if [[ "$IS_PLATFORM_SCAFFOLD" -eq 1 ]]; then
   check_required_file "docs/testing/checklist-前端体验验收.md"
   check_required_file "docs/testing/frontend-experience.json"
   check_required_file "docs/handoffs/README.md"
+  check_required_file "assets/style-previews/manifest.json"
+  check_required_file "assets/style-previews/README.md"
+  check_required_file "assets/style-previews/project-overview-brief.template.md"
+  check_required_file "assets/style-direction.template.md"
 fi
 
 child_agents_count="$(find "$PROJECT_PATH" -mindepth 2 -maxdepth 2 -type f -name 'AGENTS.md' 2>/dev/null | wc -l | tr -d ' ')"

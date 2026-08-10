@@ -34,6 +34,17 @@ if [[ ! -d "$PROJECT_PATH" ]]; then
 fi
 PROJECT_PATH="$(cd "$PROJECT_PATH" && pwd)"
 
+if ! python3 "$SCRIPT_DIR/verify-style-previews.py" "$PROJECT_PATH"; then
+  echo "FAIL formal assets require STATE=style_preview_done"
+  echo "STATE=asset_failed"
+  exit 1
+fi
+if ! python3 "$SCRIPT_DIR/verify-style-direction.py" "$PROJECT_PATH"; then
+  echo "FAIL formal assets require STATE=style_direction_done"
+  echo "STATE=asset_failed"
+  exit 1
+fi
+
 python3 - "$PROJECT_PATH" "$HASH_REGISTRY" <<'PY'
 import hashlib, json, os, re, sys
 from pathlib import Path
@@ -58,6 +69,21 @@ oks.append("A. asset-manifest.json 存在")
 manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
 required = manifest.get("required", []) or []
 extra = manifest.get("extra", []) or []
+
+def project_asset(rel, label):
+    if not isinstance(rel, str) or not rel or Path(rel).is_absolute():
+        fails.append(f"{label} 必须是项目内相对路径: {rel!r}")
+        return None
+    candidate = (project / rel).resolve()
+    try:
+        normalized = candidate.relative_to(project)
+    except ValueError:
+        fails.append(f"{label} 越出项目边界: {rel}")
+        return None
+    if not normalized.parts or normalized.parts[0] != "assets":
+        fails.append(f"{label} 必须位于 assets/: {rel}")
+        return None
+    return candidate
 
 # A2: schema v2 固定根 README 5 类认知图 × 2 语言
 if manifest.get("schema_version") == 2:
@@ -91,7 +117,10 @@ for entry in required:
     sha = entry.get("sha256")
     generated_at = entry.get("generated_at")
     generated_by = entry.get("generated_by")
-    image_abs = project / rel
+    prompt_rel = entry.get("prompt_file")
+    image_abs = project_asset(rel, "B. required 图片路径")
+    if image_abs is None:
+        continue
 
     if not generated_at:
         fails.append(f"B. required 未生成: {rel} (generated_at=null)")
@@ -100,6 +129,13 @@ for entry in required:
         ALLOW_TEST_FIXTURES and generated_by == "ci-fixture"
     ):
         fails.append(f"B. required 生成来源无效: {rel} (generated_by={generated_by!r})")
+        continue
+    prompt_abs = project_asset(prompt_rel, "B. required 提示词路径") if prompt_rel else None
+    if prompt_abs is None or not prompt_abs.is_file():
+        fails.append(f"B. required 正式提示词缺失: {rel} prompt={prompt_rel!r}")
+        continue
+    if "style-direction.md" not in prompt_abs.read_text(encoding="utf-8", errors="ignore"):
+        fails.append(f"B. required 提示词未继承 style-direction.md: {prompt_rel}")
         continue
     if not image_abs.is_file():
         fails.append(f"C. required 文件缺失: {rel}")
@@ -121,11 +157,21 @@ for entry in extra:
     rel = entry.get("path", "")
     sha = entry.get("sha256")
     generated_by = entry.get("generated_by")
-    image_abs = project / rel
+    prompt_rel = entry.get("prompt_file")
+    image_abs = project_asset(rel, "B. extra 图片路径")
+    if image_abs is None:
+        continue
     if generated_by != "image_gen" and not (
         ALLOW_TEST_FIXTURES and generated_by == "ci-fixture"
     ):
         fails.append(f"B. extra 生成来源无效: {rel} (generated_by={generated_by!r})")
+        continue
+    prompt_abs = project_asset(prompt_rel, "B. extra 提示词路径") if prompt_rel else None
+    if prompt_abs is None or not prompt_abs.is_file():
+        fails.append(f"B. extra 正式提示词缺失: {rel} prompt={prompt_rel!r}")
+        continue
+    if "style-direction.md" not in prompt_abs.read_text(encoding="utf-8", errors="ignore"):
+        fails.append(f"B. extra 提示词未继承 style-direction.md: {prompt_rel}")
         continue
     if not image_abs.is_file():
         warns.append(f"extra 文件缺失（已登记）: {rel}")
@@ -161,6 +207,9 @@ for readme in project.rglob("README*.md"):
         readme_image_refs.append((readme.relative_to(project), str(rel)))
 
 manifest_paths = {e["path"] for e in required + extra}
+preview_manifest_paths = sorted(path for path in manifest_paths if path and path.startswith("assets/style-previews/"))
+if preview_manifest_paths:
+    fails.append(f"A3. style previews cannot be formal assets: {preview_manifest_paths}")
 
 # E: 所有 README 引用必须在 manifest (去重)
 seen_e = set()

@@ -14,6 +14,8 @@
 
 ```text
 assets/
+├── style-previews/                  # 5张低清候选与提示词，非正式资产
+├── style-direction.template.md      # 用户选择后的视觉方向模板
 ├── platform/
 │   ├── architecture/{zh-CN,en}/
 │   ├── cognition/{zh-CN,en}/
@@ -87,6 +89,13 @@ assets/
 
 ## 必需与按需资产
 
+正式资产生成前先完成两道门禁：
+
+1. 对同一份 `style-previews/project-overview-brief.md` 生成5张差异明显的 `16:9`、`normal` / `1K` 候选及提示词；展示后等待用户选择。候选不得登记、进入正式 README 或人工视觉验收。
+2. 一次性确认视觉选项并由 `style-direction.template.md` 生成 `style-direction.md`。只有 `verify-style-previews.py` 与 `verify-style-direction.py` 分别输出 `style_preview_done`、`style_direction_done` 后，才能登记正式图。
+
+场景路由：项目头图、README Hero、Social Preview 使用 Cover 构图；架构、流程、状态、拓扑、对比和模块关系使用 Infographic 信息组织；XHS 多页卡片和 Comic 叙事图只在明确需要时作为 optional；位图统一由 Codex 原生 `imagegen` 生成。
+
 根 README 必需生成5类项目认知图，每类保留两份：
 
 - 简体中文：`<category>/zh-CN/<filename>.png`
@@ -106,6 +115,7 @@ front、mobile、server 的 UI 图与模块图是按需项。只有生成并在�
 
 ```bash
 <platform-project-skill>/scripts/register-asset.sh <项目根> assets/omni-platform-front/design/zh-CN/front-ui.png \
+  assets/prompts/subproject-image-prompt-zh-CN.md \
   --image-type front-ui --locale zh-CN --scope front
 ```
 

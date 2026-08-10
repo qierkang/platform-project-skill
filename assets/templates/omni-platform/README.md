@@ -27,6 +27,8 @@
 
 根 README 固定提供5类项目认知图，分别回答“项目是什么、业务怎么协同、系统怎么组成、核心对象怎么流转、系统怎么部署集成”。
 
+正式生成前，先基于同一份项目概览生成5张低清 `16:9` 风格候选并等待用户选择；一次性确认结果写入 `assets/style-direction.md`。候选只保存在 `assets/style-previews/`，不得登记、进入本 README 或参与正式图片人工验收。项目头图采用 Cover 构图，架构/流程/状态/拓扑采用 Infographic 信息组织，最终统一由 Codex 原生 `imagegen` 渲染。
+
 ![项目头图](./assets/platform/cognition/zh-CN/omni-platform-project-hero.png)
 
 ![业务协同流程图](./assets/platform/cognition/zh-CN/omni-platform-business-collaboration-flow.png)
@@ -39,6 +41,7 @@
 
 - 必需资产目录：`./assets/platform/cognition/zh-CN/`
 - 提示词留档：`./assets/prompts/project-cognition-image-prompt-zh-CN.md`
+- 风格方向：`./assets/style-direction.md`（用户选择后生成）
 
 ## 📋 项目概述
 
@@ -58,12 +61,12 @@
 - **共享基础设施优先**：根目录预置 `docker-compose.yml`，默认复用共享 PostgreSQL / Redis；只有共享服务不可用时才启用独立容器 profile。
 - **适合继续二开**：当前既能做测试模板，也能继续派生真实业务平台项目。
 - **根级统一命令**：已经补齐 `pnpm doctor / install:all / build / docker:up / docker:down` 这类母版级统一入口。
-- **高级 UI Profile**：按页面类型确定性选择 Ant Design、Taste、UI UX Pro Max、数据产品 UX、GSAP 和安全精修能力，不把全部规则同时触发。
+- **高级 UI Profile**：HTML 原型自动选择 Baoyu Design；真实实现再按页面类型选择 Ant Design、Taste、UI UX Pro Max、数据产品 UX、GSAP 和安全精修能力，不把原型与生产规则同时触发。
 - **体验证据门禁**：真实页面交付必须覆盖桌面/移动、数据状态、键盘焦点、减少动效、布局稳定和动效清理。
 
 ## 🤖 内置 AI 开发与高级 UI/UX 能力
 
-本项目不是只有目录骨架。初始化时已经注入8个基础 Skill、7类动态 UI Profile、外部来源锁和前端体验验收契约。Agent 会先判断页面类型、技术栈、动效等级和开发阶段，再加载最小且兼容的能力组合。
+本项目不是只有目录骨架。初始化时已经注入8个基础 Skill、8类动态 UI Profile、外部来源锁和前端体验验收契约。Agent 会先判断页面类型、技术栈、动效等级、开发阶段和产物类型，再加载最小且兼容的能力组合。
 
 基础 Skill 覆盖 karpathy-guidelines、前端开发与审查、后端开发与审查、项目验证、安全 Handoff 和 UI Experience Orchestrator；专项设计、数据与动效能力只在对应 Profile 中加载。
 
@@ -71,6 +74,7 @@
 
 | 页面场景 | 默认 Profile | 主要能力 |
 |---|---|---|
+| HTML 高保真原型、线框、设计系统预览 | ui-prototype-html | Baoyu Design 方法、交互状态、localhost 浏览器验证 |
 | React 管理端、数据工作台 | ui-enterprise-react | Ant Design、设计系统、Data Product UX |
 | 非 React 数据界面 | ui-data-framework-neutral | 框架中立设计系统与数据体验 |
 | 官网、品牌、展示页面 | ui-visual-premium | Taste 视觉方向、UI UX Pro Max |
@@ -91,6 +95,7 @@ none/micro 动效默认使用 CSS；rich/advanced 才使用 GSAP。Ant Design �
 | UI UX Pro Max | [github.com/nextlevelbuilder/ui-ux-pro-max-skill](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) | Token、组件状态和设计系统 |
 | Impeccable | [github.com/pbakaus/impeccable](https://github.com/pbakaus/impeccable) | 页面实现后的安全精修 |
 | Handoff | [github.com/mattpocock/skills/tree/main/skills/productivity/handoff](https://github.com/mattpocock/skills/tree/main/skills/productivity/handoff) | docs/handoffs 下的阶段交接 |
+| Baoyu Design | [github.com/JimLiu/baoyu-design](https://github.com/JimLiu/baoyu-design) | 隔离的高保真 HTML 原型、线框和设计系统预览 |
 
 这些能力是经过审查的项目级安全适配，不会自动运行上游安装器、Hook、全局 MCP 或修改用户配置。来源 commit、许可证、本地 SHA256 和第三方声明分别记录在 .agents/vendor-skills.lock.json 与 .agents/VENDOR-NOTICES.md。
 
@@ -98,7 +103,11 @@ none/micro 动效默认使用 CSS；rich/advanced 才使用 GSAP。Ant Design �
 
 页面开发前先选择 Profile：
 
-    bash scripts/util-select-agent-profiles.sh --surface data --stack react --motion micro --phase plan
+    bash scripts/util-select-agent-profiles.sh --surface data --stack react --motion micro --phase plan --artifact implementation
+
+需要 HTML 原型时：
+
+    bash scripts/util-select-agent-profiles.sh --surface data --stack react --motion micro --phase plan --artifact prototype
 
 实际 UI 完成后必须填写 docs/testing/frontend-experience.json，并运行：
 
@@ -350,7 +359,7 @@ cd omni-platform-mobile && pnpm dev
 - 改项目规则优先看 `README.md`、`AGENTS.md`、`CLAUDE.md`
 - 任务匹配时再读取 `.agents/skills/<name>/SKILL.md`，不要默认通读全部 Skill
 - 修改项目 Skill 后运行 `pnpm verify:agents`；检查初始化必需集合时运行 `pnpm verify:agents:baseline`
-- UI 开发前运行 scripts/util-select-agent-profiles.sh，显式提供 surface、stack、motion、phase。
+- UI 开发前运行 scripts/util-select-agent-profiles.sh，显式提供 surface、stack、motion、phase、artifact。
 - 初始化运行 pnpm verify:frontend-experience:contract；真实页面完成后填写 docs/testing/frontend-experience.json 并运行 pnpm verify:frontend-experience。
 
 ### 二开建议

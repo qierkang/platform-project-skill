@@ -2,7 +2,7 @@
   "schema_version": 2,
   "project_slug": "__PROJECT_SLUG__",
   "generated_at": null,
-  "note": "根 README 必需资产：5 类项目认知图分别生成 zh-CN 与 en 版本，共 10 张。子项目 UI 与模块图按需生成并登记到 extra。",
+  "note": "style_preview_done + style_direction_done 后生成正式资产。根 README 5类认知图分别生成 zh-CN 与 en 版本，共10张；style-previews 永不登记。子项目 UI 与模块图按需登记到 extra。",
   "required": [
     {
       "image_type": "project-hero",

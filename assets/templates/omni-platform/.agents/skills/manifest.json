@@ -15,7 +15,8 @@
       "surface",
       "stack",
       "motion",
-      "phase"
+      "phase",
+      "artifact"
     ],
     "routing_skills": [
       "karpathy-guidelines",
@@ -44,6 +45,12 @@
       "build",
       "review"
     ],
+    "artifacts": [
+      "implementation",
+      "prototype",
+      "wireframe",
+      "design-system"
+    ],
     "primary_ui_profiles": [
       "ui-enterprise-react",
       "ui-data-framework-neutral",
@@ -51,12 +58,37 @@
       "ui-mobile-premium"
     ],
     "composable_profiles": [
+      "ui-prototype-html",
       "motion-gsap",
       "motion-gsap-advanced",
       "ui-polish"
     ]
   },
   "profiles": {
+    "ui-prototype-html": {
+      "kind": "composable",
+      "description": "High-fidelity HTML prototypes, wireframes, and design-system previews isolated from production application code.",
+      "match": {
+        "artifacts": [
+          "prototype",
+          "wireframe",
+          "design-system"
+        ]
+      },
+      "skills": [
+        "ui-experience-orchestrator",
+        "baoyu-design-prototyping"
+      ],
+      "conflicts_with": [
+        "ui-enterprise-react",
+        "ui-data-framework-neutral",
+        "ui-visual-premium",
+        "ui-mobile-premium",
+        "motion-gsap",
+        "motion-gsap-advanced",
+        "ui-polish"
+      ]
+    },
     "ui-enterprise-react": {
       "kind": "primary-ui",
       "description": "React management consoles and data-heavy product surfaces.",

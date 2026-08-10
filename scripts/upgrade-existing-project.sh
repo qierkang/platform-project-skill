@@ -60,6 +60,7 @@ fi
 
 PROJECT_PATH="$(cd "$PROJECT_PATH" && pwd)"
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+SKILL_ROOT="$(cd "$SCRIPT_DIR/.." && pwd)"
 
 # ---------- inspect ----------
 inspect_out="$(bash "$SCRIPT_DIR/inspect-project.sh" "$PROJECT_PATH")"
@@ -126,7 +127,7 @@ if [[ "$WITH_ASSETS" -eq 1 ]]; then
   if is_ignored "assets"; then
     plan_add "SKIP assets/platform/* (gitignored)"
   else
-    plan_add "ADD  assets/platform/{architecture,design,flow}/"
+    plan_add "ADD  assets/platform/{architecture,design,flow}/ + style preview/direction gates"
   fi
 else
   plan_add "SKIP assets/platform/* (use --with-assets to enable)"
@@ -319,7 +320,7 @@ if ! is_ignored "docs/ai-upgrade"; then
 - START-HERE.md: $([[ "$HAS_START_HERE" -eq 1 ]] && echo 'preserved (already existed)' || echo 'added')
 - $REPORT_REL: added or refreshed
 EOF
-      [[ "$WITH_ASSETS" -eq 1 ]] && echo "- assets/platform/{architecture,design,flow}/"
+      [[ "$WITH_ASSETS" -eq 1 ]] && echo "- assets/platform/{architecture,design,flow}/ + style preview/direction gates"
       [[ "$WITH_PLATFORM_DOCS" -eq 1 ]] && echo "- docs/{requirements,design,architecture,testing,deployment,api}/"
       cat <<'EOF'
 
@@ -337,7 +338,7 @@ EOF
 
 ## Next Recommendations
 
-- 生成架构图/设计图/流程图 (使用 image_gen)，落到 `assets/` 后再更新 README。
+- 图片任务先生成5张低清风格候选并等待用户选择，写 `assets/style-direction.md`；再用 Codex 原生 `imagegen` 生成正式图、登记并更新 README。
 - 评估是否需要 `graphify`，按需运行并落 `graphify-out/GRAPH_REPORT.md`。
 - 检查并增强 README（保留既有业务内容）。
 EOF
@@ -350,8 +351,54 @@ if [[ "$WITH_ASSETS" -eq 1 ]] && ! is_ignored "assets"; then
   mkdir -p \
     "$PROJECT_PATH/assets/platform/architecture" \
     "$PROJECT_PATH/assets/platform/design" \
-    "$PROJECT_PATH/assets/platform/flow"
-  echo "WROTE $PROJECT_PATH/assets/platform/{architecture,design,flow}/"
+    "$PROJECT_PATH/assets/platform/flow" \
+    "$PROJECT_PATH/assets/style-previews/prompts"
+  STYLE_TEMPLATE="$SKILL_ROOT/assets/templates/omni-platform/assets"
+  [[ -f "$PROJECT_PATH/assets/style-previews/README.md" ]] || \
+    cp "$STYLE_TEMPLATE/style-previews/README.md" "$PROJECT_PATH/assets/style-previews/README.md"
+  [[ -f "$PROJECT_PATH/assets/style-previews/project-overview-brief.template.md" ]] || \
+    cp "$STYLE_TEMPLATE/style-previews/project-overview-brief.template.md" \
+      "$PROJECT_PATH/assets/style-previews/project-overview-brief.template.md"
+  [[ -f "$PROJECT_PATH/assets/style-direction.template.md" ]] || \
+    cp "$STYLE_TEMPLATE/style-direction.template.md" "$PROJECT_PATH/assets/style-direction.template.md"
+  if [[ ! -f "$PROJECT_PATH/assets/style-previews/manifest.json" ]]; then
+    cp "$STYLE_TEMPLATE/style-previews/manifest.json" "$PROJECT_PATH/assets/style-previews/manifest.json"
+    python3 - "$PROJECT_PATH/assets/style-previews/manifest.json" "$(basename "$PROJECT_PATH")" <<'PY_STYLE_MANIFEST'
+import json, sys
+from pathlib import Path
+path = Path(sys.argv[1])
+data = json.loads(path.read_text(encoding="utf-8"))
+data["project_slug"] = sys.argv[2]
+path.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+PY_STYLE_MANIFEST
+  fi
+  if [[ ! -f "$PROJECT_PATH/assets/asset-manifest.json" ]]; then
+    python3 - "$PROJECT_PATH/assets/asset-manifest.json" "$(basename "$PROJECT_PATH")" <<'PY_ASSET_MANIFEST'
+import json, sys
+from pathlib import Path
+Path(sys.argv[1]).write_text(json.dumps({
+    "schema_version": 1,
+    "project_slug": sys.argv[2],
+    "generated_at": None,
+    "note": "Existing-project formal assets. Style previews are excluded.",
+    "required": [],
+    "extra": [],
+}, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+PY_ASSET_MANIFEST
+  fi
+  if [[ ! -f "$PROJECT_PATH/assets/visual-acceptance.json" ]]; then
+    python3 - "$PROJECT_PATH/assets/visual-acceptance.json" "$(basename "$PROJECT_PATH")" <<'PY_ACCEPTANCE'
+import json, sys
+from pathlib import Path
+Path(sys.argv[1]).write_text(json.dumps({
+    "schema_version": 1,
+    "project_slug": sys.argv[2],
+    "updated_at": None,
+    "entries": [],
+}, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+PY_ACCEPTANCE
+  fi
+  echo "WROTE $PROJECT_PATH/assets platform folders + style preview/direction gates"
 fi
 
 if [[ "$WITH_PLATFORM_DOCS" -eq 1 ]] && ! is_ignored "docs"; then

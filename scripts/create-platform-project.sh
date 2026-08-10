@@ -194,7 +194,7 @@ cat > "$TARGET_DIR/assets/.asset-todo.json" <<EOF
     { "scope": "server", "image_type": "ui",         "paths": { "zh-CN": "assets/${server_slug}/design/zh-CN/server-ui.png", "en": "assets/${server_slug}/design/en/server-ui.png" }, "prompt_files": { "zh-CN": "assets/prompts/subproject-image-prompt-zh-CN.md", "en": "assets/prompts/subproject-image-prompt-en.md" } },
     { "scope": "server", "image_type": "module-map", "paths": { "zh-CN": "assets/${server_slug}/architecture/zh-CN/server-module-map.png", "en": "assets/${server_slug}/architecture/en/server-module-map.png" }, "prompt_files": { "zh-CN": "assets/prompts/subproject-image-prompt-zh-CN.md", "en": "assets/prompts/subproject-image-prompt-en.md" } }
   ],
-  "note": "required 的 10 张图必须由 image_gen 生成、登记并被根中英文 README 引用。optional 仅在对应子项目需要展示 UI 或模块结构时生成，生成后登记到 manifest.extra 并更新子项目 README。"
+  "note": "先完成5张风格预览和用户确认的 style-direction，再由 Codex 原生 imagegen 生成、登记 required 10张正式图并被中英文 README 引用。style-previews 永不登记。optional 仅在对应子项目真实需要时生成并登记到 manifest.extra。"
 }
 EOF
 
@@ -207,6 +207,10 @@ if [[ -f "$MANIFEST" ]]; then
     s/__PROJECT_MOBILE__/$safe_mobile/g;
     s/__PROJECT_SERVER__/$safe_server/g;
   " "$MANIFEST"
+fi
+STYLE_PREVIEW_MANIFEST="$TARGET_DIR/assets/style-previews/manifest.json"
+if [[ -f "$STYLE_PREVIEW_MANIFEST" ]]; then
+  perl -0pi -e "s/__PROJECT_SLUG__/$safe_slug/g" "$STYLE_PREVIEW_MANIFEST"
 fi
 
 # 10) 创建可机读的图片人工验收记录（初始均为 pending）
@@ -264,19 +268,25 @@ DB_NAME=$SLUG_UNDERSCORE
 ASSET_TODO=$TARGET_DIR/assets/.asset-todo.json
 ASSET_MANIFEST=$TARGET_DIR/assets/asset-manifest.json
 VISUAL_ACCEPTANCE=$TARGET_DIR/assets/visual-acceptance.json
+STYLE_PREVIEW_MANIFEST=$TARGET_DIR/assets/style-previews/manifest.json
+STYLE_DIRECTION_TEMPLATE=$TARGET_DIR/assets/style-direction.template.md
 CODEBASE_MEMORY=optional_project_local_not_installed
 
-WARN scaffold 完成 ≠ 初始化完成。还差 4 步:
+WARN scaffold 完成 ≠ 初始化完成。还差 6 步:
   1) 跑项目内 Agent baseline、Profile 和前端体验契约校验，确认路由与门禁可用
-  2) 对 .asset-todo.json.required 的 10 张双语项目认知图运行 image_gen；落盘后用 register-asset.sh 登记
-  3) 按 docs/testing/checklist-图片人工验收.md 逐图验收并用 record-visual-acceptance.py 留证
-  4) 跑 Skill 的 validate-platform-project.sh，统一完成 Agent、体验契约、资产、结构、README 与双 Compose 校验
+  2) 为同一项目概览生成5张 16:9 normal/1K 风格预览与提示词，展示后等待用户选择
+  3) 一次性确认视觉选项并生成 assets/style-direction.md，达到 style_direction_done
+  4) 对 .asset-todo.json.required 的10张双语认知图运行 Codex 原生 imagegen；落盘后用 register-asset.sh 登记
+  5) 按 docs/testing/checklist-图片人工验收.md 逐张正式图验收并用 record-visual-acceptance.py 留证
+  6) 跑 Skill 的 validate-platform-project.sh，统一完成 Agent、风格、资产、体验、结构、README 与双 Compose 校验
 
 NEXT_AGENT_VERIFY=bash "$TARGET_DIR/scripts/util-verify-agent-skills.sh" --baseline && bash "$TARGET_DIR/scripts/util-verify-agent-skills.sh" --profiles
 NEXT_UI_PROFILE=bash "$TARGET_DIR/scripts/util-select-agent-profiles.sh" --surface data --stack react --motion micro --phase plan
 NEXT_FRONTEND_EXPERIENCE=bash "$TARGET_DIR/scripts/util-verify-frontend-experience.sh" --contract
 NEXT_CODEBASE_MEMORY=after explicit approval, install a verified binary under "$TARGET_DIR/.local-tools/codebase-memory-mcp/bin/" and run docs/scripts/util-codebase-memory.sh doctor
-NEXT_GENERATE=for each assets/.asset-todo.json.required item: image_gen → bash "$SKILL_ROOT/scripts/register-asset.sh" "$TARGET_DIR" <image-path> [prompt]
+NEXT_STYLE_PREVIEW=write assets/style-previews/project-overview-brief.md → generate five saved-prompt previews → python3 "$SKILL_ROOT/scripts/record-style-preview.py" ... → verify-style-previews.py → show and wait
+NEXT_STYLE_DIRECTION=after user selection, create assets/style-direction.md → python3 "$SKILL_ROOT/scripts/verify-style-direction.py" "$TARGET_DIR"
+NEXT_GENERATE=after style_direction_done, for each assets/.asset-todo.json.required item: Codex native imagegen → bash "$SKILL_ROOT/scripts/register-asset.sh" "$TARGET_DIR" <image-path> <saved-prompt-path>
 NEXT_VISUAL_ACCEPTANCE=python3 "$SKILL_ROOT/scripts/record-visual-acceptance.py" "$TARGET_DIR" <image-path> --reviewer <name> --result pass
 NEXT_VERIFY=bash "$SKILL_ROOT/scripts/validate-platform-project.sh" "$TARGET_DIR"
 EOF

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Baoyu Design Prototyping"
+  short_description: "Create high-fidelity HTML prototypes and design-system previews"
+  default_prompt: "Use $baoyu-design-prototyping to create and verify an interactive HTML prototype without changing production application code."

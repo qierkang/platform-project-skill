@@ -5,7 +5,7 @@
 1. `AGENTS.md`
 2. `README.md`
 3. `docs/INDEX.md`
-4. UI 任务先用 `scripts/util-select-agent-profiles.sh` 确定 surface/stack/motion/phase，再读取选中的 Skill；其他任务按 description 匹配
+4. UI 任务先用 `scripts/util-select-agent-profiles.sh` 确定 surface/stack/motion/phase/artifact；HTML 原型自动走 Baoyu Design，真实实现回到生产 Profile
 5. `docs/documents/spec-平台母版派生说明.md`
 6. 按任务进入 `omni-platform-front/`、`omni-platform-mobile/` 或 `omni-platform-server/`
 
@@ -26,6 +26,8 @@
 - 是否采用 `*-front / *-mobile / *-server` 三端拆分
 - 是否提供 Docker 部署基线
 - 是否把架构图、设计图、流程图沉淀到 `assets/`
+- 正式图片前是否完成5张低清风格候选或留存当前用户的显式跳过授权，并达到 `STATE=style_preview_done`
+- 是否把用户一次性确认的视觉方向写入 `assets/style-direction.md` 并达到 `STATE=style_direction_done`
 - required 与已生成 optional 图片是否通过 `STATE=visual_acceptance_done`
 - 是否让 AI 先读短入口，再按任务读取对应文档，避免一次性吞完整 docs
 

@@ -10,12 +10,13 @@ Use this skill to initialize platform projects or upgrade existing projects with
 2. For new projects, prefer the bundled `assets/templates/omni-platform/` template.
 3. For existing projects, apply `references/non-invasive-upgrade.md` before writing files.
 4. Do not alter existing source structure, build tools, business names, or technology stack during old project upgrades.
-5. Generate final visual assets with `image_gen`; do not fake final images with Mermaid, SVG, HTML, screenshots, or local scripts.
+5. Generate final visual assets with Codex-native `imagegen`; do not fake final images with Mermaid, SVG, HTML, screenshots, or local scripts.
 6. README display images must use direct Markdown image syntax, not fenced code blocks.
 7. Run `scripts/validate-platform-project.sh` before completing a new-project initialization.
 8. New-project templates must keep Codex project Skills in `.agents/skills/` and pass `scripts/util-verify-agent-skills.sh --baseline`.
 9. Required and generated optional images must pass the recorded human visual acceptance gate before initialization is reported complete.
 10. Bundled UI capabilities must use deterministic project Profiles, pinned vendor provenance, project-local Handoff output, opt-in Ant Design/GSAP dependencies, and no upstream provider hooks or Headroom integration.
+11. Before formal raster assets, use `references/image-orchestration.md`: route scene planning through the relevant Baoyu capability, produce five low-cost previews, wait for user selection, record `style-direction.md`, and render final bitmaps with Codex-native `imagegen`.
 
 ## Reading Order
 

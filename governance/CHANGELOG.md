@@ -2,6 +2,14 @@
 
 ## Unreleased
 
+## 0.6.0 - 2026-08-10
+
+- 新增固定来源的 Baoyu Design HTML 原型适配：只处理高保真原型、线框、交互探索和设计系统预览，禁止替代生产代码或正式位图。
+- UI Profile 新增 artifact 事实和 ui-prototype-html 隔离路由；prototype/wireframe/design-system 不再叠加生产实现、GSAP 或 ui-polish。
+- 新增 Baoyu 场景策划编排层：Cover / Infographic / optional XHS / optional Comic，最终统一由 Codex 原生 `imagegen` 渲染。
+- 新增5张低清风格预览、用户选择或显式跳过授权、`style-direction.md`、`style_preview_done` 和 `style_direction_done` 机器门禁。
+- 模板提示词取消统一白底蓝绿橙硬编码，正式图继承项目视觉方向；派生回归覆盖预览、未选择、已选择与授权跳过。
+
 ## 0.5.0
 
 ### 新增

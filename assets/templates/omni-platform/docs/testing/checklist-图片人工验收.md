@@ -2,6 +2,12 @@
 
 机器门禁只能证明图片存在、hash 一致、来源已登记和 README 可引用；本清单负责确认图片内容真实、文字可读、关系正确。
 
+## 风格阶段边界
+
+- `assets/style-previews/` 中的5张低清图只用于选择视觉方向，不登记、不进入正式 README，也不写入 `visual-acceptance.json`。
+- 正式验收前必须确认 `verify-style-previews.py` 与 `verify-style-direction.py` 分别输出 `STATE=style_preview_done`、`STATE=style_direction_done`。
+- 正式图片必须继承 `assets/style-direction.md`；项目头图遵守 Cover 构图，架构/流程/状态/拓扑遵守 Infographic 信息组织。XHS 卡片和 Comic 叙事图只验收用户已确认的 optional 范围。
+
 ## 通用检查
 
 每张 required 图片及任何已生成的 optional 图片都必须逐项通过：
@@ -12,7 +18,7 @@
 | `text_readability` | 无乱码、错别字、重叠、截断；README 宽度下可读 |
 | `locale_consistency` | `zh-CN` 使用简体中文，`en` 使用英文；中英信息结构一致 |
 | `relationship_accuracy` | 流程顺序、箭头方向、系统调用和状态转换正确 |
-| `visual_consistency` | 同组图片配色、线条、节点和版式保持一致，一图只回答一个问题 |
+| `visual_consistency` | 与 `style-direction.md` 的 palette、rendering、typography、mood、text level 一致；同组图片保持统一视觉语言，允许已确认的少量场景布局变化，一图只回答一个问题 |
 | `privacy_security` | 无密码、Token、Cookie、真实客户隐私和不应公开的内网信息 |
 | `readme_rendering` | README 中不变形、不溢出、不在 fenced code block 中，路径可正常渲染 |
 
@@ -31,7 +37,7 @@
 
 ## 硬失败
 
-任一情况直接判定 `fail`：内容虚构、关系方向错误、文字不可读、中英信息不一致、泄露敏感信息、用 Mermaid/SVG/HTML 截图冒充最终图、README 无法渲染。
+任一情况直接判定 `fail`：内容虚构、关系方向错误、文字不可读、中英信息不一致、泄露敏感信息、未继承已确认视觉方向、用预览图冒充正式资产、用 Mermaid/SVG/HTML 截图冒充最终图、README 无法渲染。
 
 ## 留证命令
 

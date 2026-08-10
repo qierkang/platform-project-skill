@@ -30,6 +30,8 @@ The default root README is Simplified Chinese. This document is the English proj
 
 Admin, mobile, and server UI or module images are optional. Generate them only when the corresponding subproject has a real visual surface or stable module boundary, register them in `asset-manifest.json`, complete visual acceptance, and then reference them from that subproject README.
 
+Before formal assets, create five low-cost `16:9` hero previews from identical project facts, display them, and wait for user selection. Record the one-time confirmation in `assets/style-direction.md`. Preview files stay under `assets/style-previews/` and never enter the formal manifest, README, or visual acceptance. Cover planning governs hero/social images; Infographic planning governs architecture and flows; Codex-native `imagegen` renders the final bitmaps.
+
 ## Core Features
 
 - Separate admin, mobile, and server packages with local ownership instructions.
@@ -132,9 +134,9 @@ docker compose --profile standalone-infra up -d --build
 
 - Read the root and package-level `AGENTS.md` before editing.
 - Load only the project Skill that matches the task.
-- Before UI work, select surface, stack, motion, and phase through scripts/util-select-agent-profiles.sh.
+- Before UI work, select surface, stack, motion, phase, and artifact through scripts/util-select-agent-profiles.sh. HTML prototypes use the isolated Baoyu Design Profile; production implementation uses the existing application Profile.
 - Keep changes within the owning package and preserve unrelated worktree changes.
-- Generate required cognition images with `image_gen`; do not substitute Mermaid, SVG, HTML, screenshots, or local image scripts.
+- Require `style_preview_done` and `style_direction_done`, then generate required cognition images from saved prompts with Codex-native `imagegen`; do not substitute Mermaid, SVG, HTML, screenshots, or local image scripts.
 - Treat subproject UI and module images as optional until a real documentation need exists.
 
 ## Validation
@@ -145,7 +147,7 @@ From the platform-project Skill directory, run the total validator against the g
 scripts/validate-platform-project.sh <project-path>
 ```
 
-The gate validates the eight baseline Skills, all UI Profiles, the frontend experience contract, registered assets, current human visual acceptance, required structure, Chinese and English README quality, and both default and standalone Docker Compose configurations.
+The gate validates the eight baseline Skills, all UI Profiles, the frontend experience contract, five style previews or explicit skip evidence, user-confirmed visual direction, registered assets, current human visual acceptance, required structure, Chinese and English README quality, and both default and standalone Docker Compose configurations.
 
 ## Version
 

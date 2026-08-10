@@ -15,6 +15,7 @@ Add an AI collaboration and handoff layer without changing the existing project 
 - `references/non-invasive-upgrade.md`
 - `references/readme-rules.md`
 - `references/assets-rules.md`
+- `references/image-orchestration.md`
 - `references/graphify-rules.md`
 - `references/codebase-memory-rules.md`（仅在用户明确要求项目级代码图谱时）
 
@@ -38,6 +39,8 @@ Add an AI collaboration and handoff layer without changing the existing project 
 4. Build an upgrade plan before editing. Prefer additions over rewrites.
    - If the plan includes public README polish, project rebranding, UI productization,
      or bilingual README images, switch to `workflow-open-source-fork.md`.
+   - If the requested deliverable is a wireframe, high-fidelity HTML prototype, or design-system preview, use the bundled `baoyu-design-prototyping` workflow and write only under the target's `docs/design/prototypes/`. Do not install project Skills or modify production source unless separately requested.
+   - If the requested deliverable is production UI implementation, preserve the existing framework and route to its normal frontend workflow; do not copy prototype HTML into source.
 5. Add missing AI handoff files:
    - `AGENTS.md`
    - `CLAUDE.md`
@@ -52,16 +55,22 @@ Add an AI collaboration and handoff layer without changing the existing project 
    - `assets/platform/design/`
    - `assets/platform/flow/`
    - project-specific subfolders when needed
-8. Generate final visual assets with `image_gen` only for the approved scope and reference them from README.
+8. Before any formal image, run the image orchestration gate for the approved scope:
+   - write one verified project-overview brief;
+   - generate and show five low-cost hero previews, then wait for user selection (unless the current request explicitly skips previews);
+   - complete one-time visual confirmation and `assets/style-direction.md`;
+   - require `STATE=style_preview_done` and `STATE=style_direction_done`.
+9. Generate final visual assets with Codex-native `imagegen` only for the approved scope and reference them from README.
    - A full cognition upgrade uses the five bilingual root cognition types.
    - Subproject UI and module images remain optional.
+   - XHS card series and Comic narratives remain optional and require a matching content need.
    - Every generated image must be registered and pass hash-bound human visual acceptance.
-9. Generate or refresh graphify only when it helps codebase understanding. Run doctor first and build explicitly; never add an automatic hook.
-10. If the user explicitly requests code graph enablement, draft a project-local plan from `codebase-memory-rules.md`; do not install or index by default.
-11. Run the baseline checker and applicable locale-aware README gates.
+10. Generate or refresh graphify only when it helps codebase understanding. Run doctor first and build explicitly; never add an automatic hook.
+11. If the user explicitly requests code graph enablement, draft a project-local plan from `codebase-memory-rules.md`; do not install or index by default.
+12. Run the baseline checker and applicable locale-aware README gates.
     - Use `scripts/check-project-baseline.sh --existing <project-path>` for existing projects.
     - Treat existing `node_modules`, `dist`, or `.DS_Store` as cleanup recommendations, not automatic deletion targets.
-12. When publishing a new public GitHub repository, use the two-phase release in `references/github-publish.md`:
+13. When publishing a new public GitHub repository, use the two-phase release in `references/github-publish.md`:
     - publish the validated baseline first;
     - configure About, Topics, and Homepage;
     - run `scripts/add-star-history.sh <project-path> <owner>/<repo>`;

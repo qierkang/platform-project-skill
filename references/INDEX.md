@@ -29,6 +29,7 @@
 | [readme-open-source-style.md](readme-open-source-style.md) | 重构开源 README 或要求按 `platform-project-skill/README.md` 新版样式生成 README |
 | [github-publish.md](github-publish.md) | 把 skill / 项目发布到 GitHub 公开仓库（安全扫描、社区文件、social preview、Topics/Homepage、首次发布后 Star History 二次提交、隔离发布） |
 | [assets-rules.md](assets-rules.md) | 设计 assets/ 布局或生成图片 |
+| [image-orchestration.md](image-orchestration.md) | 任何图片任务：Baoyu 场景路由、5图预览、一次确认、风格方向与正式生图门禁 |
 | [graphify-rules.md](graphify-rules.md) | 决定是否生成 / 刷新 graphify |
 | [codebase-memory-rules.md](codebase-memory-rules.md) | 安装、注册和索引 codebase-memory-mcp |
 | [codex-project-skills.md](codex-project-skills.md) | 新项目生成 `.agents/skills`、Codex 元数据与 Skill 完整性门禁 |

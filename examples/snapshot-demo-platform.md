@@ -29,7 +29,7 @@ bash scripts/run-derived-regression.sh --full
   - `deployment-integration-topology`
 - `optional`：front、mobile、server 各自的 UI 图和模块图，共6类按需定义
 
-回归脚本只对10张 required 使用显式 `ci-fixture` 验证 manifest、hash、README 引用与状态机；它们不是最终视觉交付。真实项目仍必须使用 `image_gen`。
+回归脚本只对5张预览与10张 required 使用显式 `ci-fixture` 验证 manifest、hash、README 引用与状态机；它们不是最终视觉交付。真实项目仍必须先由用户选择视觉方向，再使用 Codex 原生 `imagegen`。
 
 ## 正负向覆盖
 

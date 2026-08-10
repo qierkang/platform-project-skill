@@ -22,6 +22,7 @@ Example:
 
 ```bash
 scripts/register-asset.sh <project> assets/<base>-front/design/zh-CN/front-ui.png \
+  assets/prompts/subproject-image-prompt-zh-CN.md \
   --image-type front-ui --locale zh-CN --scope front
 ```
 
@@ -45,13 +46,16 @@ Keep both versions equivalent in image type, information hierarchy, dimensions, 
 
 ## Image Generation Gate (HARD RULE)
 
-1. Generate final images with `image_gen`, once per required image type and locale.
-2. **每张图落盘后立即** 调用 `scripts/register-asset.sh <project> <image-rel-path> [prompt]` 写入 `assets/asset-manifest.json`。
-3. GitHub social preview PNG files are size-gated: `assets/social-preview.png` MUST be smaller than 1 MiB (`1048576` bytes). If the generated file is larger, compress or regenerate it before registration, README handoff, commit, or GitHub upload.
-4. Do not use Mermaid, SVG, HTML, screenshots, Graphviz, or local image scripts as substitutes for final visual images unless the user explicitly asks for editable diagrams or code-generated diagrams.
-5. 派生项目的图片 sha256 不允许与 `governance/template-image-hashes.json` 中任一条目相同（即"占位图复用"）—— 一旦命中，`verify-assets.sh` 直接 FAIL。
-6. required 中文图必须被根 `README.md` 引用，英文图必须被 `docs/README_en.md` 引用，否则 FAIL；未在 manifest 登记却被 README 引用同样 FAIL。
-7. optional 图只在真实需要时生成；生成后必须登记到 `extra` 并由对应子项目 README 引用。
+1. First load [image-orchestration.md](image-orchestration.md). Create five distinct low-cost `16:9` hero previews and their prompts under `assets/style-previews/`, show them, and wait for user selection. Only an explicit current-request instruction may skip this stage.
+2. Previews are never formal assets: do not register them, reference them from production README files, or add them to visual acceptance. `verify-style-previews.py` must output `STATE=style_preview_done` (including the recorded explicit-skip path).
+3. After one-time confirmation, write `assets/style-direction.md`. `verify-style-direction.py` must output `STATE=style_direction_done` before a formal image can be registered.
+4. Generate final images with Codex-native `imagegen`, once per required image type and locale. Save the full prompt before rendering and make it inherit `style-direction.md`.
+5. **每张正式图落盘后立即** 调用 `scripts/register-asset.sh <project> <image-rel-path> <saved-prompt>` 写入 `assets/asset-manifest.json`；提示词文件必须引用 `assets/style-direction.md`。
+6. GitHub social preview PNG files are size-gated: `assets/social-preview.png` MUST be smaller than 1 MiB (`1048576` bytes). If the generated file is larger, compress or regenerate it before registration, README handoff, commit, or GitHub upload.
+7. Do not use Mermaid, SVG, HTML, screenshots, Graphviz, or local image scripts as substitutes for final visual images unless the user explicitly asks for editable diagrams or code-generated diagrams.
+8. 派生项目的图片 sha256 不允许与 `governance/template-image-hashes.json` 中任一条目相同（即"占位图复用"）—— 一旦命中，`verify-assets.sh` 直接 FAIL。
+9. required 中文图必须被根 `README.md` 引用，英文图必须被 `docs/README_en.md` 引用，否则 FAIL；未在 manifest 登记却被 README 引用同样 FAIL。
+10. optional 图只在真实需要时生成；生成后必须登记到 `extra` 并由对应子项目 README 引用。
 
 ## Prompt Assets
 
@@ -60,6 +64,8 @@ Use locale-aware prompt templates under `assets/prompts/`:
 - `project-cognition-image-prompt-zh-CN.md`
 - `project-cognition-image-prompt-en.md`
 - `ui-design-image-prompt.md`
+
+These templates define content and scene responsibilities. They must not hardcode one universal background or blue/green/orange palette; final visual values come from `assets/style-direction.md`.
 
 ## README References
 

@@ -123,6 +123,38 @@
       }
     },
     {
+      "id": "baoyu-design",
+      "repository": "https://github.com/JimLiu/baoyu-design",
+      "commit": "026d4ea012bdd5cada72ac8cc13f21ba4edf2245",
+      "license": "MIT",
+      "upstream_type": "agent-skill-html-design-workflow",
+      "local_skills": [
+        "baoyu-design-prototyping"
+      ],
+      "upstream_paths": [
+        "skills/baoyu-design/SKILL.md",
+        "skills/baoyu-design/system-prompt.md",
+        "skills/baoyu-design/references/codex.md",
+        "skills/baoyu-design/built-in-skills/hi-fi-design.md",
+        "skills/baoyu-design/built-in-skills/interactive-prototype.md",
+        "skills/baoyu-design/built-in-skills/wireframe.md",
+        "skills/baoyu-design/built-in-skills/mobile-prototype.md",
+        "skills/baoyu-design/built-in-skills/use-design-system.md"
+      ],
+      "adaptations": [
+        "prototype and design-system HTML scope only",
+        "project-local docs/design/prototypes output",
+        "production source and dependency changes excluded",
+        "raster asset substitution prohibited",
+        "external AI providers and publishing integrations removed",
+        "browser verification retained",
+        "no installer or automatic update"
+      ],
+      "local_checksums": {
+        "baoyu-design-prototyping": "sha256:e7abb090409a5c139ad23c73f965e74edd9ceecbefffb1e2492b14f09e4293c1"
+      }
+    },
+    {
       "id": "mattpocock-handoff",
       "repository": "https://github.com/mattpocock/skills",
       "commit": "ed37663cc5fbef691ddfecd080dff42f7e7e350d",

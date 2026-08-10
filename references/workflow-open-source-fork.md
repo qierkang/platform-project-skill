@@ -17,6 +17,7 @@ must follow the open-source README baseline.
 - `references/readme-rules.md`
 - `references/readme-open-source-style.md`
 - `references/assets-rules.md`
+- `references/image-orchestration.md`
 - `references/graphify-rules.md`
 - `references/upgrade-report-template.md`
 
@@ -36,6 +37,8 @@ Switch from `existing` to this route when any of these are true:
 2. Run `scripts/upgrade-existing-project.sh <project-path> --with-assets --with-platform-docs`
    to add the AI handoff layer without touching source shape.
 3. Analyze upstream logic and write a concise source/logic report under `docs/`.
+   - When UI productization needs a new direction, first route `artifact=prototype` through the bundled Baoyu Design adaptation, compare 3-5 HTML directions, and wait for selection.
+   - After approval, route `artifact=implementation` back to the copied repository's real framework. Prototype files stay under `docs/design/prototypes/` and never replace production source or formal README images.
 4. Preserve upstream attribution:
    - keep `LICENSE` and original copyright notices;
    - link the upstream repository in README acknowledgements and license sections;
@@ -49,14 +52,19 @@ Switch from `existing` to this route when any of these are true:
      license, and author;
    - do not use `Original README follows` as a substitute for restructuring.
 6. Add `docs/README_en.md` as a full English counterpart with equivalent structure.
-7. Generate README visual assets with `image_gen`:
+7. Before formal README images, write the project overview brief, generate/show five low-cost `16:9` hero previews, wait for selection, confirm all visual dimensions once, and write `assets/style-direction.md`. Require `style_preview_done` and `style_direction_done`; only a current-request explicit opt-out may use the recorded skip path.
+8. Generate README visual assets with Codex-native `imagegen` and saved prompts inheriting `style-direction.md`:
    - `assets/social-preview.png` for Chinese README;
    - an English social preview such as `assets/social-preview-en.png`;
    - localized `zh-CN` and `en` copies of architecture/design/flow images;
    - keep `assets/social-preview.png` under 1 MiB.
-8. Register every README image with `scripts/register-asset.sh`.
-9. Run graphify when the copied project has meaningful source.
-10. Validate in order:
+   - route cover/social assets through Cover planning and diagrams through Infographic planning;
+   - keep XHS card series and Comic narratives optional.
+9. Register every README image with `scripts/register-asset.sh`.
+10. Run graphify when the copied project has meaningful source.
+11. Validate in order:
+    - `scripts/verify-style-previews.py <project-path>`;
+    - `scripts/verify-style-direction.py <project-path>`;
     - project build/test command when known;
     - `scripts/verify-assets.sh <project-path>`;
     - `scripts/check-open-source-readme.sh <project-path>`;

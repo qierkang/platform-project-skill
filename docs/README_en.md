@@ -136,14 +136,14 @@ One skill covers both workflows. The agent auto-detects the route:
 
 | Approach | Agent-native | Non-invasive legacy upgrade | Deterministic UI Profiles | UX evidence gate |
 |---|:---:|:---:|:---:|:---:|
-| **Platform Project Skill** | Yes | Yes | Seven Profiles | Yes |
+| **Platform Project Skill** | Yes | Yes | Eight Profiles | Yes |
 | Generic template generator | No | No | No | No |
 | GitHub Template | No | No | Depends on template | No |
 | Rebuild from agent memory | Unstable | Risky | No conflict gate | No |
 
 ## UI Profiles and Frontend Experience
 
-Version 0.5.0 adds eight baseline project Skills and deterministic UI routing based on surface, stack, motion level, and delivery phase. Generated projects include reviewed local adaptations for Ant Design, GSAP Skills, Taste Skill, UI UX Pro Max, Impeccable, and Handoff.
+Generated projects include eight baseline project Skills and deterministic UI routing based on surface, stack, motion level, delivery phase, and artifact type. HTML prototypes, wireframes, and design-system previews use an isolated Baoyu Design adaptation; production implementation remains on the real project stack. Other reviewed local adaptations cover Ant Design, GSAP Skills, Taste Skill, UI UX Pro Max, Impeccable, and Handoff.
 
 Ant Design and GSAP dependencies remain opt-in. Handoff output stays under docs/handoffs. Impeccable provider hooks and Headroom integration are excluded. Real UI delivery requires an observed build plus desktop/mobile, state, accessibility, responsiveness, data, and motion evidence before frontend_experience_done.
 
@@ -157,6 +157,7 @@ Ant Design and GSAP dependencies remain opt-in. Handoff output stays under docs/
 | UI UX Pro Max | [github.com/nextlevelbuilder/ui-ux-pro-max-skill](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) | Design tokens, states, accessibility, and responsive system rules |
 | Impeccable | [github.com/pbakaus/impeccable](https://github.com/pbakaus/impeccable) | Post-implementation polish with provider hooks removed |
 | Handoff | [github.com/mattpocock/skills/tree/main/skills/productivity/handoff](https://github.com/mattpocock/skills/tree/main/skills/productivity/handoff) | Repository-local handoffs under docs/handoffs |
+| Baoyu Design | [github.com/JimLiu/baoyu-design](https://github.com/JimLiu/baoyu-design) | Isolated high-fidelity HTML prototypes and design-system previews under docs/design/prototypes |
 
 The generated project pins source commits, licenses, local SHA256 checksums, and adaptation notes in .agents/vendor-skills.lock.json. It also preserves third-party attribution in .agents/VENDOR-NOTICES.md. No upstream installer, automatic update, global MCP registration, proxy, or provider hook runs during initialization.
 
@@ -202,7 +203,7 @@ python3 scripts/readme-gate.py --readme README.md
 scripts/validate-platform-project.sh /path/to/project
 ```
 
-State model: `scaffold_done → agent_ready_done → asset_done → visual_acceptance_done → validation_done → initialization_done`
+State model: `scaffold_done → agent_ready_done → style_preview_done → style_direction_done → asset_done → visual_acceptance_done → validation_done → initialization_done`
 The agent cannot use the word "done" until `STATE=initialization_done`.
 
 ## Development Guide · 开发指南
@@ -210,7 +211,8 @@ The agent cannot use the word "done" until `STATE=initialization_done`.
 - Add reusable procedural rules to `references/` instead of bloating `SKILL.md`.
 - Add deterministic checks to `scripts/` when a failure can be detected mechanically.
 - Preserve the non-invasive default for existing projects; use dedicated routes for public fork productization.
-- Register every generated image through `scripts/register-asset.sh`.
+- Route scene planning through `references/image-orchestration.md`, show five low-cost previews, wait for user selection, and record `assets/style-direction.md` before formal rendering.
+- Register every formal image and saved prompt through `scripts/register-asset.sh`.
 
 ---
 
@@ -229,7 +231,7 @@ The agent cannot use the word "done" until `STATE=initialization_done`.
 | `scripts/check-project-baseline.sh [--existing] <path>` | Structural baseline; emits `baseline_done/failed` |
 | `scripts/validate-platform-project.sh <path>` | Total new-project gate; exclusively emits `validation_done/failed` |
 | `scripts/run-derived-regression.sh [--full]` | Derive and test a real project; full mode installs and builds all packages |
-| `scripts/register-asset.sh <project> <image-path>` | Register a new image to `asset-manifest.json` |
+| `scripts/register-asset.sh <project> <image-path> <prompt-path>` | Register a formal image and its saved style-direction-aware prompt |
 | `scripts/add-star-history.sh <project> <owner>/<repo>` | Add verified Star History links after the first public push for the required second commit |
 | `scripts/sync-omni-template.sh` | Sync the bundled `omni-platform` template to latest |
 
@@ -251,7 +253,7 @@ Requirements: Bash 3.2+ (the macOS built-in Bash satisfies this). Optional: `ima
 
 | Item | Status |
 |---|---|
-| Current version | `0.5.0` |
+| Current version | `0.6.0` |
 | New project route | Production-usable with asset/state gates |
 | Existing project route | Conservative and non-invasive |
 | Open-source fork route | Added as an explicit route for productized public repository copies |
@@ -265,13 +267,13 @@ Requirements: Bash 3.2+ (the macOS built-in Bash satisfies this). Optional: `ima
 No. `upgrade-existing-project.sh` only creates new files. It never modifies, moves, or deletes existing files.
 
 **Can I use Mermaid or SVG instead of `image_gen` for diagrams?**  
-For draft discussion: yes. For README display images: no. Final display images must be `.png` generated by `image_gen` and registered via `register-asset.sh`. The `verify-assets.sh` script will error on unregistered images.
+For draft discussion: yes. For README display images: no. First complete style previews and user-confirmed `style-direction.md`; final `.png` files are rendered with Codex-native `imagegen` and registered with their saved prompts. The gates reject previews used as formal assets.
 
 **What agents can use this skill?**  
 Any agent that supports the `SKILL.md` format: Claude Code, Codex, Cursor, OpenClaw, Windsurf. Copy the skill directory to the agent's skills path and restart.
 
 **How do I know when a project is fully initialized?**  
-The state model is `scaffold_done → agent_ready_done → asset_done → visual_acceptance_done → validation_done → initialization_done`. The agent must not report completion until `STATE=initialization_done`. Run the generated project's `pnpm verify:agents:baseline`, finish visual acceptance, then run the total validator.
+The state model is `scaffold_done → agent_ready_done → style_preview_done → style_direction_done → asset_done → visual_acceptance_done → validation_done → initialization_done`. The agent must not report completion until `STATE=initialization_done`. Run the generated project's Agent gates, complete style selection and formal visual acceptance, then run the total validator.
 
 ---
 
@@ -283,6 +285,7 @@ Issues and PRs are welcome! See the [main README](../README.md#参与贡献) for
 
 | Version | Notes |
 |---|---|
+| `0.6.0` | Added isolated Baoyu HTML prototyping, scene-aware image orchestration, five low-cost style previews, and user-confirmed visual-direction gates |
 | `0.5.0` | Added deterministic UI Profiles, safe external Skill adaptations, data-product UX, vendor provenance, and frontend experience evidence gates |
 | `0.4.0` | Added safe MCP boundaries, six manifest-backed Skills, bilingual cognition assets, hash-bound visual acceptance, locale-aware README gates, explicit graphify tooling, and full derived regression |
 | `0.3.0` | Added asset manifest, image-generation gates, state model, and completion reporting rules |
@@ -293,7 +296,7 @@ Issues and PRs are welcome! See the [main README](../README.md#参与贡献) for
 
 ## Acknowledgements
 
-Platform Project Skill builds on the wider Claude Code, Codex CLI, graphify, Agent Skills, codebase-memory-mcp, and open-source UI engineering ecosystem. The exact UI and workflow sources integrated by version 0.5.0 are listed in the Upstream Sources section and the generated vendor lock.
+Platform Project Skill builds on the wider Claude Code, Codex CLI, graphify, Agent Skills, codebase-memory-mcp, and open-source UI engineering ecosystem. The exact UI and workflow sources integrated by version 0.6.0 are listed in the Upstream Sources section and the generated vendor lock.
 
 ## Star History
 

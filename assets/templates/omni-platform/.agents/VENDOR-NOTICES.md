@@ -10,5 +10,6 @@ Generated projects contain reviewed project-local guidance adapted from or infor
 | pbakaus impeccable | Upstream contributors | Apache-2.0 | Hook-free post-build UI polish |
 | Ant Design | Copyright 2015-present Ant UED | MIT | Opt-in React component integration guidance |
 | Matt Pocock skills | Copyright 2026 Matt Pocock | MIT | Project-local Handoff adaptation |
+| JimLiu baoyu-design | Copyright 2026 Jim Liu 宝玉 | MIT | Isolated HTML prototype and design-system preview workflow |
 
 Upstream repositories remain the authoritative license sources. Preserve this notice and vendor-skills.lock.json when redistributing the generated project Skills.

@@ -17,7 +17,7 @@ The root `README.md` MUST keep this order:
 3. Required full-width social preview image:
    - use `<div align="center"><img ... width="100%"></div>`
    - every README rebuilt with this open-source style MUST include `assets/social-preview.png` or `assets/social-preview.svg` near the top.
-   - if missing, generate a project-specific social preview with `image_gen`, save it under `assets/`, reference it from README, and register it in `assets/asset-manifest.json` when the project uses asset manifests.
+   - if missing, complete the style preview/direction gate, plan a project-specific social preview with Cover rules, render it with Codex-native `imagegen`, save the prompt and image under `assets/`, reference it from README, and register it in `assets/asset-manifest.json` when the project uses asset manifests.
    - `assets/social-preview.png` is the GitHub Settings upload image and MUST be smaller than 1 MiB (`1048576` bytes). If an `image_gen` result exceeds this limit, compress or regenerate it before registration and before reporting the README ready.
    - if the image changes, increment cache-busting query, for example `?v=4`.
 4. Centered hero block:

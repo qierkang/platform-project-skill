@@ -2,12 +2,12 @@
 set -euo pipefail
 
 # 用法:
-#   register-asset.sh <project-path> <image-relative-path> [prompt-file-relative]
+#   register-asset.sh <project-path> <image-relative-path> <prompt-file-relative>
 #     [--generated-by image_gen] [--image-type extra] [--locale zh-CN|en] [--scope front|mobile|server]
 #
 # 示例:
-#   register-asset.sh <project> assets/platform/cognition/zh-CN/demo-platform-project-hero.png
-#   register-asset.sh <project> assets/demo-front/design/zh-CN/front-ui.png --image-type front-ui --locale zh-CN --scope front
+#   register-asset.sh <project> assets/platform/cognition/zh-CN/demo-platform-project-hero.png assets/prompts/project-cognition-image-prompt-zh-CN.md
+#   register-asset.sh <project> assets/demo-front/design/zh-CN/front-ui.png assets/prompts/subproject-image-prompt-zh-CN.md --image-type front-ui --locale zh-CN --scope front
 #
 # 作用:
 #   把指定图片登记到 <project>/assets/asset-manifest.json:
@@ -44,13 +44,64 @@ while [[ $# -gt 0 ]]; do
 done
 
 if [[ -z "$PROJECT_PATH" || -z "$IMAGE_REL" ]]; then
-  echo "usage: register-asset.sh <project-path> <image-relative-path> [prompt-file-relative] [--generated-by name] [--image-type type] [--locale zh-CN|en] [--scope scope]" >&2
+  echo "usage: register-asset.sh <project-path> <image-relative-path> <prompt-file-relative> [--generated-by name] [--image-type type] [--locale zh-CN|en] [--scope scope]" >&2
   exit 2
 fi
 
 PROJECT_PATH="$(cd "$PROJECT_PATH" && pwd)"
-IMG_ABS="$PROJECT_PATH/$IMAGE_REL"
 MANIFEST="$PROJECT_PATH/assets/asset-manifest.json"
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+
+normalize_project_rel() {
+  python3 - "$PROJECT_PATH" "$1" "$2" <<'PY_NORMALIZE_REL'
+import sys
+from pathlib import Path
+
+project = Path(sys.argv[1]).resolve()
+value = sys.argv[2]
+label = sys.argv[3]
+if not value or Path(value).is_absolute():
+    raise SystemExit(f"error: {label} must be a project-relative path: {value!r}")
+candidate = (project / value).resolve()
+try:
+    rel = candidate.relative_to(project)
+except ValueError as exc:
+    raise SystemExit(f"error: {label} escapes the project: {value}") from exc
+if not rel.parts or rel.parts[0] != "assets":
+    raise SystemExit(f"error: {label} must stay under project assets/: {value}")
+print(rel.as_posix())
+PY_NORMALIZE_REL
+}
+
+IMAGE_REL="$(normalize_project_rel "$IMAGE_REL" image)"
+IMG_ABS="$PROJECT_PATH/$IMAGE_REL"
+
+if [[ "$IMAGE_REL" == assets/style-previews/* ]]; then
+  echo "error: style previews are temporary candidates and cannot be registered as formal assets: $IMAGE_REL" >&2
+  exit 1
+fi
+if ! python3 "$SCRIPT_DIR/verify-style-previews.py" "$PROJECT_PATH" >/dev/null; then
+  echo "error: STATE=style_preview_done is required before registering formal assets" >&2
+  exit 1
+fi
+if ! python3 "$SCRIPT_DIR/verify-style-direction.py" "$PROJECT_PATH" >/dev/null; then
+  echo "error: STATE=style_direction_done is required before registering formal assets" >&2
+  exit 1
+fi
+if [[ -z "$PROMPT_REL" ]]; then
+  echo "error: every formal asset requires its saved prompt path" >&2
+  exit 1
+fi
+PROMPT_REL="$(normalize_project_rel "$PROMPT_REL" prompt)"
+PROMPT_ABS="$PROJECT_PATH/$PROMPT_REL"
+if [[ ! -f "$PROMPT_ABS" ]]; then
+  echo "error: formal asset prompt is missing: $PROMPT_REL" >&2
+  exit 1
+fi
+if ! rg -q 'assets/style-direction\.md|style-direction\.md' "$PROMPT_ABS"; then
+  echo "error: formal asset prompt must inherit assets/style-direction.md: $PROMPT_REL" >&2
+  exit 1
+fi
 
 [[ -f "$IMG_ABS" ]]    || { echo "error: image not found: $IMG_ABS" >&2; exit 1; }
 [[ -f "$MANIFEST" ]]   || { echo "error: manifest not found: $MANIFEST" >&2; exit 1; }

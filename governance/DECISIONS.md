@@ -140,7 +140,7 @@ Reason:
 
 ## DEC-0013: UI Routing Is Deterministic And Evidence-Gated
 
-UI work must classify surface, stack, motion, and phase. At most one primary UI Profile may be selected; motion and post-build polish are composable. Initialization validates the contract only. A real page reaches frontend_experience_done only with observed build, desktop/mobile evidence, state coverage, accessibility, responsiveness, and motion checks.
+UI work must classify surface, stack, motion, phase, and artifact. Prototype, wireframe, and design-system artifacts use the isolated HTML Profile; production implementation uses at most one primary UI Profile, with motion and post-build polish composable. Initialization validates the contract only. A real page reaches frontend_experience_done only with observed build, desktop/mobile evidence, state coverage, accessibility, responsiveness, and motion checks.
 
 Reason:
 
@@ -148,3 +148,26 @@ Reason:
 - More animation is not equivalent to better UX.
 - Data-heavy products need explicit semantics, state, scale, and recovery rules beyond visual styling.
 - A scaffold cannot truthfully claim that an unfinished page passed UX acceptance.
+
+## DEC-0014: Baoyu Design Is An Isolated HTML Artifact Workflow
+
+The pinned Baoyu Design adaptation is used only for high-fidelity HTML prototypes, wireframes, interaction exploration, and design-system previews. It writes to `docs/design/prototypes/`, binds to the project's existing design contract, and hands approved behavior back to the normal production implementation workflow.
+
+Reason:
+
+- HTML prototypes need deeper interaction and browser verification than raster mockups provide.
+- Treating a prototype generator as a production framework would conflict with existing source stacks and non-invasive upgrades.
+- Separating `artifact` routing prevents Baoyu Design, implementation Profiles, GSAP, polish, and the raster image pipeline from competing for the same task.
+- External providers, publishing integrations, installers, and automatic updates are unnecessary for the required prototype scope and remain disabled.
+
+## DEC-0015: Image Planning Is Routed Before Native Raster Generation
+
+`platform-project-skill` uses Baoyu Cover, Infographic, XHS Images, Comic, and Image Gen as planning patterns through a project-local orchestration contract. It does not copy their implementations. Codex-native `imagegen` remains the raster backend.
+
+Before formal assets, the project produces five low-cost previews for identical facts, waits for user selection (or records an explicit current-request skip), and writes `assets/style-direction.md`.
+
+Reason:
+
+- Technical subject matter otherwise collapses toward repetitive dark navy/cyan imagery.
+- Separating scene planning from rendering preserves specialized information architecture without adding provider hooks or copied Skill code.
+- Prompt, selection, and state evidence make visual direction reproducible and prevent previews from masquerading as formal assets.

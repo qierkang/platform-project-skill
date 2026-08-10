@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "project_slug": "__PROJECT_SLUG__",
+  "purpose": "Five low-cost style candidates for the same project overview hero; never formal assets",
+  "updated_at": null,
+  "generation_mode": null,
+  "timing": null,
+  "entries": [
+    { "index": 1, "style_family": null, "rendering": null, "composition": null, "palette": null, "dark_neon": false, "aspect_ratio": "16:9", "quality": "normal", "image_size": "1K", "content_brief": "assets/style-previews/project-overview-brief.md", "content_sha256": null, "image_path": null, "prompt_path": null, "image_sha256": null, "generated_by": null, "generated_at": null },
+    { "index": 2, "style_family": null, "rendering": null, "composition": null, "palette": null, "dark_neon": false, "aspect_ratio": "16:9", "quality": "normal", "image_size": "1K", "content_brief": "assets/style-previews/project-overview-brief.md", "content_sha256": null, "image_path": null, "prompt_path": null, "image_sha256": null, "generated_by": null, "generated_at": null },
+    { "index": 3, "style_family": null, "rendering": null, "composition": null, "palette": null, "dark_neon": false, "aspect_ratio": "16:9", "quality": "normal", "image_size": "1K", "content_brief": "assets/style-previews/project-overview-brief.md", "content_sha256": null, "image_path": null, "prompt_path": null, "image_sha256": null, "generated_by": null, "generated_at": null },
+    { "index": 4, "style_family": null, "rendering": null, "composition": null, "palette": null, "dark_neon": false, "aspect_ratio": "16:9", "quality": "normal", "image_size": "1K", "content_brief": "assets/style-previews/project-overview-brief.md", "content_sha256": null, "image_path": null, "prompt_path": null, "image_sha256": null, "generated_by": null, "generated_at": null },
+    { "index": 5, "style_family": null, "rendering": null, "composition": null, "palette": null, "dark_neon": false, "aspect_ratio": "16:9", "quality": "normal", "image_size": "1K", "content_brief": "assets/style-previews/project-overview-brief.md", "content_sha256": null, "image_path": null, "prompt_path": null, "image_sha256": null, "generated_by": null, "generated_at": null }
+  ]
+}

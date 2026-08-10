@@ -30,7 +30,7 @@ Do not create copied .codex/skills or .claude/skills trees. If another agent nee
 
 ## UI Profiles
 
-The manifest contains one primary UI Profile at most, plus compatible motion and polish Profiles. Use references/ui-experience-profiles.md for the routing contract.
+The manifest selects either the isolated HTML prototype Profile or one production primary UI Profile plus compatible motion and polish Profiles. Use references/ui-experience-profiles.md for the routing contract.
 
 Optional project Skills are bundled and validated but are not baseline defaults:
 
@@ -41,6 +41,7 @@ Optional project Skills are bundled and validated but are not baseline defaults:
 - gsap-motion
 - gsap-motion-advanced
 - impeccable-ui-polish
+- baoyu-design-prototyping
 
 No Profile may install a global MCP, provider hook, proxy, background service, or user configuration. Ant Design and GSAP dependencies remain opt-in until real implementation requires them.
 
@@ -69,7 +70,11 @@ Run from a generated project root:
 
 Select a concrete UI route with:
 
-    bash scripts/util-select-agent-profiles.sh --surface data --stack react --motion micro --phase plan
+    bash scripts/util-select-agent-profiles.sh --surface data --stack react --motion micro --phase plan --artifact implementation
+
+Select an isolated HTML prototype route with:
+
+    bash scripts/util-select-agent-profiles.sh --surface data --stack react --motion micro --phase plan --artifact prototype
 
 After real UI implementation and browser evidence:
 
@@ -77,4 +82,4 @@ After real UI implementation and browser evidence:
 
 Agent readiness does not mean a page passed UX acceptance. Initialization validates the frontend experience contract only; full frontend_experience_done requires real implementation evidence.
 
-Existing projects remain non-invasive: do not add or replace project Skills unless the user explicitly requests Codex Skill enablement.
+Existing projects remain non-invasive: the platform Skill may use its bundled Baoyu Design adaptation to create an isolated prototype under the target's `docs/design/prototypes/`, but it must not install or replace target project Skills unless the user explicitly requests Codex Skill enablement.

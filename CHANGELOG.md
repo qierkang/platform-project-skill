@@ -6,6 +6,20 @@ All notable changes to this project are documented here. Format based on [Keep a
 
 ## [Unreleased]
 
+## [0.6.0] - 2026-08-10
+
+### Added
+- Pinned, project-local Baoyu Design adaptation for high-fidelity HTML prototypes, wireframes, interaction explorations, and design-system previews.
+- Deterministic `artifact` routing that isolates prototype/design-system work from production implementation, motion, polish, and raster workflows.
+- Baoyu-informed image orchestration router for Cover, Infographic, optional XHS cards, optional Comics, and saved-prompt Image Gen execution.
+- Five-candidate low-cost style preview gate, explicit user-selection/skip evidence, project-level `style-direction.md`, and two machine-readable states.
+- Preview registration, diversity, prompt, 16:9, dark-neon cap, formal-asset isolation, and derived-project regression checks.
+
+### Changed
+- UI Profile selection now uses surface, stack, motion, phase, and artifact; approved HTML prototypes hand off to a separate production implementation route.
+- Initialization now requires `style_preview_done` and `style_direction_done` before formal asset registration.
+- Template prompts inherit project visual direction instead of hardcoding a white background and blue/green/orange palette.
+
 ## [0.5.0] - 2026-07-22
 
 ### Added
@@ -81,7 +95,8 @@ All notable changes to this project are documented here. Format based on [Keep a
 - 新项目初始化脚本 `create-platform-project.sh`
 - `omni-platform` 母版内置，离线可用
 
-[Unreleased]: https://github.com/qierkang/platform-project-skill/compare/v0.5.0...HEAD
+[Unreleased]: https://github.com/qierkang/platform-project-skill/compare/v0.6.0...HEAD
+[0.6.0]: https://github.com/qierkang/platform-project-skill/compare/v0.5.0...v0.6.0
 [0.5.0]: https://github.com/qierkang/platform-project-skill/releases/tag/v0.5.0
 [0.4.0]: https://github.com/qierkang/platform-project-skill/releases/tag/v0.4.0
 [0.3.0]: https://github.com/qierkang/platform-project-skill/releases/tag/v0.3.0

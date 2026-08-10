@@ -20,10 +20,18 @@
 - util-verify-agent-skills.sh --baseline → STATE=agent_ready_done
 - util-verify-agent-skills.sh --profiles → STATE=agent_ready_done
 - util-verify-frontend-experience.sh --contract → STATE=frontend_experience_contract_done
-- UI Profile 路由：<验证过的 facts → profiles>
+- UI implementation 路由：surface=data/stack=react/motion=micro/phase=plan/artifact=implementation → ui-enterprise-react
+- HTML prototype 路由：surface=data/stack=react/motion=advanced/phase=review/artifact=prototype → ui-prototype-html（无 frontend-development/GSAP/ui-polish）
 - codebase-memory-mcp：<not enabled by default / project-local enabled with approval / blocked>
 
-### 3. 资产生成 (STATE=asset_done)
+### 3. 风格预览与方向
+- verify-style-previews.py → STATE=style_preview_done
+- 候选：<5张低清预览及提示词 / 用户显式跳过，授权已留证>
+- selected_preview：<1..5 / direct>
+- style-direction：`assets/style-direction.md`
+- verify-style-direction.py → STATE=style_direction_done
+
+### 4. 资产生成 (STATE=asset_done)
 | image_type | path | sha256 (前12位) | generated_at | generated_by |
 |---|---|---|---|---|
 | project-hero | … | … | … | image_gen |
@@ -35,21 +43,24 @@
 - 根 README 5类中文图 + 英文 README 5类英文图 ↔ manifest 双向一致 ✅
 - 子项目按需图：<未生成 / 列出已登记 extra> ✅
 
-### 4. 图片人工验收 (STATE=visual_acceptance_done)
+### 5. 图片人工验收 (STATE=visual_acceptance_done)
 - 验收清单：`docs/testing/checklist-图片人工验收.md`
 - 验收记录：`assets/visual-acceptance.json`
 - 已验收：required 10/10；extra <n>/<n>
 - reviewer：<姓名或角色>
 - verify-visual-acceptance.py → STATE=visual_acceptance_done
 
-### 5. README 引用更新
+### 6. README 引用更新
 - 根 README：<n> 处图片引用
 - 子项目 README：<n>(front) / <n>(mobile) / <n>(server)
 - 英文 README：5类英文认知图，`en-project` gate pass=true
 
-### 6. 校验 (STATE=validation_done)
+### 7. 校验 (STATE=validation_done)
 - util-verify-agent-skills baseline/profiles → STATE=agent_ready_done
+- util-select-agent-profiles implementation/prototype → ui-enterprise-react / ui-prototype-html
 - util-verify-frontend-experience --contract → STATE=frontend_experience_contract_done
+- verify-style-previews.py → STATE=style_preview_done
+- verify-style-direction.py → STATE=style_direction_done
 - verify-assets.sh        → STATE=asset_done
 - verify-visual-acceptance.py → STATE=visual_acceptance_done
 - check-project-baseline  → STATE=baseline_done
@@ -57,19 +68,20 @@
 - docker compose config   → default/standalone exit 0
 - validate-platform-project.sh → STATE=validation_done
 
-### 7. 未完成项 / 已知风险
+### 8. 未完成项 / 已知风险
 - 无 / <逐条列出>
 
-### 8. 最终状态
+### 9. 最终状态
 - STATE=initialization_done ✅
 ```
 
 ## 触发规则
 
 - 任意一个 `STATE=*_failed` 出现 → 回复改为"阶段性进展报告"，不能用"完成"措辞
+- `style_preview_done` 或 `style_direction_done` 缺失时，不得生成/登记正式资产，也不得报告完成
 - `visual_acceptance_done` 缺失时，即使图片文件和 hash 合法也不能报告完成
-- 表格里任意一行的 `generated_by` 不是 `image_gen` → 必须在第 5 段显式说明原因
-- 任意"未完成项"非空 → 必须在第 6 段把状态改为 `STATE=partial_done` 而不是 `initialization_done`
+- 表格里任意一行的 `generated_by` 不是 `image_gen` → 必须在第 4 段显式说明原因
+- 任意"未完成项"非空 → 必须在第 9 段把状态改为 `STATE=partial_done` 而不是 `initialization_done`
 
 ## 反模式（禁止）
 

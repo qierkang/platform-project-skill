@@ -18,6 +18,7 @@
 ## 设计
 
 - [DESIGN.md](./design/DESIGN.md)
+- [HTML 原型目录与路由](./design/prototypes/README.md)
 - [UI交互设计规范](./design/UI交互设计规范.md)
 - [技术方案](./design/技术方案.md)
 - [任务分解](./design/任务分解.md)
@@ -45,6 +46,7 @@
 - [UI验收报告](./testing/UI验收报告.md)
 - [产品验收报告](./testing/产品验收报告.md)
 - [前端体验验收清单](./testing/checklist-前端体验验收.md)
+- [图片人工验收清单](./testing/checklist-图片人工验收.md)
 - [前端体验证据](./testing/frontend-experience.json)
 
 ## 发布与配置

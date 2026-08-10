@@ -48,7 +48,10 @@ fi
 
 PROFILE_SELECTOR="$PROJECT_PATH/scripts/util-select-agent-profiles.sh"
 if [[ -f "$PROFILE_SELECTOR" ]]; then
-  run_check "deterministic UI Profile selection" bash "$PROFILE_SELECTOR"     --surface data --stack react --motion micro --phase plan
+  run_check "deterministic implementation Profile selection" bash "$PROFILE_SELECTOR" \
+    --surface data --stack react --motion micro --phase plan --artifact implementation
+  run_check "deterministic HTML prototype Profile selection" bash "$PROFILE_SELECTOR" \
+    --surface data --stack react --motion advanced --phase review --artifact prototype
 else
   echo "FAIL missing scripts/util-select-agent-profiles.sh"
   status=1
@@ -62,6 +65,8 @@ else
   status=1
 fi
 
+run_check "style previews" python3 "$SCRIPT_DIR/verify-style-previews.py" "$PROJECT_PATH"
+run_check "style direction" python3 "$SCRIPT_DIR/verify-style-direction.py" "$PROJECT_PATH"
 run_check "assets" bash "$SCRIPT_DIR/verify-assets.sh" "$PROJECT_PATH"
 run_check "visual acceptance" python3 "$SCRIPT_DIR/verify-visual-acceptance.py" "$PROJECT_PATH"
 
