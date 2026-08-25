@@ -17,6 +17,7 @@ Use this skill to initialize platform projects or upgrade existing projects with
 9. Required and generated optional images must pass the recorded human visual acceptance gate before initialization is reported complete.
 10. Bundled UI capabilities must use deterministic project Profiles, pinned vendor provenance, project-local Handoff output, opt-in Ant Design/GSAP dependencies, and no upstream provider hooks or Headroom integration.
 11. Before formal raster assets, use `references/image-orchestration.md`: route scene planning through the relevant Baoyu capability, produce five low-cost previews, wait for user selection, record `style-direction.md`, and render final bitmaps with Codex-native `imagegen`.
+12. Generated projects must be self-contained across computers: their Skill manifest declares `project-local-only`, disables automatic global fallback, and permits global Skills only when the user explicitly names one.
 
 ## Reading Order
 

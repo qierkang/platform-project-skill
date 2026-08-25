@@ -102,6 +102,9 @@ docs/
 | `baoyu-design-prototyping` | 高保真 HTML 原型、线框、交互探索和设计系统预览；不得作为生产代码或正式图片 |
 
 - `.agents/skills/` 是 Skill 真值目录，不在 `AGENTS.md` 重复完整工作流。
+- `.agents/skills/manifest.json` 的 `skill_routing` 是作用域真值：自动任务路由只使用项目清单声明的 Skill，不得回退到 `~/.agents/skills/` 或其他电脑上的全局 ECC Skill。
+- 项目 Skill 缺失属于初始化完整性错误，必须报告并修复项目，不能用同名或近似的全局 Skill 静默补齐。
+- 只有用户显式点名某个全局 Skill 时，才允许按 manifest 的 `allow_explicit_global` 使用，并必须在回复中标注其全局来源。
 - `SKILL.md` 只保留触发条件和执行骨架，详细清单放在 Skill 自己的 `references/`。
 - 修改任意项目 Skill 后运行 `pnpm verify:agents`；验证初始化必需集合时运行 `pnpm verify:agents:baseline`。
 - UI 工作开始前必须确定 surface、stack、motion、phase、artifact，并运行 scripts/util-select-agent-profiles.sh；prototype/wireframe/design-system 只选 ui-prototype-html，implementation 才进入生产 UI Profile。

@@ -23,7 +23,7 @@ When a path is provided, run `scripts/inspect-project.sh <path>` before choosing
 - Derive new projects only through `scripts/create-platform-project.sh`; never reconstruct the bundled template from memory.
 - Existing-project upgrades are inspect-first, conservative, `.gitignore`-aware, and must not change business code or structure by default.
 - Keep Codebase Memory project-local and opt-in. Never download its binary, register a global MCP, start watchers, or index automatically during initialization.
-- Generate eight baseline Skills plus deterministic UI Profiles. Keep Handoff project-local, exclude Headroom, keep Ant Design/GSAP dependencies opt-in, and never install upstream provider hooks.
+- Generate eight baseline Skills plus deterministic UI Profiles. Generated projects must route automatic Skill selection through their project-local manifest without global fallback, remain portable across computers, keep Handoff project-local, exclude Headroom, keep Ant Design/GSAP dependencies opt-in, and never install upstream provider hooks.
 - Route HTML prototypes, wireframes, and design-system previews to the isolated Baoyu Design adaptation; keep production implementation, raster assets, and existing project stacks on their original workflows.
 - Generate the five root cognition image types in equivalent `zh-CN` and `en` copies with Codex-native `imagegen`, then register them. Treat front/mobile/server UI and module images as optional until the owning subproject needs them.
 - Before any formal raster asset, route scene planning through `references/image-orchestration.md`, generate five low-cost hero previews, wait for user selection, and require `style_direction_done`; only an explicit current-request opt-out may skip previews.

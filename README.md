@@ -80,7 +80,7 @@ scripts/upgrade-existing-project.sh /path/to/existing-project
 | 🛡️ **非侵入原则** | 老项目只补 AI 接手层，不移动源码、不重构目录、不替换技术栈 |
 | ✅ **可校验交付** | 内置 README gate、资产校验、基线检查，完成前必须过验证，不允许虚报 |
 | 📦 **母版内置** | `omni-platform` 母版快照随 skill 一起发布，无需网络拉取，离线可用 |
-| 🤖 **Codex 项目级能力** | 新项目内置 .agents/skills 单一真值源、8个 baseline Skill、8类动态 UI Profile 和 OpenAI 展示元数据 |
+| 🤖 **Codex 项目级能力** | 新项目内置 .agents/skills 单一真值源、8个 baseline Skill、8类动态 UI Profile 和 OpenAI 展示元数据；换电脑也不依赖全局 ECC Skill |
 | 🎨 **高级 UI/UX 链路** | Ant Design、Taste、UI UX Pro Max、GSAP、Impeccable 与 Data Product UX 按阶段组合，不互相争抢规则 |
 | 🧪 **体验证据门禁** | 真实页面必须提供构建、桌面/移动、状态、无障碍、数据语义和动效清理证据 |
 | 🔌 **兼容主流 Agent** | Claude Code、Codex、Cursor、OpenClaw……任何支持 SKILL.md 的 Agent 均可调用 |
@@ -89,7 +89,7 @@ scripts/upgrade-existing-project.sh /path/to/existing-project
 
 ## 项目概述
 
-**platform-project-skill** 是一套专为 AI 编程工作流设计的项目脚手架技能包——新项目生成完整骨架（目录 · Docker · README · AGENTS.md · CLAUDE.md · graphify 基线），同时注入8个基础 Skill、8类动态 UI Profile、Baoyu Design 高保真 HTML 原型能力、数据产品体验规则和可验证的前端交付门禁；老项目则非侵入式补齐 AI 接手层，业务代码零修改。新项目提供可选的项目级 codebase-memory-mcp 安全包装脚本，但不会下载二进制、注册全局 MCP、启动 watcher 或自动索引。
+**platform-project-skill** 是一套专为 AI 编程工作流设计的项目脚手架技能包——新项目生成完整骨架（目录 · Docker · README · AGENTS.md · CLAUDE.md · graphify 基线），同时注入8个基础 Skill、8类动态 UI Profile、Baoyu Design 高保真 HTML 原型能力、数据产品体验规则和可验证的前端交付门禁；项目 manifest 强制自动路由只使用仓库内 Skill，换电脑也不依赖全局 ECC。老项目则非侵入式补齐 AI 接手层，业务代码零修改。新项目提供可选的项目级 codebase-memory-mcp 安全包装脚本，但不会下载二进制、注册全局 MCP、启动 watcher 或自动索引。
 
 默认基础设施策略：优先复用当前环境已有 PostgreSQL / Redis。共享服务可达时只创建项目自己的 database / schema / role / namespace；只有共享基础设施不存在或用户明确要求隔离时，才启用 `standalone-infra` profile 创建独立数据库/Redis 容器。
 

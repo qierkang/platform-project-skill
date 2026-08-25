@@ -171,3 +171,14 @@ Reason:
 - Technical subject matter otherwise collapses toward repetitive dark navy/cyan imagery.
 - Separating scene planning from rendering preserves specialized information architecture without adding provider hooks or copied Skill code.
 - Prompt, selection, and state evidence make visual direction reproducible and prevent previews from masquerading as formal assets.
+
+## DEC-0016: Generated Projects Use Project-local-only Skill Routing
+
+New platform projects use manifest schema v3 to record `platform-project-skill` as the generator and restrict automatic Skill routing to repository-local Skills. Automatic global fallback is disabled; a global Skill remains available only when the current user explicitly names it.
+
+Reason:
+
+- A generated project must behave consistently after being cloned or copied to a computer without ECC global Skills.
+- Global fallback can hide an incomplete project scaffold and produce different workflows on different machines.
+- Explicit provenance and routing fields are more stable than inferring project type from a changing list of baseline Skill names.
+- Existing schema-v2 projects remain untouched until an explicit upgrade, preserving the non-invasive boundary.

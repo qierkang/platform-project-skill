@@ -1,5 +1,14 @@
 {
-  "schema_version": 2,
+  "schema_version": 3,
+  "generator": {
+    "name": "platform-project-skill",
+    "version": "0.6.0"
+  },
+  "skill_routing": {
+    "automatic_scope": "project-local-only",
+    "allow_global_fallback": false,
+    "allow_explicit_global": true
+  },
   "baseline": [
     "karpathy-guidelines",
     "frontend-development",

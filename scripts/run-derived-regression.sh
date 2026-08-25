@@ -96,6 +96,39 @@ while IFS= read -r profile; do
   bash "$PROJECT/scripts/util-verify-agent-skills.sh" --profile "$profile"     | grep -q 'STATE=agent_ready_done'
 done < <(node -e 'const m=require(process.argv[1]); console.log(Object.keys(m.profiles).join("\n"))'   "$PROJECT/.agents/skills/manifest.json")
 
+echo "==> Project-local Skill portability and global-fallback gates"
+skill_version="$(awk '$1 == "version:" {gsub(/"/, "", $2); print $2; exit}' "$SKILL_ROOT/SKILL.md")"
+node - "$PROJECT/.agents/skills/manifest.json" "$skill_version" <<'NODE_SKILL_ROUTING'
+const fs = require('node:fs')
+const manifest = JSON.parse(fs.readFileSync(process.argv[2], 'utf8'))
+if (manifest.schema_version !== 3) throw new Error('Skill manifest schema must be 3')
+if (manifest.generator?.name !== 'platform-project-skill') throw new Error('Skill generator provenance is missing')
+if (manifest.generator?.version !== process.argv[3]) throw new Error('Skill generator version does not match the source Skill')
+if (manifest.skill_routing?.automatic_scope !== 'project-local-only') throw new Error('automatic Skill scope is not project-local-only')
+if (manifest.skill_routing?.allow_global_fallback !== false) throw new Error('global Skill fallback is not disabled')
+if (manifest.skill_routing?.allow_explicit_global !== true) throw new Error('explicit global Skill selection is not allowed')
+NODE_SKILL_ROUTING
+mkdir -p "$WORK_ROOT/empty-home"
+portable_skill_output="$(HOME="$WORK_ROOT/empty-home" CODEX_HOME="$WORK_ROOT/empty-home/.codex" \
+  bash "$PROJECT/scripts/util-verify-agent-skills.sh" --baseline)"
+[[ "$portable_skill_output" == *"SKILL_SCOPE=project-local-only"* ]]
+[[ "$portable_skill_output" == *"GLOBAL_FALLBACK=disabled"* ]]
+[[ "$portable_skill_output" == *"STATE=agent_ready_done"* ]]
+cp "$PROJECT/.agents/skills/manifest.json" "$WORK_ROOT/skill-manifest.valid.json"
+node - "$PROJECT/.agents/skills/manifest.json" <<'NODE_ENABLE_GLOBAL_FALLBACK'
+const fs = require('node:fs')
+const file = process.argv[2]
+const manifest = JSON.parse(fs.readFileSync(file, 'utf8'))
+manifest.skill_routing.allow_global_fallback = true
+fs.writeFileSync(file, JSON.stringify(manifest, null, 2) + '\n')
+NODE_ENABLE_GLOBAL_FALLBACK
+expect_failure 'manifest skill_routing.allow_global_fallback must be false' \
+  bash "$PROJECT/scripts/util-verify-agent-skills.sh" --baseline
+mv "$WORK_ROOT/skill-manifest.valid.json" "$PROJECT/.agents/skills/manifest.json"
+skill_routing_score_output="$(bash "$SCRIPT_DIR/score-skill-routing.sh" "$PROJECT")"
+[[ "$skill_routing_score_output" == *"QUALITY_SCORE=100/100"* ]]
+[[ "$skill_routing_score_output" == *"STATE=skill_routing_score_done"* ]]
+
 data_profile_output="$(bash "$PROJECT/scripts/util-select-agent-profiles.sh"   --surface data --stack react --motion advanced --phase review)"
 [[ "$data_profile_output" == *"PROFILE=ui-enterprise-react"* ]]
 [[ "$data_profile_output" == *"PROFILE=motion-gsap-advanced"* ]]

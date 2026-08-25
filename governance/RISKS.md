@@ -31,7 +31,7 @@
 
 ### R-008 项目 Skill 与真实代码栈漂移
 - `.agents/skills` 可能在框架、目录或命令变化后继续描述旧行为。
-- **应对**：初始化生成 manifest schema v2 声明的8个 baseline Skill；其他 UI 能力必须由 Profile 声明并通过 vendor lock 追溯。
+- **应对**：初始化生成 manifest schema v3，声明8个 baseline Skill、生成器来源与 project-local-only 路由；其他 UI 能力必须由 Profile 声明并通过 vendor lock 追溯。
 - **检测**：修改 Skill 后运行 `pnpm verify:agents`，初始化回归运行 `pnpm verify:agents:baseline`；技术栈或包脚本变化时同步审查触发描述、路径与验证命令。
 
 ### R-009 Agent 适配链接失效
@@ -70,6 +70,11 @@
 - 机器可验证授权原文字段存在，但无法独立证明它一定来自当前用户消息。
 - 应对：只允许当前请求的明确口令；记录原文、confirmed_by=user 与时间，不接受旧偏好或代理推断。
 - 检测：交付审查对照当前任务上下文；缺授权原文时 `style_preview_failed`。
+
+### R-017 全局 Skill 回退导致跨电脑行为漂移
+- 不同电脑可能安装不同版本或不同集合的 `~/.agents/skills`，导致同一仓库自动选择不同工作流。
+- 应对：新项目 manifest schema v3 固定 `project-local-only`，禁止自动全局回退，只允许用户显式点名全局 Skill。
+- 检测：项目验证器检查路由字段；派生回归在空临时 `HOME` 下运行 baseline，并对 `allow_global_fallback=true` 做负向测试。
 
 ## Closed Risks (0.2.x 已修)
 

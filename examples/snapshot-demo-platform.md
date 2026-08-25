@@ -13,7 +13,7 @@ bash scripts/run-derived-regression.sh --full
 - 根项目：`regression-demo-platform`
 - 三端目录：`regression-demo-front`、`regression-demo-mobile`、`regression-demo-server`
 - 根接手文件：`README.md`、`AGENTS.md`、`CLAUDE.md`、`START-HERE.md`、`LICENSE`
-- Agent Skills：manifest schema v2 声明8个 baseline Skill、确定性 UI Profile 与 vendor lock
+- Agent Skills：manifest schema v3 声明生成器来源、project-local-only 路由、8个 baseline Skill、确定性 UI Profile 与 vendor lock
 - Codebase Memory：只生成项目内安全包装器，不安装、不注册、不自动索引
 - Graphify：无 Edit/Write 自动 Hook；提供显式 doctor/build/status/verify 命令，初始状态为 `graphify_not_built`
 

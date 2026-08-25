@@ -51,7 +51,24 @@ else {
   try { manifest = JSON.parse(fs.readFileSync(manifestFile, 'utf8')) }
   catch (error) { fail('invalid manifest.json: ' + error.message) }
 }
-if (manifest.schema_version !== 2) fail('manifest schema_version must be 2')
+if (manifest.schema_version !== 3) fail('manifest schema_version must be 3')
+const generator = manifest.generator && typeof manifest.generator === 'object' && !Array.isArray(manifest.generator)
+  ? manifest.generator : {}
+if (generator.name !== 'platform-project-skill') fail('manifest generator.name must be platform-project-skill')
+if (typeof generator.version !== 'string' || !/^\d+\.\d+\.\d+(?:[-+][0-9A-Za-z.-]+)?$/.test(generator.version)) {
+  fail('manifest generator.version must be a semantic version')
+}
+const skillRouting = manifest.skill_routing && typeof manifest.skill_routing === 'object' && !Array.isArray(manifest.skill_routing)
+  ? manifest.skill_routing : {}
+if (skillRouting.automatic_scope !== 'project-local-only') {
+  fail('manifest skill_routing.automatic_scope must be project-local-only')
+}
+if (skillRouting.allow_global_fallback !== false) {
+  fail('manifest skill_routing.allow_global_fallback must be false')
+}
+if (skillRouting.allow_explicit_global !== true) {
+  fail('manifest skill_routing.allow_explicit_global must be true')
+}
 const baseline = uniqueStrings(manifest.baseline, 'manifest baseline', false)
 const profiles = manifest.profiles && typeof manifest.profiles === 'object' && !Array.isArray(manifest.profiles) ? manifest.profiles : {}
 if (Object.keys(profiles).length === 0) fail('manifest profiles must be a non-empty object')
@@ -170,6 +187,9 @@ for (const adapter of ['.claude/skills','.codex/skills']) {
 if (failures.length > 0) { console.log('STATE=agent_ready_failed'); process.exit(1) }
 if (mode === 'profile') console.log('PROFILE=' + profileName)
 const scope = mode === 'baseline' ? baseline.length + ' baseline' : mode === 'profile' ? selected.length + ' skills for ' + profileName : selected.length + ' declared'
+console.log('SKILL_SCOPE=' + skillRouting.automatic_scope)
+console.log('GLOBAL_FALLBACK=disabled')
+console.log('EXPLICIT_GLOBAL=allowed')
 console.log('OK ' + scope + ' Codex project skills are valid')
 console.log('STATE=agent_ready_done')
 NODE

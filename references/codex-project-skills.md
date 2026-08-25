@@ -8,12 +8,14 @@ Generated projects use four layers:
 
 1. AGENTS.md is the always-on project contract and routing entry.
 2. .agents/skills/name/SKILL.md is the task workflow source of truth.
-3. .agents/skills/manifest.json declares eight baseline Skills plus deterministic UI Profiles.
+3. .agents/skills/manifest.json schema v3 identifies `platform-project-skill`, declares eight baseline Skills plus deterministic UI Profiles, and enforces project-local-only automatic routing.
 4. .agents/vendor-skills.lock.json records reviewed upstream provenance, fixed commits, licenses, and local safety adaptations.
 
 Each Skill also contains agents/openai.yaml for Codex presentation metadata. Package AGENTS files add local rules but do not duplicate full workflows.
 
 Do not create copied .codex/skills or .claude/skills trees. If another agent needs an adapter, use per-Skill links and validate them.
+
+Generated projects are self-contained across computers. Automatic routing must not load or fall back to `~/.agents/skills/`; a missing project Skill is a validation failure. A global Skill may be used only when the current user explicitly names it and the response identifies its global source. See `references/skill-scope-routing.md`.
 
 ## Baseline Skills
 
@@ -55,6 +57,8 @@ No Profile may install a global MCP, provider hook, proxy, background service, o
 - Review Skills distinguish defects from preferences.
 - Verification distinguishes source inspection, build, runtime health, and workflow proof.
 - Every discovered Skill is declared by baseline or a Profile.
+- Manifest schema v3 declares `generator.name=platform-project-skill`, `automatic_scope=project-local-only`, `allow_global_fallback=false`, and `allow_explicit_global=true`.
+- Verification succeeds with an empty temporary `HOME`, proving that the project does not depend on global ECC Skills.
 - Vendor sources use a 40-character commit SHA and recorded license.
 - Headroom, system-temp handoffs, upstream installers, and provider hooks are excluded.
 
@@ -67,6 +71,7 @@ Run from a generated project root:
     pnpm verify:agents:profiles
     pnpm profiles:list
     pnpm verify:frontend-experience:contract
+    bash <platform-project-skill>/scripts/score-skill-routing.sh <generated-project>
 
 Select a concrete UI route with:
 

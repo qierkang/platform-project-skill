@@ -22,6 +22,7 @@
 - 平台型项目是否按 `*-platform` 命名
 - 根目录是否同时具备 `README.md / AGENTS.md / CLAUDE.md / assets / docs`
 - `pnpm verify:agents:baseline` 与 `pnpm verify:agents:profiles` 是否输出 `STATE=agent_ready_done`
+- Agent 校验是否同时输出 `SKILL_SCOPE=project-local-only` 与 `GLOBAL_FALLBACK=disabled`，保证换电脑后不依赖全局 ECC Skill
 - `pnpm verify:frontend-experience:contract` 是否输出 `STATE=frontend_experience_contract_done`
 - 是否采用 `*-front / *-mobile / *-server` 三端拆分
 - 是否提供 Docker 部署基线

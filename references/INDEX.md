@@ -33,6 +33,7 @@
 | [graphify-rules.md](graphify-rules.md) | 决定是否生成 / 刷新 graphify |
 | [codebase-memory-rules.md](codebase-memory-rules.md) | 安装、注册和索引 codebase-memory-mcp |
 | [codex-project-skills.md](codex-project-skills.md) | 新项目生成 `.agents/skills`、Codex 元数据与 Skill 完整性门禁 |
+| [skill-scope-routing.md](skill-scope-routing.md) | 新项目跨电脑可移植、项目 Skill 优先和禁止全局自动回退 |
 | [ui-experience-profiles.md](ui-experience-profiles.md) | UI Profile 路由、外部 Skill 安全适配、数据体验与前端验收门禁 |
 | [name-replacement-rules.md](name-replacement-rules.md) | 派生新项目时做名称替换 |
 | [upgrade-report-template.md](upgrade-report-template.md) | 写老项目升级报告 |

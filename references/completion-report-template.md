@@ -16,6 +16,9 @@
 ### 2. Codex 就绪 (STATE=agent_ready_done)
 - baseline Skills：karpathy-guidelines / frontend-development / frontend-code-review / backend-development / backend-code-review / project-verification / handoff-project-safe / ui-experience-orchestrator
 - Skill 真值目录：`.agents/skills/`
+- Skill 作用域：`SKILL_SCOPE=project-local-only` / `GLOBAL_FALLBACK=disabled` / `EXPLICIT_GLOBAL=allowed`
+- 跨电脑验证：空临时 `HOME` 下 baseline 校验通过，不依赖全局 ECC Skill
+- Skill 路由质量评分：`QUALITY_SCORE=<n>/100`，必须不低于95分
 - agents/openai.yaml：全部 baseline 与 Profile Skill 有效
 - util-verify-agent-skills.sh --baseline → STATE=agent_ready_done
 - util-verify-agent-skills.sh --profiles → STATE=agent_ready_done

@@ -6,6 +6,9 @@ All notable changes to this project are documented here. Format based on [Keep a
 
 ## [Unreleased]
 
+### Changed
+- Generated Skill manifests now use schema v3 with stamped `platform-project-skill` version provenance and `project-local-only` automatic routing. Global fallback is rejected, explicit user-selected global Skills remain allowed, and derived regression verifies the project with an empty temporary `HOME`.
+
 ## [0.6.0] - 2026-08-10
 
 ### Added

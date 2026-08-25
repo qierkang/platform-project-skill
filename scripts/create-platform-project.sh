@@ -63,6 +63,20 @@ rsync -a --delete \
   --exclude "package-lock.json" \
   "$TEMPLATE_DIR/" "$TARGET_DIR/"
 
+SKILL_VERSION="$(awk '$1 == "version:" {gsub(/"/, "", $2); print $2; exit}' "$SKILL_ROOT/SKILL.md")"
+if [[ -z "$SKILL_VERSION" ]]; then
+  echo "error: unable to read platform-project-skill version" >&2
+  exit 1
+fi
+node - "$TARGET_DIR/.agents/skills/manifest.json" "$SKILL_VERSION" <<'NODE_SKILL_VERSION'
+const fs = require('node:fs')
+const file = process.argv[2]
+const version = process.argv[3]
+const manifest = JSON.parse(fs.readFileSync(file, 'utf8'))
+manifest.generator.version = version
+fs.writeFileSync(file, JSON.stringify(manifest, null, 2) + '\n')
+NODE_SKILL_VERSION
+
 BASE_SLUG="${PROJECT_SLUG%-platform}"
 BASE_SLUG_UNDERSCORE="$(printf '%s' "$BASE_SLUG" | tr '-' '_')"
 SLUG_UNDERSCORE="${BASE_SLUG_UNDERSCORE}_platform"
