@@ -4,30 +4,33 @@ set -euo pipefail
 # 非侵入式老项目 AI 接手层升级
 #
 # 用法:
-#   upgrade-existing-project.sh <project-path> [--with-assets] [--with-platform-docs] [--refresh-report] [--dry-run]
+#   upgrade-existing-project.sh <project-path> [--with-spec-kit] [--with-assets] [--with-platform-docs] [--refresh-report] [--dry-run]
 #
 # 默认行为 (保守模式):
 #   - 只补 AGENTS.md / CLAUDE.md / START-HERE.md / docs/ai-upgrade/ 升级报告
 #   - 不强建 assets/platform/{architecture,design,flow}
-#   - 不强建 docs/{requirements,design,...}
+#   - 不强建 docs/{product,engineering,delivery,testing} 分组目录
 #   - 检测 .gitignore, 跳过被 ignore 的目录
 #   - 检测 .claude/CLAUDE.md, 已存在则不再写根 CLAUDE.md
 #   - 按项目类型 (Node/Java/Go/Python/Rust/Other) 生成差异化 AGENTS.md
 #
 # 选项:
+#   --with-spec-kit       初始化缺失的 .specify/Claude/Codex 集成（显式启用）
 #   --with-assets         追加 assets/platform/{architecture,design,flow}
-#   --with-platform-docs  追加 docs/{requirements,design,...}
+#   --with-platform-docs  追加 docs/{product,engineering,delivery,testing} 分组目录
 #   --refresh-report      重建已有升级报告（默认保留已有报告）
 #   --dry-run             打印计划，不真正写文件
 
 PROJECT_PATH=""
 WITH_ASSETS=0
 WITH_PLATFORM_DOCS=0
+WITH_SPEC_KIT=0
 DRY_RUN=0
 REFRESH_REPORT=0
 
 while [[ $# -gt 0 ]]; do
   case "$1" in
+    --with-spec-kit) WITH_SPEC_KIT=1; shift ;;
     --with-assets) WITH_ASSETS=1; shift ;;
     --with-platform-docs) WITH_PLATFORM_DOCS=1; shift ;;
     --refresh-report) REFRESH_REPORT=1; shift ;;
@@ -49,7 +52,7 @@ while [[ $# -gt 0 ]]; do
 done
 
 if [[ -z "$PROJECT_PATH" ]]; then
-  echo "usage: upgrade-existing-project.sh <project-path> [--with-assets] [--with-platform-docs] [--refresh-report] [--dry-run]" >&2
+  echo "usage: upgrade-existing-project.sh <project-path> [--with-spec-kit] [--with-assets] [--with-platform-docs] [--refresh-report] [--dry-run]" >&2
   exit 2
 fi
 
@@ -61,6 +64,7 @@ fi
 PROJECT_PATH="$(cd "$PROJECT_PATH" && pwd)"
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 SKILL_ROOT="$(cd "$SCRIPT_DIR/.." && pwd)"
+SKILL_VERSION="$(awk '$1 == "version:" {gsub(/"/, "", $2); print $2; exit}' "$SKILL_ROOT/SKILL.md")"
 
 # ---------- inspect ----------
 inspect_out="$(bash "$SCRIPT_DIR/inspect-project.sh" "$PROJECT_PATH")"
@@ -123,6 +127,10 @@ else
   plan_add "SKIP docs/ai-upgrade (gitignored)"
 fi
 
+if [[ ! -f "$PROJECT_PATH/scripts/ensure-spec-kit.sh" ]]; then
+  plan_add "ADD  scripts/ensure-spec-kit.sh"
+fi
+
 if [[ "$WITH_ASSETS" -eq 1 ]]; then
   if is_ignored "assets"; then
     plan_add "SKIP assets/platform/* (gitignored)"
@@ -137,10 +145,16 @@ if [[ "$WITH_PLATFORM_DOCS" -eq 1 ]]; then
   if is_ignored "docs"; then
     plan_add "SKIP docs/* (gitignored)"
   else
-    plan_add "ADD  docs/{requirements,design,architecture,testing,deployment,api}/"
+    plan_add "ADD  docs/{product,engineering,delivery,testing}/ (+ nested task folders)"
   fi
 else
   plan_add "SKIP docs/* (use --with-platform-docs to enable)"
+fi
+
+if [[ "$WITH_SPEC_KIT" -eq 1 ]]; then
+  plan_add "BOOTSTRAP .specify/ + Claude/Codex integrations (use --with-spec-kit)"
+else
+  plan_add "SKIP Spec Kit bootstrap (use --with-spec-kit when project principles are requested)"
 fi
 
 echo "===== upgrade plan ====="
@@ -149,6 +163,7 @@ echo "PROJECT_TYPE=${PROJECT_TYPE:-unknown}"
 echo "PROJECT_LANG=$PROJECT_LANG"
 echo "WITH_ASSETS=$WITH_ASSETS"
 echo "WITH_PLATFORM_DOCS=$WITH_PLATFORM_DOCS"
+echo "WITH_SPEC_KIT=$WITH_SPEC_KIT"
 echo "REFRESH_REPORT=$REFRESH_REPORT"
 for item in "${PLAN[@]}"; do
   echo "  - $item"
@@ -158,6 +173,34 @@ echo "========================"
 if [[ "$DRY_RUN" -eq 1 ]]; then
   echo "DRY_RUN=1, no files written."
   exit 0
+fi
+
+if [[ "$WITH_SPEC_KIT" -eq 1 ]]; then
+  bash "$SCRIPT_DIR/ensure-spec-kit.sh" "$PROJECT_PATH"
+fi
+
+if [[ ! -f "$PROJECT_PATH/scripts/ensure-spec-kit.sh" ]]; then
+  mkdir -p "$PROJECT_PATH/scripts"
+  cp "$SCRIPT_DIR/ensure-spec-kit.sh" "$PROJECT_PATH/scripts/ensure-spec-kit.sh"
+  chmod +x "$PROJECT_PATH/scripts/ensure-spec-kit.sh"
+  echo "WROTE $PROJECT_PATH/scripts/ensure-spec-kit.sh"
+fi
+
+if [[ -f "$PROJECT_PATH/.agents/skills/manifest.json" ]] && ! is_ignored ".agents/skills/manifest.json"; then
+  python3 - "$PROJECT_PATH/.agents/skills/manifest.json" "$SKILL_VERSION" <<'PY_MANIFEST_VERSION'
+import json
+import sys
+from pathlib import Path
+
+path = Path(sys.argv[1])
+version = sys.argv[2]
+data = json.loads(path.read_text(encoding="utf-8"))
+generator = data.setdefault("generator", {})
+if generator.get("name") == "platform-project-skill" and generator.get("version") != version:
+    generator["version"] = version
+    path.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    print(f"UPDATED {path} (platform-project-skill {version})")
+PY_MANIFEST_VERSION
 fi
 
 agents_lang_block() {
@@ -266,6 +309,34 @@ EOF
   echo "WROTE $PROJECT_PATH/CLAUDE.md"
 fi
 
+spec_kit_handoff_block() {
+  cat <<'EOF'
+
+## Spec Kit 自然语言路由
+
+- “梳理项目原则 / 定项目方向 / 建立项目宪章”：只执行 constitution，完成后停止，不改业务代码。
+- “按项目规范规划 / 把需求拆解清楚”：执行 specify → plan → tasks，默认停在任务清单。
+- “按项目规范实现 / 继续完成 Spec Kit 任务”：执行 implement → converge，并保留验证证据。
+- 首次启用时运行 `scripts/ensure-spec-kit.sh <project-path>`；不覆盖已有 `.specify/`、spec、plan、tasks、constitution。
+EOF
+}
+
+append_spec_kit_route() {
+  local target="$1"
+  [[ -f "$target" ]] || return 0
+  if ! grep -Fq '## Spec Kit 自然语言路由' "$target"; then
+    spec_kit_handoff_block >> "$target"
+    echo "UPDATED $target (Spec Kit natural-language route)"
+  fi
+}
+
+append_spec_kit_route "$PROJECT_PATH/AGENTS.md"
+if [[ -f "$PROJECT_PATH/.claude/CLAUDE.md" ]]; then
+  append_spec_kit_route "$PROJECT_PATH/.claude/CLAUDE.md"
+else
+  append_spec_kit_route "$PROJECT_PATH/CLAUDE.md"
+fi
+
 if [[ ! -f "$PROJECT_PATH/START-HERE.md" ]]; then
   cat > "$PROJECT_PATH/START-HERE.md" <<'EOF'
 # Start Here
@@ -279,6 +350,7 @@ This is an existing project upgraded with an AI handoff layer.
 3. CLAUDE.md (or .claude/CLAUDE.md)
 4. docs/ai-upgrade/report-老项目AI能力升级.md
 5. graphify-out/GRAPH_REPORT.md (when available)
+6. docs/ai-upgrade/spec-kit-rules.md (when available)
 
 ## Boundary
 
@@ -290,6 +362,10 @@ fi
 
 if ! is_ignored "docs/ai-upgrade"; then
   mkdir -p "$PROJECT_PATH/docs/ai-upgrade"
+  if [[ ! -f "$PROJECT_PATH/docs/ai-upgrade/spec-kit-rules.md" ]]; then
+    cp "$SKILL_ROOT/references/spec-kit-rules.md" "$PROJECT_PATH/docs/ai-upgrade/spec-kit-rules.md"
+    echo "WROTE $PROJECT_PATH/docs/ai-upgrade/spec-kit-rules.md"
+  fi
   if [[ ! -f "$REPORT" || "$REFRESH_REPORT" -eq 1 ]]; then
     {
       cat <<EOF
@@ -321,7 +397,10 @@ if ! is_ignored "docs/ai-upgrade"; then
 - $REPORT_REL: added or refreshed
 EOF
       [[ "$WITH_ASSETS" -eq 1 ]] && echo "- assets/platform/{architecture,design,flow}/ + style preview/direction gates"
-      [[ "$WITH_PLATFORM_DOCS" -eq 1 ]] && echo "- docs/{requirements,design,architecture,testing,deployment,api}/"
+      [[ "$WITH_PLATFORM_DOCS" -eq 1 ]] && echo "- docs/{product,engineering,delivery,testing}/ (+ nested task folders)"
+      echo "- docs/ai-upgrade/spec-kit-rules.md: added or preserved"
+      echo "- scripts/ensure-spec-kit.sh: added or preserved"
+      [[ "$WITH_SPEC_KIT" -eq 1 ]] && echo "- .specify/: initialized or preserved; Claude/Codex integrations verified"
       cat <<'EOF'
 
 ## Intentionally Unchanged
@@ -338,9 +417,10 @@ EOF
 
 ## Next Recommendations
 
-- 图片任务先生成5张低清风格候选并等待用户选择，写 `assets/style-direction.md`；再用 Codex 原生 `imagegen` 生成正式图、登记并更新 README。
+- 图片任务先生成5张低清风格候选并等待用户选择，写 `assets/style-direction.md`；再用 Codex 原生 `imagegen` 只生成简体中文正式图、登记并更新中文 README，不新建英文 README 或英文图片。
 - 评估是否需要 `graphify`，按需运行并落 `graphify-out/GRAPH_REPORT.md`。
 - 检查并增强 README（保留既有业务内容）。
+- 复杂项目先运行 `scripts/ensure-spec-kit.sh <project-path>`，再用自然语言触发“梳理项目原则 / 按项目规范规划 / 按项目规范实现”。
 EOF
     } > "$REPORT"
     echo "WROTE $REPORT"
@@ -402,10 +482,14 @@ PY_ACCEPTANCE
 fi
 
 if [[ "$WITH_PLATFORM_DOCS" -eq 1 ]] && ! is_ignored "docs"; then
-  for sub in requirements design architecture testing deployment api; do
+  for sub in \
+    product/requirements product/design product/documents \
+    engineering/architecture engineering/api engineering/config \
+    delivery/deployment delivery/release delivery/handoffs \
+    testing/control; do
     mkdir -p "$PROJECT_PATH/docs/$sub"
   done
-  echo "WROTE $PROJECT_PATH/docs/{requirements,design,architecture,testing,deployment,api}/"
+  echo "WROTE $PROJECT_PATH/docs/{product,engineering,delivery,testing}/ (+ nested task folders)"
 fi
 
 echo "UPGRADED=$PROJECT_PATH"

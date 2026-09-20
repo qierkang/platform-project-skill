@@ -66,6 +66,16 @@ rsync -a --delete \
   --exclude "package-lock.json" \
   "$SOURCE_PATH/" "$TARGET_PATH/"
 
+# platform-project-skill 的派生契约是中文单语。即使上游母版仍带旧版英文
+# README/提示词/图片，也不能把它们重新引入本地 canonical template。
+rm -f \
+  "$TARGET_PATH/docs/README_en.md" \
+  "$TARGET_PATH/assets/prompts/architecture-image-prompt-en.md" \
+  "$TARGET_PATH/assets/prompts/project-cognition-image-prompt-en.md" \
+  "$TARGET_PATH/assets/prompts/subproject-image-prompt-en.md"
+find "$TARGET_PATH/assets" -type f -path '*/en/*' -delete
+find "$TARGET_PATH/assets" -depth -type d -name en -empty -delete
+
 # 自动刷新模板图 sha256 注册表
 HASH_REGISTRY="$SKILL_ROOT/governance/template-image-hashes.json"
 python3 - "$TARGET_PATH" "$HASH_REGISTRY" <<'PY'

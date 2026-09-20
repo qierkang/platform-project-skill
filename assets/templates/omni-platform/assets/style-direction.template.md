@@ -8,7 +8,7 @@ rendering: "REPLACE"
 mood: "REPLACE_WITH_SUBTLE_BALANCED_OR_BOLD"
 typography: "REPLACE"
 text_level: "REPLACE_WITH_NONE_TITLE_ONLY_OR_TITLE_AND_LABELS"
-locales: "REPLACE"
+locales: "zh-CN"
 reference_images: "REPLACE_WITH_NONE_OR_PATHS_AND_USAGE"
 required_scope: "REPLACE"
 optional_scope: "REPLACE"
@@ -41,4 +41,4 @@ List all five preview prompt paths, or record the current-request skip authoriza
 
 ## Final Image Rules
 
-All formal prompts inherit this file. Keep zh-CN/en facts, hierarchy, composition, and style aligned; never invent features, metrics, users, states, integrations, or deployment relationships.
+All formal prompts inherit this file. Use Simplified Chinese except for verified code identifiers; do not generate English variants or an English README. Never invent features, metrics, users, states, integrations, or deployment relationships.

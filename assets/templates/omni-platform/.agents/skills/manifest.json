@@ -19,6 +19,18 @@
     "handoff-project-safe",
     "ui-experience-orchestrator"
   ],
+  "optional_skills": [
+    "speckit-analyze",
+    "speckit-checklist",
+    "speckit-clarify",
+    "speckit-constitution",
+    "speckit-converge",
+    "speckit-implement",
+    "speckit-plan",
+    "speckit-specify",
+    "speckit-tasks",
+    "speckit-taskstoissues"
+  ],
   "selection": {
     "required_facts": [
       "surface",

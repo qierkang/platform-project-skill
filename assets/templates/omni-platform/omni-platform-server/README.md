@@ -27,7 +27,7 @@
 
 ![系统架构图](../assets/platform/cognition/zh-CN/omni-platform-system-architecture.png)
 
-服务端 UI 图和模块图是按需资产。出现真实运维界面、API 控制台或稳定模块边界后，再生成并登记 `assets/omni-platform-server/design/{zh-CN,en}/server-ui.png` 与 `assets/omni-platform-server/architecture/{zh-CN,en}/server-module-map.png`。
+服务端 UI 图和模块图是按需资产。出现真实运维界面、API 控制台或稳定模块边界后，再生成并登记 `assets/omni-platform-server/design/zh-CN/server-ui.png` 与 `assets/omni-platform-server/architecture/zh-CN/server-module-map.png`。
 
 ## 📋 项目概述
 

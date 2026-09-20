@@ -67,6 +67,18 @@ check_required_dir() {
   fi
 }
 
+check_absent_path() {
+  local path="$1"
+  if [[ ! -e "$PROJECT_PATH/$path" ]]; then
+    echo "OK absent $path"
+  elif [[ "$MODE" == "existing" ]]; then
+    echo "WARN legacy translated path preserved in existing project: $path"
+  else
+    echo "FAIL generated projects are Chinese-only; remove: $path"
+    status=1
+  fi
+}
+
 check_required_file "README.md"
 check_required_file "AGENTS.md"
 if [[ -f "$PROJECT_PATH/CLAUDE.md" || -f "$PROJECT_PATH/.claude/CLAUDE.md" ]]; then
@@ -98,11 +110,24 @@ if [[ "$IS_PLATFORM_SCAFFOLD" -eq 1 ]]; then
   check_required_file "scripts/util-verify-frontend-experience.sh"
   check_required_file "docs/testing/checklist-前端体验验收.md"
   check_required_file "docs/testing/frontend-experience.json"
-  check_required_file "docs/handoffs/README.md"
+  check_required_file "docs/delivery/handoffs/README.md"
   check_required_file "assets/style-previews/manifest.json"
   check_required_file "assets/style-previews/README.md"
   check_required_file "assets/style-previews/project-overview-brief.template.md"
   check_required_file "assets/style-direction.template.md"
+  check_absent_path "docs/README_en.md"
+  check_absent_path "assets/prompts/project-cognition-image-prompt-en.md"
+  check_absent_path "assets/prompts/subproject-image-prompt-en.md"
+  if find "$PROJECT_PATH/assets" -type d -name en -print -quit 2>/dev/null | grep -q .; then
+    if [[ "$MODE" == "existing" ]]; then
+      echo "WARN legacy English asset directories preserved in existing project"
+    else
+      echo "FAIL generated projects must not contain assets/**/en directories"
+      status=1
+    fi
+  else
+    echo "OK no English asset directories"
+  fi
 fi
 
 child_agents_count="$(find "$PROJECT_PATH" -mindepth 2 -maxdepth 2 -type f -name 'AGENTS.md' 2>/dev/null | wc -l | tr -d ' ')"

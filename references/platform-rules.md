@@ -40,21 +40,27 @@ assets/
     └── api/
 ```
 
-`assets/platform/cognition/` contains the five bilingual root README requirements. UI and module images under front/mobile/server are optional and only become gated after a subproject README references them.
+`assets/platform/cognition/zh-CN/` contains the five Simplified Chinese root README requirements. UI and module images under front/mobile/server are optional and only become gated after a subproject README references them.
 
 ## Required Docs Layout
 
 ```text
 docs/
-├── requirements/
-├── design/
-├── architecture/
+├── ai-upgrade/
+├── product/
+│   ├── requirements/
+│   ├── design/
+│   └── documents/
+├── engineering/
+│   ├── architecture/
+│   ├── api/
+│   └── config/
+├── delivery/
+│   ├── deployment/
+│   ├── release/
+│   └── handoffs/
 ├── testing/
-├── deployment/
-├── api/
-├── documents/
-├── scripts/
-└── pages/
+│   └── control/
 ```
 
 ## AI Token Saving Rules

@@ -70,6 +70,7 @@ if (skillRouting.allow_explicit_global !== true) {
   fail('manifest skill_routing.allow_explicit_global must be true')
 }
 const baseline = uniqueStrings(manifest.baseline, 'manifest baseline', false)
+const optionalSkills = uniqueStrings(manifest.optional_skills || [], 'manifest optional_skills', true)
 const profiles = manifest.profiles && typeof manifest.profiles === 'object' && !Array.isArray(manifest.profiles) ? manifest.profiles : {}
 if (Object.keys(profiles).length === 0) fail('manifest profiles must be a non-empty object')
 const selection = manifest.selection && typeof manifest.selection === 'object' ? manifest.selection : {}
@@ -77,6 +78,9 @@ for (const key of ['required_facts','routing_skills','surfaces','stacks','motion
   uniqueStrings(selection[key], 'manifest selection.' + key, false)
 }
 const declared = new Set(baseline)
+for (const skill of optionalSkills) {
+  if (declared.has(skill)) fail('manifest optional_skills overlaps baseline: ' + skill)
+}
 for (const skill of selection.routing_skills || []) {
   if (!baseline.includes(skill)) fail('routing skill must be in baseline: ' + skill)
 }
@@ -126,6 +130,40 @@ else {
           if (actual !== expected) fail('vendor local checksum mismatch: ' + localSkill)
         }
       }
+      const referenceChecksums = source.local_reference_checksums || {}
+      if (!referenceChecksums || typeof referenceChecksums !== 'object' || Array.isArray(referenceChecksums)) {
+        fail('vendor local_reference_checksums must be an object: ' + (source.id || 'unknown'))
+      } else {
+        for (const [relativeReference, expected] of Object.entries(referenceChecksums)) {
+          const resolvedReference = path.resolve(skillsDir, relativeReference)
+          const relativeToSkills = path.relative(skillsDir, resolvedReference)
+          if (path.isAbsolute(relativeReference) || relativeToSkills.startsWith('..' + path.sep) || relativeToSkills === '..') {
+            fail('vendor local reference escapes .agents/skills: ' + relativeReference)
+            continue
+          }
+          const belongsToDeclaredSkill = (source.local_skills || []).some((localSkill) => {
+            const relativeToLocalSkill = path.relative(path.join(skillsDir, localSkill), resolvedReference)
+            return relativeToLocalSkill !== '' &&
+              !path.isAbsolute(relativeToLocalSkill) &&
+              relativeToLocalSkill !== '..' &&
+              !relativeToLocalSkill.startsWith('..' + path.sep)
+          })
+          if (!belongsToDeclaredSkill) {
+            fail('vendor local reference is outside its declared skills: ' + relativeReference)
+            continue
+          }
+          if (!/^sha256:[0-9a-f]{64}$/.test(expected || '')) {
+            fail('vendor local reference checksum is invalid: ' + relativeReference)
+            continue
+          }
+          if (!fs.existsSync(resolvedReference) || !fs.statSync(resolvedReference).isFile()) {
+            fail('vendor local reference is missing: ' + relativeReference)
+            continue
+          }
+          const actual = 'sha256:' + require('node:crypto').createHash('sha256').update(fs.readFileSync(resolvedReference)).digest('hex')
+          if (actual !== expected) fail('vendor local reference checksum mismatch: ' + relativeReference)
+        }
+      }
     }
   } catch (error) { fail('invalid vendor skill lock: ' + error.message) }
 }
@@ -133,15 +171,16 @@ const discovered = fs.existsSync(skillsDir)
   ? fs.readdirSync(skillsDir, {withFileTypes:true}).filter((entry) => entry.isDirectory()).map((entry) => entry.name)
   : []
 for (const skill of declared) if (!discovered.includes(skill)) fail('declared skill directory is missing: ' + skill)
+const allowed = new Set([...declared, ...optionalSkills])
 if (mode === 'all' || mode === 'profiles' || mode === 'list') {
-  for (const skill of discovered) if (!declared.has(skill)) fail('discovered skill is not declared by baseline or a profile: ' + skill)
+  for (const skill of discovered) if (!allowed.has(skill)) fail('discovered skill is not declared by baseline, a profile, or optional_skills: ' + skill)
 }
 if (mode === 'list') {
   for (const name of Object.keys(profiles).sort()) console.log(name + '\t' + profiles[name].kind + '\t' + profiles[name].description)
   if (failures.length > 0) process.exit(1)
   process.exit(0)
 }
-let selected = discovered
+let selected = discovered.filter((skill) => !optionalSkills.includes(skill))
 if (mode === 'baseline') selected = baseline
 if (mode === 'profiles') selected = Array.from(declared)
 if (mode === 'profile') {

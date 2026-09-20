@@ -17,7 +17,11 @@ Use this skill to initialize platform projects or upgrade existing projects with
 9. Required and generated optional images must pass the recorded human visual acceptance gate before initialization is reported complete.
 10. Bundled UI capabilities must use deterministic project Profiles, pinned vendor provenance, project-local Handoff output, opt-in Ant Design/GSAP dependencies, and no upstream provider hooks or Headroom integration.
 11. Before formal raster assets, use `references/image-orchestration.md`: route scene planning through the relevant Baoyu capability, produce five low-cost previews, wait for user selection, record `style-direction.md`, and render final bitmaps with Codex-native `imagegen`.
-12. Generated projects must be self-contained across computers: their Skill manifest declares `project-local-only`, disables automatic global fallback, and permits global Skills only when the user explicitly names one.
+12. Generated projects are Chinese-only by default: keep one Simplified Chinese README and five `zh-CN` required cognition images; do not generate an English README, English prompts, or English image variants.
+13. Generated projects must be self-contained across computers: their Skill manifest declares `project-local-only`, disables automatic global fallback, and permits global Skills only when the user explicitly names one.
+14. Spec Kit is the default governance route for complex project direction and feature work. Read `references/spec-kit-rules.md` before routing.
+15. Natural-language triggers MUST be honored: project-principle requests run constitution-only; planning requests stop after specify/plan/tasks; implementation requests require explicit wording and end with converge.
+16. For an existing project, run `scripts/ensure-spec-kit.sh <path>` only when the user requests project principles, Spec Kit initialization, or a project constitution. Preserve existing `.specify/` artifacts and business code.
 
 ## Reading Order
 

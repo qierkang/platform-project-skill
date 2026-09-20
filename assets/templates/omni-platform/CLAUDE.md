@@ -29,3 +29,11 @@ docs/                    需求、设计、架构、测试、部署、接口、�
 2. 再看 `README.md`
 3. 再看 `docs/INDEX.md`
 4. 按任务进入三个子项目目录，不要默认通读全部 docs
+
+## Spec Kit 自然语言路由
+
+- 更短触发词：`项目治理` 只做 constitution，`需求规划` 做 specify → plan → tasks，`规范实现` 做 implement → converge。
+- “梳理项目原则 / 定项目方向 / 建立项目宪章”：只执行 constitution，完成后停止，不改业务代码。
+- “按项目规范规划 / 把需求拆解清楚”：执行 specify → plan → tasks，默认停在任务清单。
+- “按项目规范实现 / 继续完成 Spec Kit 任务”：执行 implement → converge，并保留验证证据。
+- 首次启用前运行 `scripts/ensure-spec-kit.sh <project-path>`；不覆盖已有 `.specify/`、spec、plan、tasks、constitution。

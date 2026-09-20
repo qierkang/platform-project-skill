@@ -19,7 +19,7 @@ Create a new `*-platform` project that closely follows `assets/templates/omni-pl
 
 1. 创建：`scripts/create-platform-project.sh <slug> <parent> "<Display Name>" "<中文名>"`
 2. 校验脚本输出含 `STATE=scaffold_done`
-3. 母版占位图已被脚本删除；`assets/asset-manifest.json` 与 `.asset-todo.json` 已就位，其中 required 为10张根 README 认知图，optional 为子项目按需图
+3. 母版占位图已被脚本删除；`assets/asset-manifest.json` 与 `.asset-todo.json` 已就位，其中 required 为5张简体中文根 README 认知图，optional 为子项目按需图；不生成英文 README 或英文图片待办
 4. 基础设施默认按 [shared-infrastructure-rules.md](shared-infrastructure-rules.md) 执行：优先复用共享 PostgreSQL / Redis，只在共享服务不存在或用户明确要求隔离时启用 `standalone-infra` profile。
 ### B. Codex readiness（**禁止跳过**）
 
@@ -31,27 +31,28 @@ Create a new `*-platform` project that closely follows `assets/templates/omni-pl
 8. 确认 `AGENTS.md` 只负责常驻项目规则和 Skill 路由，专项工作流以 `.agents/skills/` 为单一真值源。
    - 根 `AGENTS.md`：项目结构、全局边界、Skill 路由。
    - 三个子项目 `AGENTS.md`：各自入口、局部技术约束和验证方式。
-9. 确认项目已生成 `.cbmignore` 与 `docs/scripts/util-codebase-memory.sh`。不得在初始化期间安装、全局注册或自动索引；仅在用户明确授权后启用项目级二进制。
+9. 确认项目已生成 `.cbmignore` 与 `scripts/util-codebase-memory.sh`。不得在初始化期间安装、全局注册或自动索引；仅在用户明确授权后启用项目级二进制。
+10. 复杂项目默认启用 Spec Kit 治理：运行 `scripts/ensure-spec-kit.sh <project-path>`，确认 `.specify/`、Claude 集成和 Codex 集成均存在。简单项目可跳过，但必须在报告中注明。
 
 ### C. style preview（默认禁止跳过）
 
-10. 快速读取项目事实，写 `assets/style-previews/project-overview-brief.md`。按 [image-orchestration.md](image-orchestration.md) 的 Cover 策划逻辑，为同一张项目概览大图生成5份提示词和5张 `16:9`、`normal` / `1K` PNG 候选；后端支持时优先并行或 batch 渲染，再串行登记结果。
-11. 记录每张图的 ISO 开始/结束时间、耗时和生成模式，逐张运行 `scripts/record-style-preview.py`；再运行 `verify-style-previews.py`，必须看到 `STATE=style_preview_done`。5张候选不得登记到正式 manifest、README 或 visual acceptance。
+11. 快速读取项目事实，写 `assets/style-previews/project-overview-brief.md`。按 [image-orchestration.md](image-orchestration.md) 的 Cover 策划逻辑，为同一张项目概览大图生成5份提示词和5张 `16:9`、`normal` / `1K` PNG 候选；后端支持时优先并行或 batch 渲染，再串行登记结果。
+12. 记录每张图的 ISO 开始/结束时间、耗时和生成模式，逐张运行 `scripts/record-style-preview.py`；再运行 `verify-style-previews.py`，必须看到 `STATE=style_preview_done`。5张候选不得登记到正式 manifest、README 或 visual acceptance。
 12. 在回复中展示5张候选、编号、风格元数据、逐图耗时、平均耗时和总墙钟时间，并明确暂停等待用户选择。不得创建 `style-direction.md`；除非当前用户明确授权跳过预览/直接指定风格，否则不得继续。
 
 ### D. style direction（**禁止跳过**）
 
-13. 用户选择后，一次性确认 palette、颜色调整、rendering、mood、typography、text level、locale、reference、required/optional 范围和场景内布局变化权限。
+13. 用户选择后，一次性确认 palette、颜色调整、rendering、mood、typography、text level、reference、required/optional 范围和场景内布局变化权限。正式内容固定使用简体中文，不再询问英文范围。
 14. 由 `assets/style-direction.template.md` 生成 `assets/style-direction.md`，记录选择、project facts、scene routing、5份 preview prompt 路径和 final image rules；运行 `verify-style-direction.py`，必须看到 `STATE=style_direction_done`。
 15. 当前用户明确“跳过预览/按指定风格直接生成”时，记录 `preview_mode: skipped`、`selected_preview: direct` 和用户授权原文；仍须完成 `style-direction.md` 与两个 verifier。
 
 ### E. asset（**禁止跳过**）
 
-16. 读 `assets/.asset-todo.json.required`，按 `image_type + locale` 逐张调用 Codex 原生 `imagegen`，每份正式提示词必须继承 `style-direction.md`：
-   - 5类项目认知图全部生成 `zh-CN` 与 `en` 两套，共10张
-   - 路径统一为 `assets/platform/cognition/<locale>/<filename>.png`
-   - `zh-CN` 只使用简体中文标签（代码标识符除外）
-   - `en` 只使用英文标签
+16. 读 `assets/.asset-todo.json.required`，按 `image_type` 逐张调用 Codex 原生 `imagegen`，每份正式提示词必须继承 `style-direction.md`：
+   - 5类项目认知图只生成 `zh-CN`，共5张
+   - 路径统一为 `assets/platform/cognition/zh-CN/<filename>.png`
+   - 所有标题和标签使用简体中文，仅代码标识符保留英文
+   - 不生成 `en` 目录、英文图片或英文 README
    - `project-hero` 用 Cover 构图；其余4类用 Infographic 信息组织；XHS/Comic 仅用于已确认 optional 场景
 17. 每张图落盘后立即：`scripts/register-asset.sh <project-path> <image-relative-path> <saved-prompt-file>`
 18. 跑 `scripts/verify-assets.sh <project-path>`，必须看到 `STATE=asset_done`
@@ -60,22 +61,21 @@ Create a new `*-platform` project that closely follows `assets/templates/omni-pl
 
 ### F. README 引用同步
 
-19. 更新默认中文根 `README.md`、`assets/README.md` 与子项目 README，引用 `zh-CN` 图片。
-20. 更新 `docs/README_en.md`，引用全部对应的 `en` 图片，并通过 `readme-gate.py --profile en-project`。
+19. 更新中文根 `README.md`、`assets/README.md` 与子项目 README，引用 `zh-CN` 图片；不创建 `docs/README_en.md`。
 
 ### G. visual acceptance（**禁止跳过**）
 
-21. 按 `docs/testing/checklist-图片人工验收.md` 检查10张 required 和所有已生成 optional 图片；5张低清预览不进入本阶段。
-22. 逐图运行 `scripts/record-visual-acceptance.py` 留下 reviewer、reviewed_at、当前 sha256 和7项检查结果；随后运行 `verify-visual-acceptance.py`，必须看到 `STATE=visual_acceptance_done`。
+20. 按 `docs/testing/checklist-图片人工验收.md` 检查5张 required 和所有已生成 optional 图片；5张低清预览不进入本阶段。
+21. 逐图运行 `scripts/record-visual-acceptance.py` 留下 reviewer、reviewed_at、当前 sha256 和7项检查结果；随后运行 `verify-visual-acceptance.py`，必须看到 `STATE=visual_acceptance_done`。
 
 ### H. validation
 
-23. `scripts/validate-platform-project.sh <project-path>` → `STATE=validation_done`。
-24. 总验证器依次执行 Agent Skills baseline、全部 Profile、前端体验契约、风格预览、视觉方向、资产、人工图片验收、结构基线、中英文与三个子项目 README gate、默认与 `standalone-infra` Compose 校验；任一失败均输出 `STATE=validation_failed`。
+22. `scripts/validate-platform-project.sh <project-path>` → `STATE=validation_done`。
+23. 总验证器依次执行 Agent Skills baseline、全部 Profile、前端体验契约、风格预览、视觉方向、资产、人工图片验收、结构基线、中文根 README 与三个子项目 README gate、默认与 `standalone-infra` Compose 校验；任一失败均输出 `STATE=validation_failed`。
 
 ### I. report
 
-25. 按 [completion-report-template.md](completion-report-template.md) 输出最终回复。
+24. 按 [completion-report-template.md](completion-report-template.md) 输出最终回复。
 
 ## Stop Conditions（**任何一个触发都不能继续宣称完成**）
 

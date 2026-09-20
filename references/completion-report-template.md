@@ -43,20 +43,20 @@
 | ticket-status-flow | … | … | … | image_gen |
 | deployment-integration-topology | … | … | … | image_gen |
 - 已校验：全部 ≠ 母版 hash ✅
-- 根 README 5类中文图 + 英文 README 5类英文图 ↔ manifest 双向一致 ✅
+- 根 README 5类简体中文图 ↔ manifest 双向一致，未生成英文 README 或英文图片 ✅
 - 子项目按需图：<未生成 / 列出已登记 extra> ✅
 
 ### 5. 图片人工验收 (STATE=visual_acceptance_done)
 - 验收清单：`docs/testing/checklist-图片人工验收.md`
 - 验收记录：`assets/visual-acceptance.json`
-- 已验收：required 10/10；extra <n>/<n>
+- 已验收：required 5/5；extra <n>/<n>
 - reviewer：<姓名或角色>
 - verify-visual-acceptance.py → STATE=visual_acceptance_done
 
 ### 6. README 引用更新
 - 根 README：<n> 处图片引用
 - 子项目 README：<n>(front) / <n>(mobile) / <n>(server)
-- 英文 README：5类英文认知图，`en-project` gate pass=true
+- 英文 README：未生成（中文单语默认）
 
 ### 7. 校验 (STATE=validation_done)
 - util-verify-agent-skills baseline/profiles → STATE=agent_ready_done
@@ -88,7 +88,7 @@
 
 ## 反模式（禁止）
 
-- ❌ 不出表格，只写"已生成10张图"
+- ❌ 不出表格，只写"已生成5张图"
 - ❌ 表格里 sha256 列填"已生成"等文字
 - ❌ 校验段写"已通过"但不附 STATE 行
 - ❌ 用"基本完成 / 大致完成"等模糊措辞替代 STATE

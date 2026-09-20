@@ -6,12 +6,12 @@ set -euo pipefail
 #
 # 校验项 (任何一条失败 → 非零退出):
 #   A. assets/asset-manifest.json 存在
-#   A2. schema v2 required 精确包含5类项目认知图 × 2语言
+#   A2. schema v2 required 与 .asset-todo.json 中确认的5类简体中文项目认知图一致
 #   B. manifest.required 全部 generated_at != null
 #   C. manifest 中每条记录的图片文件存在 且 sha256 匹配文件实际 hash
 #   D. manifest 中每条记录的 sha256 不在 governance/template-image-hashes.json 中 (模板占位图复用)
 #   E. README*.md 中所有本地图片引用 都能在 manifest (required + extra) 中找到 (杜绝孤儿图)
-#   F. required 中文图必须被根 README 引用，英文图必须被 docs/README_en.md 引用
+#   F. required 中文图必须被根 README 引用
 #   G. assets/social-preview.png 小于 1 MiB，避免 GitHub Settings 上传失败
 #
 # 退出码:
@@ -85,25 +85,50 @@ def project_asset(rel, label):
         return None
     return candidate
 
-# A2: schema v2 固定根 README 5 类认知图 × 2 语言
+# A2: schema v2 根 README 5 类简体中文认知图。
+# 第四类允许非工单项目在风格确认后替换为真实核心业务对象状态图，
+# 因此以项目内 .asset-todo.json.required 作为已确认的资产契约，
+# 同时保留4类所有平台都必须具备的认知图硬约束。
 if manifest.get("schema_version") == 2:
-    cognition_types = {
+    mandatory_types = {
         "project-hero",
         "business-collaboration-flow",
         "system-architecture",
-        "ticket-status-flow",
         "deployment-integration-topology",
     }
-    expected_pairs = {(image_type, locale) for image_type in cognition_types for locale in ("zh-CN", "en")}
+    todo_path = project / "assets" / ".asset-todo.json"
+    if not todo_path.is_file():
+        fails.append("A2. schema v2 缺少 assets/.asset-todo.json，无法确认5类认知图契约")
+        todo_required = []
+    else:
+        todo = json.loads(todo_path.read_text(encoding="utf-8"))
+        todo_required = todo.get("required", []) or []
+    expected_pairs = {
+        (entry.get("image_type"), entry.get("locale")) for entry in todo_required
+    }
     actual_pairs = {(entry.get("image_type"), entry.get("locale")) for entry in required}
-    if len(required) != 10 or actual_pairs != expected_pairs:
+    expected_types = {image_type for image_type, locale in expected_pairs if locale == "zh-CN"}
+    if (
+        len(todo_required) != 5
+        or len(expected_pairs) != 5
+        or any(locale != "zh-CN" for _, locale in expected_pairs)
+        or not mandatory_types.issubset(expected_types)
+    ):
+        fails.append(
+            "A2. .asset-todo.json.required 必须为5类简体中文认知图，"
+            f"且包含固定4类: pairs={sorted(expected_pairs)}"
+        )
+    elif len(required) != 5 or actual_pairs != expected_pairs:
         missing = sorted(expected_pairs - actual_pairs)
         unexpected = sorted(actual_pairs - expected_pairs)
-        fails.append(f"A2. schema v2 required 必须为5类认知图×2语言: missing={missing} unexpected={unexpected} count={len(required)}")
-    elif len({entry.get("path") for entry in required}) != 10:
-        fails.append("A2. schema v2 required 路径必须10项互不重复")
+        fails.append(f"A2. schema v2 required 必须匹配已确认的5类简体中文认知图: missing={missing} unexpected={unexpected} count={len(required)}")
+    elif len({entry.get("path") for entry in required}) != 5:
+        fails.append("A2. schema v2 required 路径必须5项互不重复")
     else:
-        oks.append("A2. 5类项目认知图 × 2语言契约有效")
+        oks.append("A2. 5类简体中文项目认知图契约有效")
+    english_entries = [entry.get("path") for entry in required + extra if entry.get("locale") == "en"]
+    if english_entries:
+        fails.append(f"A4. schema v2 默认不得登记英文图片: {english_entries}")
 
 # 模板 hash 集合
 template_hashes = set()
@@ -222,13 +247,13 @@ for readme_rel, img_rel in readme_image_refs:
     seen_e.add(key)
     fails.append(f"E. README 引用未登记: {readme_rel} → {img_rel}")
 
-# F: 根 README 必需项必须由对应语言入口直接引用（extra 不强制）
+# F: 根 README 必需项必须由中文入口直接引用（extra 不强制）
 refs_by_readme = {}
 for readme_rel, img_rel in readme_image_refs:
     refs_by_readme.setdefault(str(readme_rel), set()).add(img_rel)
 for entry in required:
     locale = entry.get("locale")
-    expected_readme = "README.md" if locale == "zh-CN" else "docs/README_en.md" if locale == "en" else None
+    expected_readme = "README.md" if locale == "zh-CN" else None
     if expected_readme is None:
         fails.append(f"F. required locale 无效: {entry.get('path')} locale={locale!r}")
     elif entry.get("path") not in refs_by_readme.get(expected_readme, set()):

@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-07-22",
+  "updated_at": "2026-08-11",
   "policy": {
     "mode": "project-local-adapted-guidance",
     "automatic_install": false,
@@ -25,7 +25,7 @@
         "no automatic package installation"
       ],
       "local_checksums": {
-        "ant-design-experience": "sha256:7aa167a4a06ef7160ab53ca51544aa2f17c83beb61437d6c09bee229886343f4"
+        "ant-design-experience": "sha256:f7e8fc0690bb4b9f7d10ce6e85111f84ed1decb102066c5c2a11d1ab6431d8b8"
       }
     },
     {
@@ -60,22 +60,28 @@
     {
       "id": "taste-skill",
       "repository": "https://github.com/Leonxlnx/taste-skill",
-      "commit": "98565e65bc3274ddf6eb0838734341714057178b",
+      "commit": "e988add20dab0fa97d7a76781c48961c8184288e",
       "license": "MIT",
       "upstream_type": "agent-skills",
       "local_skills": [
         "taste-visual-direction"
       ],
       "upstream_paths": [
+        "skills/taste-skill/SKILL.md",
         "skills/taste-skill-v1/SKILL.md"
       ],
       "adaptations": [
-        "stable v1 concepts",
+        "stable v1 dials plus selected v2 brief inference, redesign mode, anti-template, and pre-flight concepts",
         "project DESIGN.md remains source of truth",
-        "stage-specific trigger"
+        "existing stack and verified product facts are preserved",
+        "stage-specific profile trigger",
+        "no upstream installer, dependency defaults, mandatory image-to-code flow, or raster ownership"
       ],
       "local_checksums": {
-        "taste-visual-direction": "sha256:3292eb9d9b1d7296a44a4b3d3c7fa57333da2709c7924eebc1cf36b37a960f29"
+        "taste-visual-direction": "sha256:125c5392f2d29dcc23c00bbd24b482a9d46cb79fb5bf7fbc515e6910f04824c3"
+      },
+      "local_reference_checksums": {
+        "taste-visual-direction/references/visual-direction-workflow.md": "sha256:2c526ebf8cfffbe06eb602293cbb087519550c26d961cace96e6ad9c830db182"
       }
     },
     {
@@ -97,7 +103,7 @@
         "project-local references"
       ],
       "local_checksums": {
-        "ui-ux-pro-max-design-system": "sha256:814304b8e4530fd7f399c9a92af5c23823366d0823160ccebfd356f1e8f710e1"
+        "ui-ux-pro-max-design-system": "sha256:94214f1372202c0a9cb6a2d9df284114b39a2d4e6ae8b766307678b261dde505"
       }
     },
     {
@@ -143,7 +149,7 @@
       ],
       "adaptations": [
         "prototype and design-system HTML scope only",
-        "project-local docs/design/prototypes output",
+        "project-local docs/product/design/prototypes output",
         "production source and dependency changes excluded",
         "raster asset substitution prohibited",
         "external AI providers and publishing integrations removed",
@@ -151,7 +157,7 @@
         "no installer or automatic update"
       ],
       "local_checksums": {
-        "baoyu-design-prototyping": "sha256:e7abb090409a5c139ad23c73f965e74edd9ceecbefffb1e2492b14f09e4293c1"
+        "baoyu-design-prototyping": "sha256:5bb5a03b3722aad3d5ea28418b610c1596c45d3e6564b57b51e9dff58837e05c"
       }
     },
     {
@@ -167,12 +173,12 @@
         "skills/productivity/handoff/SKILL.md"
       ],
       "adaptations": [
-        "project-local docs/handoffs output",
+        "project-local docs/delivery/handoffs output",
         "no system mktemp",
         "no raw transcript or secrets"
       ],
       "local_checksums": {
-        "handoff-project-safe": "sha256:fbc0171677bf9d4f59e647ed93bac253511f4828b85a34698c188162bc448d1f"
+        "handoff-project-safe": "sha256:72f8ea6e3dab7939978d43f621f0c5bb8e5bf85d315544bfb68a4eb7bba7e71a"
       }
     }
   ]

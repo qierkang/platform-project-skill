@@ -17,7 +17,7 @@
 ```text
 使用 $platform-project-skill 按 existing 路由升级这个老项目：<项目绝对路径>。
 
-先 inspect + dry-run，保持非侵入原则。在基础 AI 接手层之外，评估并补齐项目 README、5类项目认知图的中英文版本、图片 manifest 和人工视觉验收记录。只有确有真实页面或稳定模块边界时，才生成 front/mobile/server 的 UI 图和模块图。
+先 inspect + dry-run，保持非侵入原则。在基础 AI 接手层之外，评估并补齐中文项目 README、5类简体中文项目认知图、图片 manifest 和人工视觉验收记录。只有确有真实页面或稳定模块边界时，才生成 front/mobile/server 的中文 UI 图和模块图。不新建英文 README、英文图片或英文提示词。
 
 代码量足够且图谱有价值时，先运行 graphify doctor，再显式构建代码图谱；不要安装自动 Hook。图片先生成5张低清候选并等待选择，形成 `style-direction.md` 后再用 Codex 原生 `imagegen` 生成正式图，逐图连同提示词登记并通过 visual_acceptance_done。完成后运行适用于老项目的 baseline、README、资产和安全检查。
 

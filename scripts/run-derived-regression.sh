@@ -67,6 +67,10 @@ test ! -f "$PROJECT/.claude/settings.json"
 test -f "$PROJECT/assets/style-previews/manifest.json"
 test -f "$PROJECT/assets/style-previews/project-overview-brief.template.md"
 test -f "$PROJECT/assets/style-direction.template.md"
+test ! -f "$PROJECT/docs/README_en.md"
+test ! -d "$PROJECT/assets/platform/cognition/en"
+test ! -f "$PROJECT/assets/prompts/project-cognition-image-prompt-en.md"
+test ! -f "$PROJECT/assets/prompts/subproject-image-prompt-en.md"
 rg -q '"name": "regression-demo-platform"' "$PROJECT/package.json"
 rg -q '"project_slug": "regression-demo-platform"' "$PROJECT/assets/style-previews/manifest.json"
 graphify_doctor_output="$(bash "$PROJECT/scripts/util-graphify.sh" doctor)"
@@ -76,17 +80,49 @@ import json, sys
 from pathlib import Path
 todo = json.loads(Path(sys.argv[1]).read_text(encoding="utf-8"))
 manifest = json.loads(Path(sys.argv[2]).read_text(encoding="utf-8"))
-assert len(todo["required"]) == 10
+assert len(todo["required"]) == 5
 assert len(todo["optional"]) == 6
-assert len(manifest["required"]) == 10
+assert len(manifest["required"]) == 5
+assert {item["locale"] for item in todo["required"]} == {"zh-CN"}
+assert {item["locale"] for item in manifest["required"]} == {"zh-CN"}
 required_paths = {item["path"] for item in manifest["required"]}
 for item in todo["optional"]:
+    assert set(item["paths"]) == {"zh-CN"}
+    assert set(item["prompt_files"]) == {"zh-CN"}
     assert required_paths.isdisjoint(item["paths"].values())
 PY
 ! rg -n 'codex mcp add|auto_index=true|auto_watch=true' "$PROJECT" \
   --glob '!node_modules/**' --glob '!dist/**'
 
 ! rg -n -i 'headroom|mktemp[[:space:]]+-t[[:space:]]+handoff'   "$PROJECT/.agents/skills" "$PROJECT/.agents/vendor-skills.lock.json"
+
+echo "==> Taste visual-direction adaptation"
+test -f "$PROJECT/.agents/skills/taste-visual-direction/references/visual-direction-workflow.md"
+rg -q 'references/visual-direction-workflow.md' \
+  "$PROJECT/.agents/skills/taste-visual-direction/SKILL.md"
+rg -q 'Design Read' \
+  "$PROJECT/.agents/skills/taste-visual-direction/references/visual-direction-workflow.md"
+rg -q 'Redesign - Preserve' \
+  "$PROJECT/.agents/skills/taste-visual-direction/references/visual-direction-workflow.md"
+rg -q '不得虚构|Do not invent' \
+  "$PROJECT/.agents/skills/taste-visual-direction/references/visual-direction-workflow.md"
+rg -q 'taste-visual-direction' "$PROJECT/AGENTS.md"
+node - "$PROJECT/.agents/vendor-skills.lock.json" <<'NODE_TASTE_VENDOR'
+const fs = require('node:fs')
+const lock = JSON.parse(fs.readFileSync(process.argv[2], 'utf8'))
+const taste = lock.sources.find((source) => source.id === 'taste-skill')
+if (!taste) throw new Error('taste-skill vendor source is missing')
+if (taste.commit !== 'e988add20dab0fa97d7a76781c48961c8184288e') {
+  throw new Error('taste-skill vendor source is not pinned to the reviewed v2 snapshot')
+}
+for (const sourcePath of ['skills/taste-skill/SKILL.md', 'skills/taste-skill-v1/SKILL.md']) {
+  if (!taste.upstream_paths.includes(sourcePath)) throw new Error('missing Taste source path: ' + sourcePath)
+}
+const tasteReference = 'taste-visual-direction/references/visual-direction-workflow.md'
+if (!taste.local_reference_checksums?.[tasteReference]) {
+  throw new Error('Taste workflow reference checksum is missing')
+}
+NODE_TASTE_VENDOR
 
 echo "==> Agent Skill validation modes and deterministic Profiles"
 bash "$PROJECT/scripts/util-verify-agent-skills.sh" | grep -q 'STATE=agent_ready_done'
@@ -134,6 +170,11 @@ data_profile_output="$(bash "$PROJECT/scripts/util-select-agent-profiles.sh"   -
 [[ "$data_profile_output" == *"PROFILE=motion-gsap-advanced"* ]]
 [[ "$data_profile_output" == *"PROFILE=ui-polish"* ]]
 [[ "$data_profile_output" != *"PROFILE=ui-visual-premium"* ]]
+[[ "$data_profile_output" != *"SKILL=taste-visual-direction"* ]]
+brand_profile_output="$(bash "$PROJECT/scripts/util-select-agent-profiles.sh" \
+  --surface brand --stack react --motion micro --phase plan)"
+[[ "$brand_profile_output" == *"PROFILE=ui-visual-premium"* ]]
+[[ "$brand_profile_output" == *"SKILL=taste-visual-direction"* ]]
 micro_profile_output="$(bash "$PROJECT/scripts/util-select-agent-profiles.sh"   --surface standard --stack react --motion micro --phase build)"
 [[ "$micro_profile_output" == *"PROFILE=baseline-only"* ]]
 [[ "$micro_profile_output" != *"motion-gsap"* ]]
@@ -200,10 +241,36 @@ path.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding=
 PY_VENDOR
 expect_failure 'vendor lock policy must disable'   bash "$PROJECT/scripts/util-verify-agent-skills.sh" --profiles
 mv "$WORK_ROOT/vendor-skills.lock.json.bak" "$PROJECT/.agents/vendor-skills.lock.json"
+cp "$PROJECT/.agents/vendor-skills.lock.json" "$WORK_ROOT/vendor-skills.reference-path.json.bak"
+python3 - "$PROJECT/.agents/vendor-skills.lock.json" <<'PY_VENDOR_REFERENCE_PATH'
+import json, sys
+from pathlib import Path
+path = Path(sys.argv[1])
+data = json.loads(path.read_text(encoding="utf-8"))
+taste = next(source for source in data["sources"] if source["id"] == "taste-skill")
+taste["local_reference_checksums"]["taste-visual-direction/../frontend-development/SKILL.md"] = "sha256:" + "0" * 64
+path.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+PY_VENDOR_REFERENCE_PATH
+expect_failure 'vendor local reference is outside its declared skills' \
+  bash "$PROJECT/scripts/util-verify-agent-skills.sh" --profiles
+mv "$WORK_ROOT/vendor-skills.reference-path.json.bak" "$PROJECT/.agents/vendor-skills.lock.json"
 cp "$PROJECT/.agents/skills/gsap-motion/SKILL.md" "$WORK_ROOT/gsap-motion.SKILL.md.bak"
 printf '%s\n' '# tampered vendor adaptation' >> "$PROJECT/.agents/skills/gsap-motion/SKILL.md"
 expect_failure 'vendor local checksum mismatch: gsap-motion'   bash "$PROJECT/scripts/util-verify-agent-skills.sh" --profiles
 mv "$WORK_ROOT/gsap-motion.SKILL.md.bak" "$PROJECT/.agents/skills/gsap-motion/SKILL.md"
+cp "$PROJECT/.agents/skills/taste-visual-direction/SKILL.md" "$WORK_ROOT/taste-visual-direction.SKILL.md.bak"
+printf '%s\n' '# tampered Taste adaptation' >> "$PROJECT/.agents/skills/taste-visual-direction/SKILL.md"
+expect_failure 'vendor local checksum mismatch: taste-visual-direction' \
+  bash "$PROJECT/scripts/util-verify-agent-skills.sh" --profiles
+mv "$WORK_ROOT/taste-visual-direction.SKILL.md.bak" "$PROJECT/.agents/skills/taste-visual-direction/SKILL.md"
+cp "$PROJECT/.agents/skills/taste-visual-direction/references/visual-direction-workflow.md" \
+  "$WORK_ROOT/taste-visual-direction.reference.md.bak"
+printf '%s\n' '# tampered Taste reference' \
+  >> "$PROJECT/.agents/skills/taste-visual-direction/references/visual-direction-workflow.md"
+expect_failure 'vendor local reference checksum mismatch: taste-visual-direction/references/visual-direction-workflow.md' \
+  bash "$PROJECT/scripts/util-verify-agent-skills.sh" --profiles
+mv "$WORK_ROOT/taste-visual-direction.reference.md.bak" \
+  "$PROJECT/.agents/skills/taste-visual-direction/references/visual-direction-workflow.md"
 
 mkdir -p "$PROJECT/.agents/skills/regression-invalid"
 printf '%s\n' '# invalid regression fixture' > "$PROJECT/.agents/skills/regression-invalid/SKILL.md"
@@ -359,9 +426,9 @@ rendering: "hand-drawn paper infographic"
 mood: balanced
 typography: "readable hand lettering"
 text_level: title-and-labels
-locales: "zh-CN,en"
+locales: "zh-CN"
 reference_images: none
-required_scope: "five cognition types in zh-CN and en"
+required_scope: "five cognition types in zh-CN"
 optional_scope: none
 allow_scene_layout_variation: true
 prohibited_styles: "dark neon default, sci-fi HUD, invented facts"
@@ -387,7 +454,7 @@ Cover for hero; Infographic for architecture and flows; XHS and Comic are option
 - assets/style-previews/prompts/05-soft-3d.md
 
 ## Final Image Rules
-Keep bilingual facts and composition equivalent. Do not invent data.
+Use Simplified Chinese and do not invent data.
 """, encoding="utf-8")
 PY_STYLE_SELECTED
 python3 "$SCRIPT_DIR/verify-style-direction.py" "$PROJECT" \
@@ -405,6 +472,19 @@ PY_STYLE_DIRECTION_TIME_FAIL
 expect_failure 'confirmed_at must be an ISO-8601 timestamp with timezone' \
   python3 "$SCRIPT_DIR/verify-style-direction.py" "$PROJECT"
 mv "$WORK_ROOT/style-direction.valid.md" "$PROJECT/assets/style-direction.md"
+cp "$PROJECT/assets/style-direction.md" "$WORK_ROOT/style-direction.zh-CN.md"
+python3 - "$PROJECT/assets/style-direction.md" <<'PY_STYLE_DIRECTION_LOCALE_FAIL'
+from pathlib import Path
+import sys
+path = Path(sys.argv[1])
+path.write_text(path.read_text(encoding="utf-8").replace(
+    'locales: "zh-CN"',
+    'locales: "zh-CN,en"',
+), encoding="utf-8")
+PY_STYLE_DIRECTION_LOCALE_FAIL
+expect_failure 'locales must be zh-CN' \
+  python3 "$SCRIPT_DIR/verify-style-direction.py" "$PROJECT"
+mv "$WORK_ROOT/style-direction.zh-CN.md" "$PROJECT/assets/style-direction.md"
 expect_failure 'cannot be registered as formal assets' \
   bash "$SCRIPT_DIR/register-asset.sh" "$PROJECT" \
     assets/style-previews/01-swiss-editorial.png
@@ -429,7 +509,7 @@ rendering: flat-vector
 mood: balanced
 typography: clean
 text_level: title-only
-locales: "zh-CN,en"
+locales: "zh-CN"
 reference_images: none
 required_scope: required
 optional_scope: none
@@ -466,9 +546,9 @@ mv "$WORK_ROOT/style-direction.selected.md" "$PROJECT/assets/style-direction.md"
 
 echo "==> Codebase Memory boundary rejection"
 expect_failure '拒绝索引项目边界外路径' \
-  bash "$PROJECT/docs/scripts/util-codebase-memory.sh" index "$WORK_ROOT/.."
+  bash "$PROJECT/scripts/util-codebase-memory.sh" index "$WORK_ROOT/.."
 expect_failure '拒绝默认索引整个项目根' \
-  bash "$PROJECT/docs/scripts/util-codebase-memory.sh" index "$PROJECT"
+  bash "$PROJECT/scripts/util-codebase-memory.sh" index "$PROJECT"
 
 echo "==> Explicit CI-only image fixtures"
 printf '%s\n' \
@@ -516,9 +596,21 @@ data = json.loads(path.read_text(encoding="utf-8"))
 data["required"].pop()
 path.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 PY
-expect_failure 'A2. schema v2 required 必须为5类认知图×2语言' \
+expect_failure 'A2. schema v2 required 必须匹配已确认的5类简体中文认知图' \
   env PLATFORM_ALLOW_TEST_ASSET_FIXTURES=1 bash "$SCRIPT_DIR/verify-assets.sh" "$PROJECT"
 mv "$WORK_ROOT/asset-manifest.json.bak" "$PROJECT/assets/asset-manifest.json"
+cp "$PROJECT/assets/asset-manifest.json" "$WORK_ROOT/asset-manifest.zh-CN.json"
+python3 - "$PROJECT/assets/asset-manifest.json" <<'PY_ENGLISH_ASSET_FAIL'
+import json, sys
+from pathlib import Path
+path = Path(sys.argv[1])
+data = json.loads(path.read_text(encoding="utf-8"))
+data["extra"] = [{"locale": "en", "path": "assets/english-preview.png"}]
+path.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+PY_ENGLISH_ASSET_FAIL
+expect_failure 'A4. schema v2 默认不得登记英文图片' \
+  env PLATFORM_ALLOW_TEST_ASSET_FIXTURES=1 bash "$SCRIPT_DIR/verify-assets.sh" "$PROJECT"
+mv "$WORK_ROOT/asset-manifest.zh-CN.json" "$PROJECT/assets/asset-manifest.json"
 
 echo "==> Human visual acceptance evidence"
 expect_failure 'STATE=visual_acceptance_failed' \
@@ -552,17 +644,6 @@ expect_failure 'acceptance hash is stale' \
   env PLATFORM_ALLOW_TEST_ASSET_FIXTURES=1 \
     python3 "$SCRIPT_DIR/verify-visual-acceptance.py" "$PROJECT"
 mv "$WORK_ROOT/accepted-image.bak" "$PROJECT/$first_required"
-cp "$PROJECT/docs/README_en.md" "$WORK_ROOT/README_en.md.bak"
-python3 - "$PROJECT/docs/README_en.md" <<'PY'
-from pathlib import Path
-import sys
-path = Path(sys.argv[1])
-path.write_text(path.read_text(encoding="utf-8").replace("## License", "## Legal", 1), encoding="utf-8")
-PY
-expect_failure '"License"' \
-  python3 "$SCRIPT_DIR/readme-gate.py" --profile en-project --readme "$PROJECT/docs/README_en.md"
-mv "$WORK_ROOT/README_en.md.bak" "$PROJECT/docs/README_en.md"
-
 echo "==> Total validation"
 PLATFORM_ALLOW_TEST_ASSET_FIXTURES=1 \
   bash "$SCRIPT_DIR/validate-platform-project.sh" "$PROJECT" \

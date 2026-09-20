@@ -21,7 +21,7 @@ bash scripts/run-derived-regression.sh --full
 
 `.asset-todo.json` 包含：
 
-- `required`：5类项目认知图 × 2语言，共10张
+- `required`：5类简体中文项目认知图，共5张
   - `project-hero`
   - `business-collaboration-flow`
   - `system-architecture`
@@ -29,7 +29,7 @@ bash scripts/run-derived-regression.sh --full
   - `deployment-integration-topology`
 - `optional`：front、mobile、server 各自的 UI 图和模块图，共6类按需定义
 
-回归脚本只对5张预览与10张 required 使用显式 `ci-fixture` 验证 manifest、hash、README 引用与状态机；它们不是最终视觉交付。真实项目仍必须先由用户选择视觉方向，再使用 Codex 原生 `imagegen`。
+回归脚本只对5张预览与5张中文 required 使用显式 `ci-fixture` 验证 manifest、hash、README 引用与状态机；它们不是最终视觉交付。真实项目仍必须先由用户选择视觉方向，再使用 Codex 原生 `imagegen`。
 
 ## 正负向覆盖
 
@@ -42,7 +42,7 @@ bash scripts/run-derived-regression.sh --full
 - 未生成 required 图片会输出 `STATE=asset_failed`
 - `ci-fixture` 未显式开启测试开关时会被拒绝
 - 图片未留下当前 hash 对应的人工验收证据时会被拒绝
-- 英文 README 缺少必需章节时 `en-project` gate 会失败
+- 派生项目出现英文 README、英文图片目录或英文提示词时会失败
 - required 中文图未被根 README 引用时会被拒绝
 - Codebase Memory 越界路径和整个项目根索引均会被拒绝
 - 默认与 `standalone-infra` Compose 配置均通过

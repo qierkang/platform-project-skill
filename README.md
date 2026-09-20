@@ -27,7 +27,7 @@
 <div align="center">
 
 [![License](https://img.shields.io/badge/License-MIT-blue.svg?style=for-the-badge)](LICENSE)
-[![Version](https://img.shields.io/badge/version-0.6.0-informational.svg?style=for-the-badge)](#版本说明)
+[![Version](https://img.shields.io/badge/version-0.7.0-informational.svg?style=for-the-badge)](#版本说明)
 [![Status](https://img.shields.io/badge/status-生产可用-success.svg?style=for-the-badge)](#项目状态)
 [![Bash](https://img.shields.io/badge/Bash-3.2+-4EAA25.svg?style=for-the-badge&logo=gnubash&logoColor=white)](scripts/)
 [![Template](https://img.shields.io/badge/template-omni--platform-orange.svg?style=for-the-badge)](#母版资产)
@@ -151,8 +151,8 @@ Profile 由 surface、stack、motion、phase、artifact 五项事实决定，而
 | Taste Skill | 布局、排版、密度、视觉差异化和反模板化方向 | [github.com/Leonxlnx/taste-skill](https://github.com/Leonxlnx/taste-skill) | 采用稳定 v1 思路，项目 DESIGN.md 始终优先 |
 | UI UX Pro Max | 设计 Token、组件状态、响应式和设计系统 | [github.com/nextlevelbuilder/ui-ux-pro-max-skill](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) | 只承担设计系统阶段，不做第二个视觉总监 |
 | Impeccable | 页面实现后的视觉与交互精修 | [github.com/pbakaus/impeccable](https://github.com/pbakaus/impeccable) | 移除 provider Hook、安装器和根文档覆盖 |
-| Handoff | 把阶段成果压缩成下一位 Agent 可继续执行的交接 | [github.com/mattpocock/skills/tree/main/skills/productivity/handoff](https://github.com/mattpocock/skills/tree/main/skills/productivity/handoff) | 只写 docs/handoffs，不使用系统临时目录 |
-| Baoyu Design | 高保真 HTML 原型、线框、交互探索和设计系统预览 | [github.com/JimLiu/baoyu-design](https://github.com/JimLiu/baoyu-design) | 固定 commit 的项目内安全适配；只写 docs/design/prototypes，不替代生产代码或位图 |
+| Handoff | 把阶段成果压缩成下一位 Agent 可继续执行的交接 | [github.com/mattpocock/skills/tree/main/skills/productivity/handoff](https://github.com/mattpocock/skills/tree/main/skills/productivity/handoff) | 只写 docs/delivery/handoffs，不使用系统临时目录 |
+| Baoyu Design | 高保真 HTML 原型、线框、交互探索和设计系统预览 | [github.com/JimLiu/baoyu-design](https://github.com/JimLiu/baoyu-design) | 固定 commit 的项目内安全适配；只写 docs/product/design/prototypes，不替代生产代码或位图 |
 
 所有外部来源都在 .agents/vendor-skills.lock.json 中固定 commit、许可证、本地 SHA256 和安全适配记录，并由 .agents/VENDOR-NOTICES.md 保留第三方声明。初始化不会运行上游安装器、自动更新、全局 MCP、代理服务或 provider Hook；Headroom 已明确排除。
 
@@ -257,9 +257,11 @@ my-platform/
 ├── assets/
 │   └── platform/architecture/   ← 架构图目录（含 prompt）
 ├── docs/
-│   ├── requirements/            ← 需求文档模板
-│   ├── design/                  ← 技术方案、UI 规范
-│   └── testing/                 ← 测试用例、验收报告模板
+│   ├── ai-upgrade/              ← AI 接手报告与治理规则
+│   ├── product/                 ← requirements / design / documents
+│   ├── engineering/             ← architecture / api / config
+│   ├── delivery/                ← deployment / release / handoffs
+│   └── testing/                 ← 测试与 control 验收表
 ├── my-platform-front/           ← 前端工程（React + Vite）
 ├── my-platform-server/          ← 服务端工程（含 Docker）
 ├── my-platform-mobile/          ← 移动端工程
@@ -288,9 +290,34 @@ scripts/upgrade-existing-project.sh /path/to/existing-project --with-assets
 # 同时创建 docs/ 标准文档结构
 scripts/upgrade-existing-project.sh /path/to/existing-project --with-platform-docs
 
+# 同时初始化 Spec Kit 的 .specify/、Claude 和 Codex 项目集成
+scripts/upgrade-existing-project.sh /path/to/existing-project --with-spec-kit
+
 # 预览模式，不实际写文件
 scripts/upgrade-existing-project.sh /path/to/existing-project --dry-run
 ```
+
+### Spec Kit 自然语言路由
+
+复杂项目不需要每次手敲六个命令，直接用自然语言即可：
+
+```text
+帮我按项目规范梳理这个老项目：先检查现状，补齐 AI 接手层并初始化 Spec Kit，只建立项目原则，不改业务代码。
+```
+
+路由约定：
+
+- “梳理项目原则 / 定项目方向 / 建立项目宪章” → 只执行 constitution，完成后停止。
+- “按项目规范规划 / 把需求拆解清楚” → specify → plan → tasks，默认停在任务清单。
+- “按项目规范实现 / 继续完成 Spec Kit 任务” → implement → converge。
+
+首次启用也可以直接执行：
+
+```bash
+scripts/ensure-spec-kit.sh /path/to/project
+```
+
+详细边界见 [`references/spec-kit-rules.md`](references/spec-kit-rules.md)。
 
 ### 校验项目基线
 
@@ -301,7 +328,7 @@ scripts/validate-platform-project.sh /path/to/project
 # 老项目（manifest 可缺失，降级为 WARN）
 scripts/check-project-baseline.sh --existing /path/to/project
 
-# 公开仓库派生 / 产品化 fork（强制检查中文根 README、英文对照 README、顶部图、双语图片）
+# 公开仓库派生 / 产品化 fork（强制检查中文根 README、顶部图、中文图片）
 scripts/check-project-baseline.sh --existing --open-source /path/to/project
 ```
 
@@ -336,7 +363,7 @@ scripts/check-project-baseline.sh --existing --open-source /path/to/project
 - 通过轻量编排层路由 Baoyu 的 Cover / Infographic / XHS / Comic 策划能力，最终位图统一交给 Codex 原生 `imagegen`
 - 用户一次性确认 palette、rendering、mood、typography、text level、locale、reference 和 required/optional 范围后，写入 `assets/style-direction.md`
 - 根 README 强制生成5类项目认知图：项目头图、业务协同流程、系统架构、工单状态流转、部署与集成拓扑
-- 每类认知图生成 `zh-CN` 与 `en` 两套，共10张；中文根 README 与英文 README 分别引用对应版本
+- 每类认知图只生成 `zh-CN`，共5张；不再生成英文 README、英文图片或英文提示词
 - front、mobile、server 的 UI 图和模块图改为按需项，没有真实展示需求时不阻断初始化
 - 每张 required 和已生成 optional 图必须通过7项人工验收并留下 reviewer、时间和当前 hash 证据
 - 维护架构图、设计图、流程图的 prompt 模板（`assets/prompts/`）
@@ -445,13 +472,14 @@ platform-project-skill/
 | `scripts/inspect-project.sh <path>` | 扫描项目现状，输出缺口报告，决定走哪条路由 |
 | `scripts/create-platform-project.sh <slug> <parent> [name] [cn]` | 从 omni-platform 母版创建新平台项目 |
 | `scripts/upgrade-existing-project.sh <path> [flags]` | 非侵入式升级老项目，补齐 AI 接手层 |
+| `scripts/ensure-spec-kit.sh <path> [--dry-run]` | 安全补齐 `.specify/`、Claude/Codex 集成 |
 | `scripts/verify-assets.sh <path>` | 校验资产注册表，检测孤儿图和缺失图 |
 | `scripts/record-style-preview.py <project> ...` | 登记单张低清风格候选及提示词，不进入正式资产 |
 | `scripts/verify-style-previews.py <project>` | 校验5张差异化候选或当前用户的显式跳过授权 |
 | `scripts/verify-style-direction.py <project>` | 校验用户一次性确认的项目视觉方向 |
 | `scripts/record-visual-acceptance.py <project> <image> ...` | 逐图记录人工验收人、时间、hash 和7项检查结果 |
 | `scripts/verify-visual-acceptance.py <project>` | 验证全部 required 与已生成 optional 图片具有当前人工验收证据 |
-| `scripts/check-open-source-readme.sh <path>` | 校验公开仓库派生 README：默认中文、完整英文版、顶部介绍图、双语图片 |
+| `scripts/check-open-source-readme.sh <path>` | 校验公开仓库派生 README：中文完整结构、顶部介绍图、中文图片 |
 | `scripts/check-project-baseline.sh [--existing] [--open-source] <path>` | 结构基线校验，输出 `baseline_done/failed`；`--open-source` 追加公开 README 检查 |
 | `scripts/validate-platform-project.sh <path>` | 新项目统一总验证，覆盖 Agent baseline/Profile、前端体验契约、资产、结构、README 与双 Compose，独占 `validation_done/failed` |
 | `assets/templates/omni-platform/scripts/util-verify-agent-skills.sh` | 校验8个 baseline、全部 Profile、vendor lock、Skill 元数据和禁止副作用规则 |
@@ -459,7 +487,7 @@ platform-project-skill/
 | `assets/templates/omni-platform/scripts/util-verify-frontend-experience.sh` | 初始化校验体验契约，真实 UI 交付校验浏览器、状态、可访问性与动效证据 |
 | `scripts/run-derived-regression.sh [--full]` | 在 Skill 自身 `tmp/` 派生并执行正负向回归；`--full` 追加安装与构建 |
 | `scripts/register-asset.sh <project> <image-path> <prompt-path>` | 在 style_direction_done 后注册正式图片到 `asset-manifest.json` |
-| `scripts/add-star-history.sh <project> <owner>/<repo>` | 首次公开发布后向中英文 README 写入真实 Star History，并用于二次提交 |
+| `scripts/add-star-history.sh <project> <owner>/<repo>` | 首次公开发布后向中文根 README 写入真实 Star History，并用于二次提交 |
 | `scripts/sync-omni-template.sh` | 从上游同步 omni-platform 母版到最新版本 |
 
 ---
@@ -622,7 +650,8 @@ gate 通过 + 所有占位符已替换 = README done。否则不允许向用户�
 | 版本 | 状态 | 变更摘要 |
 |------|------|---------|
 | `Unreleased` | 开发中 | 后续兼容性与母版演进 |
-| `0.6.0` | 当前 | Baoyu HTML 原型隔离路由、图片场景编排、5图风格预览与视觉方向门禁 |
+| `0.7.0` | 当前 | Spec Kit 项目治理、自然语言路由、老项目 constitution bootstrap |
+| `0.6.0` | 归档 | Baoyu HTML 原型隔离路由、图片场景编排、5图风格预览与视觉方向门禁 |
 | `0.5.0` | 归档 | 确定性 UI Profile、安全外部 Skill 适配、数据产品 UX、前端体验证据门禁 |
 | `0.4.0` | 归档 | 安全 MCP、6-Skill 基线、双语认知图、hash 绑定人工验收、locale gate、显式 graphify、完整派生 CI |
 | `0.3.0` | 归档 | 双路径工作流、资产注册校验、README gate 集成 |

@@ -90,14 +90,6 @@ done
 for readme in "${readmes[@]}"; do
   run_check "README gate: ${readme#"$PROJECT_PATH"/}" python3 "$SCRIPT_DIR/readme-gate.py" --readme "$readme"
 done
-if [[ -f "$PROJECT_PATH/docs/README_en.md" ]]; then
-  run_check "README gate: docs/README_en.md" \
-    python3 "$SCRIPT_DIR/readme-gate.py" --profile en-project --readme "$PROJECT_PATH/docs/README_en.md"
-else
-  echo "FAIL missing docs/README_en.md"
-  status=1
-fi
-
 if [[ ! -f "$PROJECT_PATH/docker-compose.yml" ]]; then
   echo "FAIL missing docker-compose.yml"
   status=1

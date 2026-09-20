@@ -22,7 +22,7 @@ The root `README.md` MUST keep this order:
    - if the image changes, increment cache-busting query, for example `?v=4`.
 4. Centered hero block:
    - `<strong>` one-line value proposition.
-   - `<em>` Chinese supporting line or bilingual supporting line.
+   - `<em>` Chinese supporting line.
    - tool/format compatibility line using `<code>SKILL.md</code>` or the project equivalent.
    - short slogan line.
    - Star guidance line.
@@ -59,8 +59,8 @@ After the top structure, keep these sections in this order unless the project ty
    - include a compact value table with 4-6 rows.
 2. `## 项目概述`
    - one dense paragraph explaining what it is, who it is for, and what outcome it creates.
-   - include an English blockquote summary.
-   - include the Star guidance blockquote line: `If this saves you time, a ⭐ helps others find it.`
+   - include a concise Chinese value summary.
+   - include a Chinese Star guidance line.
 3. `## 核心特色`
    - 5 bullets.
    - each bullet starts with bold feature name.
@@ -109,7 +109,7 @@ After the top structure, keep these sections in this order unless the project ty
 16. `## 参与贡献`
     - include Issue, feature proposal, script change, document change guidance.
     - include links to CONTRIBUTING, Issues, PRs when public.
-    - include English contributor note when the project has English docs.
+   - keep contribution guidance in Chinese.
 17. `## 版本说明`
     - version table.
     - link to `CHANGELOG.md`.
@@ -133,7 +133,6 @@ After the top structure, keep these sections in this order unless the project ty
 - Use direct Markdown image syntax for display images.
 - Root README image paths use `./assets/...`.
 - Chinese root README references `zh-CN` images.
-- English README references `en` images.
 - If no public GitHub repository exists yet, omit live CI/stars/star-history badges instead of inventing URLs.
 - If a public GitHub repository exists, include PRs, CI, Stars, Issues, PR, and Star History links.
 - Never fabricate a Star History repository URL before the repository exists. Use the post-publish script and a second commit.
@@ -155,11 +154,9 @@ After the top structure, keep these sections in this order unless the project ty
 ## Language Rules
 
 - Root `README.md` defaults to Simplified Chinese.
-- Add `docs/README_en.md` for English.
-- `docs/README_en.md` MUST be a full English counterpart, not a condensed abstract. It should preserve the same top hero, nav, badges, main visual, pain points, overview, features, comparison, workflow, quick start, modules, tech stack, architecture, directory, commands, development guide, validation, status, FAQ, contribution, version, acknowledgements, Star History, license, and author structure unless a section is truly impossible.
-- Add `docs/README_zh-tw.md` when Traditional Chinese documentation is requested or already exists.
-- The language nav must be visible near the top hero.
-- Keep translated README files structurally equivalent where possible; English images must use `assets/.../en/...`.
+- Generated README content defaults to Simplified Chinese only.
+- Do not create `docs/README_en.md`, `docs/README_zh-tw.md`, English summaries, or English image variants unless the current user explicitly asks for a translation as a separate task.
+- Preserve existing translated documents during non-invasive upgrades; do not delete them automatically.
 
 ## Validation Checklist
 
@@ -171,8 +168,7 @@ python3 scripts/readme-gate.py --readme README.md
 
 If the project has a local README gate, run it too. Also verify:
 
-- `docs/README_en.md` exists when the root README links English docs.
-- `docs/README_en.md` is structurally equivalent to the root README and uses English `en` image assets.
+- Root README does not link to a generated English counterpart.
 - Public GitHub repository metadata is configured: About description, Topics, and Homepage URL.
 - Main README display image paths exist.
 - Social preview exists at `assets/social-preview.*` and is referenced near the top of README.

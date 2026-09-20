@@ -63,6 +63,10 @@ rsync -a --delete \
   --exclude "package-lock.json" \
   "$TEMPLATE_DIR/" "$TARGET_DIR/"
 
+# 把 Spec Kit bootstrap 保留在派生项目内，避免自然语言路由依赖当前电脑的 skill 源码路径。
+cp "$SKILL_ROOT/scripts/ensure-spec-kit.sh" "$TARGET_DIR/scripts/ensure-spec-kit.sh"
+chmod +x "$TARGET_DIR/scripts/ensure-spec-kit.sh"
+
 SKILL_VERSION="$(awk '$1 == "version:" {gsub(/"/, "", $2); print $2; exit}' "$SKILL_ROOT/SKILL.md")"
 if [[ -z "$SKILL_VERSION" ]]; then
   echo "error: unable to read platform-project-skill version" >&2
@@ -168,21 +172,19 @@ if [[ -d "$TARGET_DIR/assets" ]]; then
   find "$TARGET_DIR/assets" -type f -name "*.png" -delete
 fi
 
-# 7) 创建双语资产目录
-for locale in zh-CN en; do
-  mkdir -p \
-    "$TARGET_DIR/assets/platform/cognition/$locale" \
-    "$TARGET_DIR/assets/platform/architecture/$locale" \
-    "$TARGET_DIR/assets/platform/design/$locale" \
-    "$TARGET_DIR/assets/$front_slug/design/$locale" \
-    "$TARGET_DIR/assets/$front_slug/screenshots/$locale" \
-    "$TARGET_DIR/assets/$mobile_slug/design/$locale" \
-    "$TARGET_DIR/assets/$mobile_slug/screenshots/$locale" \
-    "$TARGET_DIR/assets/$server_slug/architecture/$locale" \
-    "$TARGET_DIR/assets/$server_slug/design/$locale"
-done
+# 7) 创建简体中文资产目录（默认不派生英文图片目录）
+mkdir -p \
+  "$TARGET_DIR/assets/platform/cognition/zh-CN" \
+  "$TARGET_DIR/assets/platform/architecture/zh-CN" \
+  "$TARGET_DIR/assets/platform/design/zh-CN" \
+  "$TARGET_DIR/assets/$front_slug/design/zh-CN" \
+  "$TARGET_DIR/assets/$front_slug/screenshots/zh-CN" \
+  "$TARGET_DIR/assets/$mobile_slug/design/zh-CN" \
+  "$TARGET_DIR/assets/$mobile_slug/screenshots/zh-CN" \
+  "$TARGET_DIR/assets/$server_slug/architecture/zh-CN" \
+  "$TARGET_DIR/assets/$server_slug/design/zh-CN"
 
-# 8) 生成 .asset-todo.json（根 README 5 类认知图 × 2 语言；子项目图按需）
+# 8) 生成 .asset-todo.json（根 README 5 类简体中文认知图；子项目图按需）
 cat > "$TARGET_DIR/assets/.asset-todo.json" <<EOF
 {
   "schema_version": 2,
@@ -190,25 +192,20 @@ cat > "$TARGET_DIR/assets/.asset-todo.json" <<EOF
   "created_at": "$(date -u +%FT%TZ)",
   "required": [
     { "image_type": "project-hero",                         "locale": "zh-CN", "path": "assets/platform/cognition/zh-CN/${PROJECT_SLUG}-project-hero.png" },
-    { "image_type": "project-hero",                         "locale": "en",    "path": "assets/platform/cognition/en/${PROJECT_SLUG}-project-hero.png" },
     { "image_type": "business-collaboration-flow",          "locale": "zh-CN", "path": "assets/platform/cognition/zh-CN/${PROJECT_SLUG}-business-collaboration-flow.png" },
-    { "image_type": "business-collaboration-flow",          "locale": "en",    "path": "assets/platform/cognition/en/${PROJECT_SLUG}-business-collaboration-flow.png" },
     { "image_type": "system-architecture",                  "locale": "zh-CN", "path": "assets/platform/cognition/zh-CN/${PROJECT_SLUG}-system-architecture.png" },
-    { "image_type": "system-architecture",                  "locale": "en",    "path": "assets/platform/cognition/en/${PROJECT_SLUG}-system-architecture.png" },
     { "image_type": "ticket-status-flow",                   "locale": "zh-CN", "path": "assets/platform/cognition/zh-CN/${PROJECT_SLUG}-ticket-status-flow.png" },
-    { "image_type": "ticket-status-flow",                   "locale": "en",    "path": "assets/platform/cognition/en/${PROJECT_SLUG}-ticket-status-flow.png" },
-    { "image_type": "deployment-integration-topology",      "locale": "zh-CN", "path": "assets/platform/cognition/zh-CN/${PROJECT_SLUG}-deployment-integration-topology.png" },
-    { "image_type": "deployment-integration-topology",      "locale": "en",    "path": "assets/platform/cognition/en/${PROJECT_SLUG}-deployment-integration-topology.png" }
+    { "image_type": "deployment-integration-topology",      "locale": "zh-CN", "path": "assets/platform/cognition/zh-CN/${PROJECT_SLUG}-deployment-integration-topology.png" }
   ],
   "optional": [
-    { "scope": "front",  "image_type": "ui",         "paths": { "zh-CN": "assets/${front_slug}/design/zh-CN/front-ui.png", "en": "assets/${front_slug}/design/en/front-ui.png" }, "prompt_files": { "zh-CN": "assets/prompts/subproject-image-prompt-zh-CN.md", "en": "assets/prompts/subproject-image-prompt-en.md" } },
-    { "scope": "front",  "image_type": "module-map", "paths": { "zh-CN": "assets/${front_slug}/design/zh-CN/front-module-map.png", "en": "assets/${front_slug}/design/en/front-module-map.png" }, "prompt_files": { "zh-CN": "assets/prompts/subproject-image-prompt-zh-CN.md", "en": "assets/prompts/subproject-image-prompt-en.md" } },
-    { "scope": "mobile", "image_type": "ui",         "paths": { "zh-CN": "assets/${mobile_slug}/design/zh-CN/mobile-ui.png", "en": "assets/${mobile_slug}/design/en/mobile-ui.png" }, "prompt_files": { "zh-CN": "assets/prompts/subproject-image-prompt-zh-CN.md", "en": "assets/prompts/subproject-image-prompt-en.md" } },
-    { "scope": "mobile", "image_type": "module-map", "paths": { "zh-CN": "assets/${mobile_slug}/design/zh-CN/mobile-module-map.png", "en": "assets/${mobile_slug}/design/en/mobile-module-map.png" }, "prompt_files": { "zh-CN": "assets/prompts/subproject-image-prompt-zh-CN.md", "en": "assets/prompts/subproject-image-prompt-en.md" } },
-    { "scope": "server", "image_type": "ui",         "paths": { "zh-CN": "assets/${server_slug}/design/zh-CN/server-ui.png", "en": "assets/${server_slug}/design/en/server-ui.png" }, "prompt_files": { "zh-CN": "assets/prompts/subproject-image-prompt-zh-CN.md", "en": "assets/prompts/subproject-image-prompt-en.md" } },
-    { "scope": "server", "image_type": "module-map", "paths": { "zh-CN": "assets/${server_slug}/architecture/zh-CN/server-module-map.png", "en": "assets/${server_slug}/architecture/en/server-module-map.png" }, "prompt_files": { "zh-CN": "assets/prompts/subproject-image-prompt-zh-CN.md", "en": "assets/prompts/subproject-image-prompt-en.md" } }
+    { "scope": "front",  "image_type": "ui",         "paths": { "zh-CN": "assets/${front_slug}/design/zh-CN/front-ui.png" }, "prompt_files": { "zh-CN": "assets/prompts/subproject-image-prompt-zh-CN.md" } },
+    { "scope": "front",  "image_type": "module-map", "paths": { "zh-CN": "assets/${front_slug}/design/zh-CN/front-module-map.png" }, "prompt_files": { "zh-CN": "assets/prompts/subproject-image-prompt-zh-CN.md" } },
+    { "scope": "mobile", "image_type": "ui",         "paths": { "zh-CN": "assets/${mobile_slug}/design/zh-CN/mobile-ui.png" }, "prompt_files": { "zh-CN": "assets/prompts/subproject-image-prompt-zh-CN.md" } },
+    { "scope": "mobile", "image_type": "module-map", "paths": { "zh-CN": "assets/${mobile_slug}/design/zh-CN/mobile-module-map.png" }, "prompt_files": { "zh-CN": "assets/prompts/subproject-image-prompt-zh-CN.md" } },
+    { "scope": "server", "image_type": "ui",         "paths": { "zh-CN": "assets/${server_slug}/design/zh-CN/server-ui.png" }, "prompt_files": { "zh-CN": "assets/prompts/subproject-image-prompt-zh-CN.md" } },
+    { "scope": "server", "image_type": "module-map", "paths": { "zh-CN": "assets/${server_slug}/architecture/zh-CN/server-module-map.png" }, "prompt_files": { "zh-CN": "assets/prompts/subproject-image-prompt-zh-CN.md" } }
   ],
-  "note": "先完成5张风格预览和用户确认的 style-direction，再由 Codex 原生 imagegen 生成、登记 required 10张正式图并被中英文 README 引用。style-previews 永不登记。optional 仅在对应子项目真实需要时生成并登记到 manifest.extra。"
+  "note": "先完成5张风格预览和用户确认的 style-direction，再由 Codex 原生 imagegen 生成、登记 required 5张简体中文正式图并被中文 README 引用。默认不生成英文 README、英文图片或英文提示词。style-previews 永不登记。optional 仅在对应子项目真实需要时生成并登记到 manifest.extra。"
 }
 EOF
 
@@ -290,14 +287,15 @@ WARN scaffold 完成 ≠ 初始化完成。还差 6 步:
   1) 跑项目内 Agent baseline、Profile 和前端体验契约校验，确认路由与门禁可用
   2) 为同一项目概览生成5张 16:9 normal/1K 风格预览与提示词，展示后等待用户选择
   3) 一次性确认视觉选项并生成 assets/style-direction.md，达到 style_direction_done
-  4) 对 .asset-todo.json.required 的10张双语认知图运行 Codex 原生 imagegen；落盘后用 register-asset.sh 登记
+  4) 对 .asset-todo.json.required 的5张简体中文认知图运行 Codex 原生 imagegen；落盘后用 register-asset.sh 登记
   5) 按 docs/testing/checklist-图片人工验收.md 逐张正式图验收并用 record-visual-acceptance.py 留证
   6) 跑 Skill 的 validate-platform-project.sh，统一完成 Agent、风格、资产、体验、结构、README 与双 Compose 校验
 
 NEXT_AGENT_VERIFY=bash "$TARGET_DIR/scripts/util-verify-agent-skills.sh" --baseline && bash "$TARGET_DIR/scripts/util-verify-agent-skills.sh" --profiles
 NEXT_UI_PROFILE=bash "$TARGET_DIR/scripts/util-select-agent-profiles.sh" --surface data --stack react --motion micro --phase plan
 NEXT_FRONTEND_EXPERIENCE=bash "$TARGET_DIR/scripts/util-verify-frontend-experience.sh" --contract
-NEXT_CODEBASE_MEMORY=after explicit approval, install a verified binary under "$TARGET_DIR/.local-tools/codebase-memory-mcp/bin/" and run docs/scripts/util-codebase-memory.sh doctor
+NEXT_CODEBASE_MEMORY=after explicit approval, install a verified binary under "$TARGET_DIR/.local-tools/codebase-memory-mcp/bin/" and run scripts/util-codebase-memory.sh doctor
+NEXT_SPEC_KIT=for complex projects, run bash "$SKILL_ROOT/scripts/ensure-spec-kit.sh" "$TARGET_DIR"; simple projects may defer until the user requests project principles
 NEXT_STYLE_PREVIEW=write assets/style-previews/project-overview-brief.md → generate five saved-prompt previews → python3 "$SKILL_ROOT/scripts/record-style-preview.py" ... → verify-style-previews.py → show and wait
 NEXT_STYLE_DIRECTION=after user selection, create assets/style-direction.md → python3 "$SKILL_ROOT/scripts/verify-style-direction.py" "$TARGET_DIR"
 NEXT_GENERATE=after style_direction_done, for each assets/.asset-todo.json.required item: Codex native imagegen → bash "$SKILL_ROOT/scripts/register-asset.sh" "$TARGET_DIR" <image-path> <saved-prompt-path>

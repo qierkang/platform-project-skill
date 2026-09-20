@@ -16,7 +16,7 @@
 |---|---|
 | `content_accuracy` | 项目名、角色、模块、状态和业务能力真实，不虚构功能或指标 |
 | `text_readability` | 无乱码、错别字、重叠、截断；README 宽度下可读 |
-| `locale_consistency` | `zh-CN` 使用简体中文，`en` 使用英文；中英信息结构一致 |
+| `locale_consistency` | 使用简体中文，仅代码标识符可保留英文；不得混入英文版文案 |
 | `relationship_accuracy` | 流程顺序、箭头方向、系统调用和状态转换正确 |
 | `visual_consistency` | 与 `style-direction.md` 的 palette、rendering、typography、mood、text level 一致；同组图片保持统一视觉语言，允许已确认的少量场景布局变化，一图只回答一个问题 |
 | `privacy_security` | 无密码、Token、Cookie、真实客户隐私和不应公开的内网信息 |

@@ -9,7 +9,7 @@ Ant Design is a component dependency, not an always-on project Skill.
 
 1. Inspect the owning package, existing components, tokens, and versions.
 2. Install or upgrade antd only when the selected Profile requires it; initialization must not modify dependencies.
-3. Map docs/design/DESIGN.md tokens through the theme provider instead of accepting a generic admin appearance.
+3. Map docs/product/design/DESIGN.md tokens through the theme provider instead of accepting a generic admin appearance.
 4. Prefer semantic forms, tables, drawers, feedback, and navigation with keyboard access and visible focus.
 5. Implement filters, saved views, bulk actions, pagination, loading, empty, error, and permission states.
 6. Use responsive composition rather than shrinking desktop tables onto touch screens.

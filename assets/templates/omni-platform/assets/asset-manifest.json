@@ -2,22 +2,13 @@
   "schema_version": 2,
   "project_slug": "__PROJECT_SLUG__",
   "generated_at": null,
-  "note": "style_preview_done + style_direction_done 后生成正式资产。根 README 5类认知图分别生成 zh-CN 与 en 版本，共10张；style-previews 永不登记。子项目 UI 与模块图按需登记到 extra。",
+  "note": "style_preview_done + style_direction_done 后生成正式资产。根 README 只生成5类 zh-CN 认知图；不生成英文 README 或英文图片。style-previews 永不登记。子项目 UI 与模块图按需登记到 extra。",
   "required": [
     {
       "image_type": "project-hero",
       "locale": "zh-CN",
       "path": "assets/platform/cognition/zh-CN/__PROJECT_SLUG__-project-hero.png",
       "prompt_file": "assets/prompts/project-cognition-image-prompt-zh-CN.md",
-      "generated_at": null,
-      "sha256": null,
-      "generated_by": null
-    },
-    {
-      "image_type": "project-hero",
-      "locale": "en",
-      "path": "assets/platform/cognition/en/__PROJECT_SLUG__-project-hero.png",
-      "prompt_file": "assets/prompts/project-cognition-image-prompt-en.md",
       "generated_at": null,
       "sha256": null,
       "generated_by": null
@@ -32,28 +23,10 @@
       "generated_by": null
     },
     {
-      "image_type": "business-collaboration-flow",
-      "locale": "en",
-      "path": "assets/platform/cognition/en/__PROJECT_SLUG__-business-collaboration-flow.png",
-      "prompt_file": "assets/prompts/project-cognition-image-prompt-en.md",
-      "generated_at": null,
-      "sha256": null,
-      "generated_by": null
-    },
-    {
       "image_type": "system-architecture",
       "locale": "zh-CN",
       "path": "assets/platform/cognition/zh-CN/__PROJECT_SLUG__-system-architecture.png",
       "prompt_file": "assets/prompts/project-cognition-image-prompt-zh-CN.md",
-      "generated_at": null,
-      "sha256": null,
-      "generated_by": null
-    },
-    {
-      "image_type": "system-architecture",
-      "locale": "en",
-      "path": "assets/platform/cognition/en/__PROJECT_SLUG__-system-architecture.png",
-      "prompt_file": "assets/prompts/project-cognition-image-prompt-en.md",
       "generated_at": null,
       "sha256": null,
       "generated_by": null
@@ -68,28 +41,10 @@
       "generated_by": null
     },
     {
-      "image_type": "ticket-status-flow",
-      "locale": "en",
-      "path": "assets/platform/cognition/en/__PROJECT_SLUG__-ticket-status-flow.png",
-      "prompt_file": "assets/prompts/project-cognition-image-prompt-en.md",
-      "generated_at": null,
-      "sha256": null,
-      "generated_by": null
-    },
-    {
       "image_type": "deployment-integration-topology",
       "locale": "zh-CN",
       "path": "assets/platform/cognition/zh-CN/__PROJECT_SLUG__-deployment-integration-topology.png",
       "prompt_file": "assets/prompts/project-cognition-image-prompt-zh-CN.md",
-      "generated_at": null,
-      "sha256": null,
-      "generated_by": null
-    },
-    {
-      "image_type": "deployment-integration-topology",
-      "locale": "en",
-      "path": "assets/platform/cognition/en/__PROJECT_SLUG__-deployment-integration-topology.png",
-      "prompt_file": "assets/prompts/project-cognition-image-prompt-en.md",
       "generated_at": null,
       "sha256": null,
       "generated_by": null

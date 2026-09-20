@@ -1,4 +1,4 @@
 interface:
   display_name: "Taste Visual Direction"
   short_description: "Set distinctive layout, typography, density, and motion direction"
-  default_prompt: "Use $taste-visual-direction to define a product-specific visual direction before implementation."
+  default_prompt: "Use $taste-visual-direction to record a fact-based Design Read, change mode, three dials, and pre-flight boundaries before production UI implementation."

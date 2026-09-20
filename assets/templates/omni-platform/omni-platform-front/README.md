@@ -26,7 +26,7 @@
 
 ![系统架构图](../assets/platform/cognition/zh-CN/omni-platform-system-architecture.png)
 
-管理端 UI 图和模块图是按需资产。出现真实页面或稳定模块边界后，再生成并登记 `assets/omni-platform-front/design/{zh-CN,en}/front-ui.png` 与 `front-module-map.png`。
+管理端 UI 图和模块图是按需资产。出现真实页面或稳定模块边界后，再生成并登记 `assets/omni-platform-front/design/zh-CN/front-ui.png` 与 `front-module-map.png`。
 
 ## 📋 项目概述
 
@@ -142,7 +142,7 @@
 - 当前工程负责管理端展示和交互，不承载服务端逻辑。
 - 页面能力通过 API 与 `omni-platform-server` 解耦连接。
 - 后续建议把布局、页面、组件、请求层继续分目录收口。
-- 视觉规则默认对齐 [DESIGN.md](../docs/design/DESIGN.md)。
+- 视觉规则默认对齐 [DESIGN.md](../docs/product/design/DESIGN.md)。
 
 ## 📁 目录结构
 

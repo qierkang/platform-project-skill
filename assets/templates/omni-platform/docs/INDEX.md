@@ -9,32 +9,32 @@
 
 ## 需求
 
-- [00-需求总览](./requirements/00-需求总览.md)
-- [需求文档](./requirements/需求文档.md)
-- [manifest.json](./requirements/manifest.json)
-- [request.yaml](./requirements/request.yaml)
-- [stage-status.json](./requirements/stage-status.json)
+- [00-需求总览](./product/requirements/00-需求总览.md)
+- [需求文档](./product/requirements/需求文档.md)
+- [manifest.json](./product/requirements/manifest.json)
+- [request.yaml](./product/requirements/request.yaml)
+- [stage-status.json](./product/requirements/stage-status.json)
 
 ## 设计
 
-- [DESIGN.md](./design/DESIGN.md)
-- [HTML 原型目录与路由](./design/prototypes/README.md)
-- [UI交互设计规范](./design/UI交互设计规范.md)
-- [技术方案](./design/技术方案.md)
-- [任务分解](./design/任务分解.md)
-- [服务端开发任务](./design/服务端开发任务.md)
+- [DESIGN.md](./product/design/DESIGN.md)
+- [HTML 原型目录与路由](./product/design/prototypes/README.md)
+- [UI交互设计规范](./product/design/UI交互设计规范.md)
+- [技术方案](./product/design/技术方案.md)
+- [任务分解](./product/design/任务分解.md)
+- [服务端开发任务](./product/design/服务端开发任务.md)
 
 ## 架构与部署
 
-- [平台初始化架构说明](./architecture/spec-平台初始化架构说明.md)
-- [Docker部署说明](./deployment/spec-docker部署说明.md)
-- [环境变量映射说明](./deployment/spec-环境变量映射说明.md)
-- [平台母版派生说明](./documents/spec-平台母版派生说明.md)
+- [平台初始化架构说明](./engineering/architecture/spec-平台初始化架构说明.md)
+- [Docker部署说明](./delivery/deployment/spec-docker部署说明.md)
+- [环境变量映射说明](./delivery/deployment/spec-环境变量映射说明.md)
+- [平台母版派生说明](./product/documents/spec-平台母版派生说明.md)
 
 ## 控制与测试
 
-- [实现控制总表](./control/实现控制总表.md)
-- [页面接口验收总表](./control/页面接口验收总表.md)
+- [实现控制总表](./testing/control/实现控制总表.md)
+- [页面接口验收总表](./testing/control/页面接口验收总表.md)
 - [开发放行报告](./testing/开发放行报告.md)
 - [覆盖率报告](./testing/覆盖率报告.md)
 - [前端关键流程覆盖清单](./testing/前端关键流程覆盖清单.md)
@@ -51,12 +51,12 @@
 
 ## 发布与配置
 
-- [发布记录](./release/发布记录.md)
-- [页面接口映射](./api/页面接口映射.md)
-- [MENU_DATA](./config/MENU_DATA.md)
-- [DICT_DATA](./config/DICT_DATA.md)
-- [sql-change.sql](./config/sql-change.sql)
+- [发布记录](./delivery/release/发布记录.md)
+- [页面接口映射](./engineering/api/页面接口映射.md)
+- [MENU_DATA](./engineering/config/MENU_DATA.md)
+- [DICT_DATA](./engineering/config/DICT_DATA.md)
+- [sql-change.sql](./engineering/config/sql-change.sql)
 
 ## 交接
 
-- [项目交接目录](./handoffs/README.md)
+- [项目交接目录](./delivery/handoffs/README.md)

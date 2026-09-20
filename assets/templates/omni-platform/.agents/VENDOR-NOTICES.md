@@ -5,7 +5,7 @@ Generated projects contain reviewed project-local guidance adapted from or infor
 | Source | Copyright | License | Local scope |
 |---|---|---|---|
 | GreenSock gsap-skills | Copyright 2026 GreenSock | MIT | Rich and advanced motion guidance |
-| Leonxlnx taste-skill | Copyright 2026 Leonxlnx | MIT | Stable visual-direction concepts |
+| Leonxlnx taste-skill | Copyright 2026 Leonxlnx | MIT | Stable v1 direction plus reviewed v2 brief, redesign, anti-template, and pre-flight concepts |
 | Next Level Builder ui-ux-pro-max-skill | Copyright 2024 Next Level Builder | MIT | Design-system guidance |
 | pbakaus impeccable | Upstream contributors | Apache-2.0 | Hook-free post-build UI polish |
 | Ant Design | Copyright 2015-present Ant UED | MIT | Opt-in React component integration guidance |

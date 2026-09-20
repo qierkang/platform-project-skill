@@ -79,6 +79,8 @@ def main() -> None:
             failures.append("mood must be subtle, balanced, or bold")
         if data.get("text_level") not in {"none", "title-only", "title-and-labels"}:
             failures.append("text_level must be none, title-only, or title-and-labels")
+        if data.get("locales") != "zh-CN":
+            failures.append("locales must be zh-CN; English image generation is disabled")
         if data.get("allow_scene_layout_variation") not in {"true", "false"}:
             failures.append("allow_scene_layout_variation must be true or false")
         mode = data.get("preview_mode")

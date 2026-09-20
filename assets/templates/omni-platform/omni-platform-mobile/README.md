@@ -27,7 +27,7 @@
 
 ![系统架构图](../assets/platform/cognition/zh-CN/omni-platform-system-architecture.png)
 
-移动端 UI 图和模块图是按需资产。出现真实页面或稳定模块边界后，再生成并登记 `assets/omni-platform-mobile/design/{zh-CN,en}/mobile-ui.png` 与 `mobile-module-map.png`。
+移动端 UI 图和模块图是按需资产。出现真实页面或稳定模块边界后，再生成并登记 `assets/omni-platform-mobile/design/zh-CN/mobile-ui.png` 与 `mobile-module-map.png`。
 
 ## 📋 项目概述
 
@@ -143,7 +143,7 @@
 - 当前工程负责移动端展示和轻流程交互，不承载服务端逻辑。
 - 移动端默认与管理端共享服务端 API，但页面结构与交互节奏独立。
 - 后续建议按页面、组件、请求、状态和适配策略进一步拆分目录。
-- 视觉和交互规则默认对齐 [DESIGN.md](../docs/design/DESIGN.md)。
+- 视觉和交互规则默认对齐 [DESIGN.md](../docs/product/design/DESIGN.md)。
 
 ## 📁 目录结构
 

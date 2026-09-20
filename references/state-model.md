@@ -25,7 +25,7 @@
 ## scaffold_done
 
 - 三端目录、根入口文件、局部 AGENTS、Docker、docs 与 assets 已派生并完成命名替换。
-- 资产 manifest 和10张必需图片待办已生成。
+- 资产 manifest 和5张简体中文必需图片待办已生成；默认不包含英文 README 或英文图片待办。
 - 项目包含8个 baseline Skill、可选 UI Profile Skill、vendor lock、Profile 选择器和前端体验验收契约。
 - 该状态只代表脚手架落盘，不代表 Skill、图片、构建或体验通过。
 
@@ -64,11 +64,11 @@ agent_ready_done 只证明开发能力和验收契约已就绪，不证明具体
 - asset-manifest required 全部登记真实生成时间和 sha256。
 - required 文件存在、hash 匹配且不复用模板图。
 - README 的本地图都在 manifest 中。
-- 中文和英文必需图分别被对应 README 引用。
+- 5张简体中文必需图均被根 README 引用，manifest 不包含英文 required 图片。
 
 ## visual_acceptance_done
 
-- 10张 required 与所有已生成 optional 图片具有当前 hash 对应的人工 PASS 记录。
+- 5张 required 与所有已生成 optional 图片具有当前 hash 对应的人工 PASS 记录。
 - 每条记录包含 reviewer、reviewed_at 和7项检查。
 - scripts/verify-visual-acceptance.py 输出 STATE=visual_acceptance_done。
 
@@ -88,7 +88,7 @@ agent_ready_done 只证明开发能力和验收契约已就绪，不证明具体
 - 5张风格预览或显式跳过授权、用户确认的视觉方向
 - 资产完整性与人工图片验收
 - 结构基线
-- 中文根 README、英文 README 与三个子项目 README gate
+- 中文根 README 与三个子项目 README gate
 - 默认与 standalone-infra 两套 Docker Compose 配置
 
 只有 validate-platform-project.sh 可输出 STATE=validation_done 或 STATE=validation_failed。

@@ -27,7 +27,7 @@ Generated projects are self-contained across computers. Automatic routing must n
 | backend-development | API implementation boundaries |
 | backend-code-review | Backend correctness, security, contract, and data integrity |
 | project-verification | Build, Docker, HTTP, browser, and evidence selection |
-| handoff-project-safe | Repository-local task compression under docs/handoffs |
+| handoff-project-safe | Repository-local task compression under docs/delivery/handoffs |
 | ui-experience-orchestrator | Deterministic UI, data, motion, and polish routing |
 
 ## UI Profiles
@@ -47,6 +47,8 @@ Optional project Skills are bundled and validated but are not baseline defaults:
 
 No Profile may install a global MCP, provider hook, proxy, background service, or user configuration. Ant Design and GSAP dependencies remain opt-in until real implementation requires them.
 
+`taste-visual-direction` is not a copied upstream bundle. It keeps the project design contract authoritative and selectively applies brief inference, Greenfield/Preserve/Overhaul classification, three reasoned dials, anti-template checks, and pre-flight review. It must not import upstream stack defaults, fabricate realistic content, force image-to-code, or bypass Baoyu prototype and formal-image routes.
+
 ## Skill Quality Rules
 
 - Every direct child of .agents/skills contains SKILL.md with YAML frontmatter and agents/openai.yaml.
@@ -60,6 +62,7 @@ No Profile may install a global MCP, provider hook, proxy, background service, o
 - Manifest schema v3 declares `generator.name=platform-project-skill`, `automatic_scope=project-local-only`, `allow_global_fallback=false`, and `allow_explicit_global=true`.
 - Verification succeeds with an empty temporary `HOME`, proving that the project does not depend on global ECC Skills.
 - Vendor sources use a 40-character commit SHA and recorded license.
+- Material vendor references declared in `local_reference_checksums` must stay inside their owning Skill and match their recorded sha256.
 - Headroom, system-temp handoffs, upstream installers, and provider hooks are excluded.
 
 ## Required Verification
@@ -87,4 +90,4 @@ After real UI implementation and browser evidence:
 
 Agent readiness does not mean a page passed UX acceptance. Initialization validates the frontend experience contract only; full frontend_experience_done requires real implementation evidence.
 
-Existing projects remain non-invasive: the platform Skill may use its bundled Baoyu Design adaptation to create an isolated prototype under the target's `docs/design/prototypes/`, but it must not install or replace target project Skills unless the user explicitly requests Codex Skill enablement.
+Existing projects remain non-invasive: the platform Skill may use its bundled Baoyu Design adaptation to create an isolated prototype under the target's `docs/product/design/prototypes/`, but it must not install or replace target project Skills unless the user explicitly requests Codex Skill enablement.

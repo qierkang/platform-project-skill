@@ -14,6 +14,7 @@ Treat existing projects as production-adjacent assets. Add AI handoff capability
 - Add an upgrade report
 - Add architecture/design/process images generated from saved prompts with Codex-native `imagegen`
 - When assets are explicitly enabled, add the project-local style preview manifest/templates and visual-direction gate before formal image generation
+- Generate new README/image content in Simplified Chinese only; preserve existing translations but never delete or refresh them automatically
 - Add or refresh `graphify-out/GRAPH_REPORT.md` when useful
 - Enhance README while preserving existing content
 
@@ -23,7 +24,7 @@ Treat existing projects as production-adjacent assets. Add AI handoff capability
 - Rename business modules
 - Replace framework or build tooling
 - Rewrite deployment strategy
-- Delete existing docs/scripts/config
+- Delete existing scripts/config
 - Format the whole repository
 - Rewrite README from scratch when one already exists
 - Change package names, group IDs, module names, namespaces, or database names

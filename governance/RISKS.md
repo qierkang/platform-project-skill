@@ -25,9 +25,9 @@
 - **应对**：派生后必跑 `check-project-baseline.sh` 的残留扫描；目前长串 `omni-platform-{front,mobile,server}` 已优先匹配
 
 ### R-007 公开仓库派生被误判为普通老项目升级
-- 下载/克隆公开仓库到新项目名后，如果只走 `existing`，模型容易保留原 README 并追加短说明，漏掉默认中文 README、完整英文 README、顶部 social preview 和双语图片。
+- 下载/克隆公开仓库到新项目名后，如果只走 `existing`，模型容易保留原 README 并追加短说明，漏掉完整中文 README、顶部 social preview 和中文图片。
 - **应对**：触发 `open-source-fork` 路由，并运行 `check-project-baseline.sh --existing --open-source <path>`。
-- **检测**：`check-open-source-readme.sh` 检测 `Original README follows`、缺失 social preview、缺失 `zh-CN/en` 图片引用和英文 README 过短。
+- **检测**：`check-open-source-readme.sh` 检测 `Original README follows`、缺失 social preview 和缺失 `zh-CN` 图片引用。
 
 ### R-008 项目 Skill 与真实代码栈漂移
 - `.agents/skills` 可能在框架、目录或命令变化后继续描述旧行为。
@@ -63,7 +63,7 @@
 
 ### R-015 生成模型可能不完全遵守风格方向
 - 预览差异与 `style-direction.md` 只能约束提示词和选择过程，不能保证模型每次严格复现材质、字体或文字。
-- 应对：正式提示词必须继承视觉方向；中英文按同构构图生成；文字错误只能改提示词重生成，不能覆盖位图修补。
+- 应对：正式提示词必须继承视觉方向；简体中文文字错误只能改提示词重生成，不能覆盖位图修补。
 - 检测：人工验收核对风格一致性、文字、关系和 locale；图片变化使 hash 验收失效。
 
 ### R-016 显式跳过预览证据依赖诚实记录
@@ -71,7 +71,12 @@
 - 应对：只允许当前请求的明确口令；记录原文、confirmed_by=user 与时间，不接受旧偏好或代理推断。
 - 检测：交付审查对照当前任务上下文；缺授权原文时 `style_preview_failed`。
 
-### R-017 全局 Skill 回退导致跨电脑行为漂移
+### R-017 Taste v2 实验规则漂移或越权
+- 上游 v2 仍在迭代，且包含默认框架、依赖、字体、图标、英文标点、图片优先和强视觉风格意见，直接同步可能覆盖项目事实与技术栈。
+- 应对：只回迁经过审查的 brief、改版模式、反模板化和 pre-flight 概念；固定 commit，不运行安装器或自动更新。
+- 检测：派生回归检查 reference、来源 commit、Profile 隔离和 vendor checksum；升级上游前重新审查与 Baoyu、GSAP、Impeccable、UI UX Pro Max 的职责重叠。
+
+### R-018 全局 Skill 回退导致跨电脑行为漂移
 - 不同电脑可能安装不同版本或不同集合的 `~/.agents/skills`，导致同一仓库自动选择不同工作流。
 - 应对：新项目 manifest schema v3 固定 `project-local-only`，禁止自动全局回退，只允许用户显式点名全局 Skill。
 - 检测：项目验证器检查路由字段；派生回归在空临时 `HOME` 下运行 baseline，并对 `allow_global_fallback=true` 做负向测试。

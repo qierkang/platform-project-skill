@@ -8,7 +8,7 @@
 - 根级统一管理：所有图片都放在根目录 `assets/` 下，避免三端各自复制。
 - 按作用域分区：平台总图放 `platform/`，子项目专属图放各自目录。
 - README 可直接引用：根 README 用 `./assets/...`，子项目 README 用 `../assets/...`。
-- 根 README 必需的项目认知图双语成对生成；子项目图按实际引用语言生成。
+- 根 README 只生成简体中文项目认知图；子项目图同样默认使用简体中文。
 
 ## 当前目录约定
 
@@ -17,19 +17,19 @@ assets/
 ├── style-previews/                  # 5张低清候选与提示词，非正式资产
 ├── style-direction.template.md      # 用户选择后的视觉方向模板
 ├── platform/
-│   ├── architecture/{zh-CN,en}/
-│   ├── cognition/{zh-CN,en}/
-│   ├── design/{zh-CN,en}/
+│   ├── architecture/zh-CN/
+│   ├── cognition/zh-CN/
+│   ├── design/zh-CN/
 │   └── flow/
 ├── omni-platform-front/
-│   ├── screenshots/{zh-CN,en}/
-│   └── design/{zh-CN,en}/
+│   ├── screenshots/zh-CN/
+│   └── design/zh-CN/
 ├── omni-platform-mobile/
-│   ├── screenshots/{zh-CN,en}/
-│   └── design/{zh-CN,en}/
+│   ├── screenshots/zh-CN/
+│   └── design/zh-CN/
 └── omni-platform-server/
-    ├── architecture/{zh-CN,en}/
-    ├── design/{zh-CN,en}/
+    ├── architecture/zh-CN/
+    ├── design/zh-CN/
     └── api/
 ```
 
@@ -96,12 +96,7 @@ assets/
 
 场景路由：项目头图、README Hero、Social Preview 使用 Cover 构图；架构、流程、状态、拓扑、对比和模块关系使用 Infographic 信息组织；XHS 多页卡片和 Comic 叙事图只在明确需要时作为 optional；位图统一由 Codex 原生 `imagegen` 生成。
 
-根 README 必需生成5类项目认知图，每类保留两份：
-
-- 简体中文：`<category>/zh-CN/<filename>.png`
-- English：`<category>/en/<filename>.png`
-
-新项目必需生成5类 × 2语言 = 10张图片，并全部登记到 `asset-manifest.json.required`：
+根 README 必需生成5类简体中文项目认知图，并全部登记到 `asset-manifest.json.required`：
 
 - 项目头图
 - 业务协同流程图
@@ -110,6 +105,8 @@ assets/
 - 部署与集成拓扑图
 
 front、mobile、server 的 UI 图与模块图是按需项。只有生成并在子项目 README 引用时，才登记到 `asset-manifest.json.extra`；未产生真实需求时不阻断初始化。
+
+默认不创建 `docs/README_en.md`、`assets/**/en/` 或英文图片提示词。
 
 登记按需图时同时记录类型、语言和作用域，例如：
 

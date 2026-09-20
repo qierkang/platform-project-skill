@@ -145,7 +145,7 @@ One skill covers both workflows. The agent auto-detects the route:
 
 Generated projects include eight baseline project Skills and deterministic UI routing based on surface, stack, motion level, delivery phase, and artifact type. HTML prototypes, wireframes, and design-system previews use an isolated Baoyu Design adaptation; production implementation remains on the real project stack. Other reviewed local adaptations cover Ant Design, GSAP Skills, Taste Skill, UI UX Pro Max, Impeccable, and Handoff.
 
-Ant Design and GSAP dependencies remain opt-in. Handoff output stays under docs/handoffs. Impeccable provider hooks and Headroom integration are excluded. Real UI delivery requires an observed build plus desktop/mobile, state, accessibility, responsiveness, data, and motion evidence before frontend_experience_done.
+Ant Design and GSAP dependencies remain opt-in. Handoff output stays under docs/delivery/handoffs. Impeccable provider hooks and Headroom integration are excluded. Real UI delivery requires an observed build plus desktop/mobile, state, accessibility, responsiveness, data, and motion evidence before frontend_experience_done.
 
 ### Upstream Sources
 
@@ -156,8 +156,8 @@ Ant Design and GSAP dependencies remain opt-in. Handoff output stays under docs/
 | Taste Skill | [github.com/Leonxlnx/taste-skill](https://github.com/Leonxlnx/taste-skill) | Stable visual-direction concepts |
 | UI UX Pro Max | [github.com/nextlevelbuilder/ui-ux-pro-max-skill](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) | Design tokens, states, accessibility, and responsive system rules |
 | Impeccable | [github.com/pbakaus/impeccable](https://github.com/pbakaus/impeccable) | Post-implementation polish with provider hooks removed |
-| Handoff | [github.com/mattpocock/skills/tree/main/skills/productivity/handoff](https://github.com/mattpocock/skills/tree/main/skills/productivity/handoff) | Repository-local handoffs under docs/handoffs |
-| Baoyu Design | [github.com/JimLiu/baoyu-design](https://github.com/JimLiu/baoyu-design) | Isolated high-fidelity HTML prototypes and design-system previews under docs/design/prototypes |
+| Handoff | [github.com/mattpocock/skills/tree/main/skills/productivity/handoff](https://github.com/mattpocock/skills/tree/main/skills/productivity/handoff) | Repository-local handoffs under docs/delivery/handoffs |
+| Baoyu Design | [github.com/JimLiu/baoyu-design](https://github.com/JimLiu/baoyu-design) | Isolated high-fidelity HTML prototypes and design-system previews under docs/product/design/prototypes |
 
 The generated project pins source commits, licenses, local SHA256 checksums, and adaptation notes in .agents/vendor-skills.lock.json. It also preserves third-party attribution in .agents/VENDOR-NOTICES.md. No upstream installer, automatic update, global MCP registration, proxy, or provider hook runs during initialization.
 
@@ -165,10 +165,10 @@ The generated project pins source commits, licenses, local SHA256 checksums, and
 
 - **New project scaffolding**: copy from the bundled `omni-platform` template, replace naming, and create a full platform baseline.
 - **Existing-project upgrade**: add AI handoff files and an upgrade report without touching business code or build tooling.
-- **Open-source fork productization**: enforce the canonical README structure, social preview, bilingual images, and attribution checks for copied public repositories.
+- **Open-source fork productization**: enforce the canonical Simplified Chinese README structure, social preview, Chinese images, and attribution checks for copied public repositories.
 - **Shared infrastructure first**: generated projects reuse existing PostgreSQL / Redis by default; standalone containers are only a fallback through the `standalone-infra` profile.
 - **Asset validation**: register every generated README image and verify README ↔ manifest consistency.
-- **Two-tier image contract**: five project cognition images in two locales are mandatory for the root READMEs; front, mobile, and server UI/module images are optional and generated only when needed.
+- **Two-tier image contract**: five Simplified Chinese project cognition images are mandatory for the root README; front, mobile, and server UI/module images remain optional and Chinese-only by default.
 - **Graphify handoff**: generate or preserve `graphify-out/GRAPH_REPORT.md` for architecture navigation.
 
 ## Tech Stack · 技术栈

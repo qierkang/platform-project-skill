@@ -8,7 +8,7 @@ Codebase Memory provides live symbol, call-path, architecture, and impact querie
 
 ## Safe Default
 
-New projects include `.cbmignore` and `docs/scripts/util-codebase-memory.sh`, but
+New projects include `.cbmignore` and `scripts/util-codebase-memory.sh`, but
 initialization MUST NOT download a binary, modify user-level Codex configuration,
 start a watcher, or index code automatically.
 

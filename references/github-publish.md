@@ -23,7 +23,7 @@ README 内容规则见 [readme-rules.md](readme-rules.md)。
 - `CHANGELOG.md`（Keep a Changelog + SemVer）
 - `.github/workflows/ci.yml`（至少跑 `bash -n` + README gate）
 - `.github/ISSUE_TEMPLATE/`（bug + feature）
-- 默认根 `README.md` 使用简体中文；必须提供 `docs/README_en.md` 并在 nav 交叉链接。中文 README 引用 `zh-CN` 图片，英文 README 引用 `en` 图片；`docs/README_zh-tw.md` 可选。
+- 默认只提供简体中文根 `README.md` 并引用 `zh-CN` 图片；不生成英文 README、英文图片或其他翻译版本。
 
 ## 3. Social preview image (品牌卡片)
 
@@ -103,7 +103,7 @@ gh api repos/<owner>/<repo>/contents/README.md -X PUT \
 
 新仓库在首次推送前还不存在，README 不得预先伪造 Star History 链接。必须分两次提交：
 
-1. 完成 README、双语图片、社区文件、安全扫描和 baseline 校验。
+1. 完成中文 README、中文图片、社区文件、安全扫描和 baseline 校验。
 2. 创建公开仓库并首次推送。
 3. 设置 About description、Topics、Homepage。
 4. 确认仓库可公开访问后执行：
@@ -112,11 +112,11 @@ gh api repos/<owner>/<repo>/contents/README.md -X PUT \
 scripts/add-star-history.sh <project-path> <owner>/<repo>
 ```
 
-5. 重新执行根 README、英文 README、资产和 baseline 校验。
+5. 重新执行根 README、资产和 baseline 校验。
 6. 单独提交并推送：
 
 ```bash
-git add README.md docs/README_en.md
+git add README.md
 git commit -m "docs: add Star History"
 git push
 ```

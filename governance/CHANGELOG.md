@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- 派生项目默认改为中文单语：只保留中文根 README 与5张 `zh-CN` 必需认知图，不再生成英文 README、英文图片、英文提示词和英文验收门禁。
+- Taste 项目级适配增加 Design Read、三档改版模式、三个视觉调节值、反模板化检查和 pre-flight；不引入上游安装器、依赖默认值、强制 image-to-code 或正式图片所有权。
+
 ## 0.6.0 - 2026-08-10
 
 - 新增固定来源的 Baoyu Design HTML 原型适配：只处理高保真原型、线框、交互探索和设计系统预览，禁止替代生产代码或正式位图。
@@ -25,7 +28,7 @@
 
 - Skill manifest 升级为 schema v2，并验证 Profile 引用、冲突和外部来源。
 - 初始化总验证新增全部 Profile 与前端体验契约检查。
-- Handoff 只写 docs/handoffs；Impeccable 不带 Hook；Ant Design 和 GSAP 不自动安装。
+- Handoff 只写 docs/delivery/handoffs；Impeccable 不带 Hook；Ant Design 和 GSAP 不自动安装。
 - 明确排除 Headroom，不增加代理、MCP 或用户级配置。
 - 根 README 与生成项目 README 新增完整能力介绍、动态 Profile 说明、GitHub 来源链接、安全适配边界和 UI 验收流程。
 - 刷新母版依赖与锁文件至已修复的 Fastify、`fast-uri`、`find-my-way` 和 PostCSS 版本，高危依赖审计归零。

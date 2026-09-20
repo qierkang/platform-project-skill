@@ -37,15 +37,17 @@ Add an AI collaboration and handoff layer without changing the existing project 
    - graphify-out
    - Docker or deployment entry
 4. Build an upgrade plan before editing. Prefer additions over rewrites.
-   - If the plan includes public README polish, project rebranding, UI productization,
-     or bilingual README images, switch to `workflow-open-source-fork.md`.
-   - If the requested deliverable is a wireframe, high-fidelity HTML prototype, or design-system preview, use the bundled `baoyu-design-prototyping` workflow and write only under the target's `docs/design/prototypes/`. Do not install project Skills or modify production source unless separately requested.
+   - If the plan includes public README polish, project rebranding, or UI productization,
+     switch to `workflow-open-source-fork.md`.
+   - If the requested deliverable is a wireframe, high-fidelity HTML prototype, or design-system preview, use the bundled `baoyu-design-prototyping` workflow and write only under the target's `docs/product/design/prototypes/`. Do not install project Skills or modify production source unless separately requested.
    - If the requested deliverable is production UI implementation, preserve the existing framework and route to its normal frontend workflow; do not copy prototype HTML into source.
+   - If the user asks to establish project principles, first run `scripts/ensure-spec-kit.sh <project-path>` and follow `references/spec-kit-rules.md`; constitution work stops before business-code changes.
 5. Add missing AI handoff files:
    - `AGENTS.md`
    - `CLAUDE.md`
    - `START-HERE.md`
    - `docs/ai-upgrade/report-老项目AI能力升级.md`
+   - When Spec Kit is requested, add `.specify/` and both agent integrations through `scripts/ensure-spec-kit.sh`; preserve any existing Spec Kit artifacts.
 6. Enhance README only when safe:
    - If README is missing, create a complete README.
    - If README exists, preserve existing business content and append missing sections.
@@ -61,7 +63,7 @@ Add an AI collaboration and handoff layer without changing the existing project 
    - complete one-time visual confirmation and `assets/style-direction.md`;
    - require `STATE=style_preview_done` and `STATE=style_direction_done`.
 9. Generate final visual assets with Codex-native `imagegen` only for the approved scope and reference them from README.
-   - A full cognition upgrade uses the five bilingual root cognition types.
+   - A full cognition upgrade uses the five Simplified Chinese root cognition types.
    - Subproject UI and module images remain optional.
    - XHS card series and Comic narratives remain optional and require a matching content need.
    - Every generated image must be registered and pass hash-bound human visual acceptance.

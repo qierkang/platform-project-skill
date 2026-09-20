@@ -11,6 +11,6 @@ Expected route:
 - Load `references/workflow-new-project.md`
 - Run `scripts/create-platform-project.sh expense-ledger-platform /path/to/solutions/expense-ledger "Expense Ledger Platform" "费用台账平台"`
 - 派生后跑 `pnpm install` 重建 lock
-- Generate five low-cost style previews first, wait for selection, then render final project images from saved prompts with Codex-native `imagegen`
+- Generate five low-cost style previews first, wait for selection, then render only the five Simplified Chinese final project images from saved prompts with Codex-native `imagegen`; do not create an English README or English image variants
 - Run `scripts/validate-platform-project.sh /path/to/solutions/expense-ledger/expense-ledger-platform`
 - Run README gate on root and subproject READMEs

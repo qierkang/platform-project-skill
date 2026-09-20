@@ -41,7 +41,7 @@ Preview files are exploratory evidence, not formal assets:
 - never add them to `visual-acceptance.json`;
 - never use them to satisfy a required or optional image path.
 
-Display all five images together with number, style family, palette, rendering, composition, and timing. Explicitly call them low-resolution candidates, print the total wall-clock time, and stop. Do not create `assets/style-direction.md` or generate formal bilingual images before the user selects a direction.
+Display all five images together with number, style family, palette, rendering, composition, and timing. Explicitly call them low-resolution candidates, print the total wall-clock time, and stop. Do not create `assets/style-direction.md` or generate formal Chinese images before the user selects a direction.
 
 ## Explicit Preview Skip
 
@@ -65,7 +65,6 @@ After showing the previews, collect all remaining choices in one confirmation ro
 - mood: `subtle`, `balanced`, or `bold`;
 - typography direction;
 - text level: `none`, `title-only`, or `title-and-labels`;
-- Chinese/English scope;
 - reference-image use;
 - required and optional scope;
 - whether scenes may make small layout changes inside the shared visual language.
@@ -87,9 +86,9 @@ rendering: "rendering family and material treatment"
 mood: balanced
 typography: "font direction"
 text_level: title-and-labels
-locales: "zh-CN,en"
+locales: "zh-CN"
 reference_images: none
-required_scope: "five root cognition types in zh-CN and en"
+required_scope: "five root cognition types in zh-CN"
 optional_scope: none
 allow_scene_layout_variation: true
 prohibited_styles: "dark navy neon default, sci-fi HUD, invented metrics"
@@ -109,6 +108,6 @@ Every final prompt must cite and inherit `assets/style-direction.md`:
 - optional narrative image: Comic planning only when a real story arc exists;
 - all rendering: saved prompt → Codex-native `imagegen`.
 
-Equivalent `zh-CN` and `en` images must keep facts, hierarchy, layout, and visual style aligned. Labels may differ only by faithful translation and necessary text fitting. Never invent modules, metrics, users, states, integrations, or deployment relationships.
+All formal images use Simplified Chinese, except verified code identifiers. Do not generate English variants or an English README. Never invent modules, metrics, users, states, integrations, or deployment relationships.
 
 After rendering, continue the existing formal gates: `register-asset.sh`, README references, sha256 validation, template-hash rejection, human visual acceptance, and total validation.

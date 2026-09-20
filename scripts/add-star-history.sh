@@ -21,12 +21,10 @@ fi
 
 PROJECT_PATH="$(cd "$PROJECT_PATH" && pwd)"
 
-for readme in "$PROJECT_PATH/README.md" "$PROJECT_PATH/docs/README_en.md"; do
-  if [[ ! -f "$readme" ]]; then
-    echo "error: required README not found: $readme" >&2
-    exit 1
-  fi
-done
+if [[ ! -f "$PROJECT_PATH/README.md" ]]; then
+  echo "error: required README not found: $PROJECT_PATH/README.md" >&2
+  exit 1
+fi
 
 if ! command -v gh >/dev/null 2>&1; then
   echo "error: gh is required to verify the public repository" >&2
@@ -58,7 +56,7 @@ chart = f"""<!-- star-history:start -->
 </a>
 <!-- star-history:end -->"""
 
-for path in (project / "README.md", project / "docs" / "README_en.md"):
+for path in (project / "README.md",):
     text = path.read_text(encoding="utf-8")
     if start in text and end in text:
         pattern = re.compile(re.escape(start) + r".*?" + re.escape(end), re.DOTALL)

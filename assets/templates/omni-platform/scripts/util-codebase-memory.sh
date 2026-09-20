@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-PROJECT_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
+PROJECT_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 BIN="$PROJECT_ROOT/.local-tools/codebase-memory-mcp/bin/codebase-memory-mcp"
 
 export CBM_CACHE_DIR="$PROJECT_ROOT/.codebase-memory/cache"

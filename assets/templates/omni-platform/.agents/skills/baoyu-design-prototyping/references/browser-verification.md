@@ -5,7 +5,7 @@ Every prototype must be served over HTTP and verified in a real browser. Do not 
 ## Required Checks
 
 1. Start or reuse a local server rooted at the project directory.
-2. Open `docs/design/prototypes/<slug>/index.html` through localhost.
+2. Open `docs/product/design/prototypes/<slug>/index.html` through localhost.
 3. Check the browser console for runtime, resource, CSP, and accessibility-relevant errors.
 4. Exercise primary navigation, forms, overlays, validation, loading, error, success, disabled, and permission behavior that exists in scope.
 5. Inspect at least one desktop and one mobile viewport.
@@ -23,7 +23,7 @@ Create `prototype-manifest.json` with at least:
   "artifact": "prototype",
   "status": "draft",
   "scope": "",
-  "design_system": "docs/design/DESIGN.md",
+  "design_system": "docs/product/design/DESIGN.md",
   "entry": "index.html",
   "runtime": "self-contained",
   "viewports": {

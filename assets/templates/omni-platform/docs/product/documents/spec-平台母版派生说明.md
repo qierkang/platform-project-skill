@@ -31,7 +31,7 @@
 2. 替换项目名与三端目录名
 3. 改 README、AGENTS、CLAUDE
 4. 改 `.env.example` 与 `docker-compose.yml`
-5. 在 `docs/requirements/` 补真实需求
+5. 在 `docs/product/requirements/` 补真实需求
 6. 在 `assets/platform/architecture/` 补新的业务架构总图，并按子项目补 `assets/<子项目名>/...` 专属图片
 
 ## 5. 基础设施派生口径

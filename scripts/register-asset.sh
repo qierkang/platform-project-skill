@@ -3,7 +3,7 @@ set -euo pipefail
 
 # 用法:
 #   register-asset.sh <project-path> <image-relative-path> <prompt-file-relative>
-#     [--generated-by image_gen] [--image-type extra] [--locale zh-CN|en] [--scope front|mobile|server]
+#     [--generated-by image_gen] [--image-type extra] [--locale zh-CN] [--scope front|mobile|server]
 #
 # 示例:
 #   register-asset.sh <project> assets/platform/cognition/zh-CN/demo-platform-project-hero.png assets/prompts/project-cognition-image-prompt-zh-CN.md
@@ -44,7 +44,7 @@ while [[ $# -gt 0 ]]; do
 done
 
 if [[ -z "$PROJECT_PATH" || -z "$IMAGE_REL" ]]; then
-  echo "usage: register-asset.sh <project-path> <image-relative-path> <prompt-file-relative> [--generated-by name] [--image-type type] [--locale zh-CN|en] [--scope scope]" >&2
+  echo "usage: register-asset.sh <project-path> <image-relative-path> <prompt-file-relative> [--generated-by name] [--image-type type] [--locale zh-CN] [--scope scope]" >&2
   exit 2
 fi
 

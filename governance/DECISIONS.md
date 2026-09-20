@@ -36,7 +36,7 @@ project.
 Reason:
 
 - Conservative existing upgrades preserve README content and prefer append-only changes.
-- Public fork/productization work treats README, social preview, bilingual assets, and
+- Public fork/productization work treats the Chinese README, social preview, visual assets, and
   attribution as part of the product surface.
 - A separate route prevents agents from passing baseline checks while missing the
   open-source README mother-template contract.
@@ -151,7 +151,7 @@ Reason:
 
 ## DEC-0014: Baoyu Design Is An Isolated HTML Artifact Workflow
 
-The pinned Baoyu Design adaptation is used only for high-fidelity HTML prototypes, wireframes, interaction exploration, and design-system previews. It writes to `docs/design/prototypes/`, binds to the project's existing design contract, and hands approved behavior back to the normal production implementation workflow.
+The pinned Baoyu Design adaptation is used only for high-fidelity HTML prototypes, wireframes, interaction exploration, and design-system previews. It writes to `docs/product/design/prototypes/`, binds to the project's existing design contract, and hands approved behavior back to the normal production implementation workflow.
 
 Reason:
 
@@ -172,7 +172,27 @@ Reason:
 - Separating scene planning from rendering preserves specialized information architecture without adding provider hooks or copied Skill code.
 - Prompt, selection, and state evidence make visual direction reproducible and prevent previews from masquerading as formal assets.
 
-## DEC-0016: Generated Projects Use Project-local-only Skill Routing
+## DEC-0016: Generated Projects Default To Chinese-Only README Assets
+
+New and productized platform projects generate one Simplified Chinese README and five `zh-CN` cognition images. English README files, English prompts, and English image variants are not part of the default scaffold or validation contract.
+
+Reason:
+
+- A second locale doubles formal image rendering and visual-acceptance work without improving the user's current delivery path.
+- Chinese-only output keeps the style-preview and formal-asset gates while reducing generation time and maintenance drift.
+- Existing translated documents are preserved during non-invasive upgrades; the change controls new generation rather than deleting user content.
+
+## DEC-0017: Taste Is A Selective Visual-Direction Adaptation
+
+Generated projects keep one project-local `taste-visual-direction` Skill. It combines the stable v1 three-dial model with reviewed v2 brief inference, redesign-mode, anti-template, and pre-flight concepts. The project design contract, existing stack, verified content, deterministic UI Profiles, Baoyu prototype route, and native raster workflow remain authoritative.
+
+Reason:
+
+- The previous six-step adaptation established direction but did not provide an audit-first redesign mode or a concrete pre-flight.
+- The upstream experimental v2 also contains framework, dependency, English-copy, image-to-code, and stylistic defaults that are unsafe as platform-wide rules.
+- Selective adaptation captures the useful design reasoning without installing upstream code or allowing a broad design Skill to compete with product, motion, prototype, and image owners.
+
+## DEC-0018: Generated Projects Use Project-local-only Skill Routing
 
 New platform projects use manifest schema v3 to record `platform-project-skill` as the generator and restrict automatic Skill routing to repository-local Skills. Automatic global fallback is disabled; a global Skill remains available only when the current user explicitly names it.
 

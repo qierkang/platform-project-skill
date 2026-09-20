@@ -1,3 +1,0 @@
-# English Architecture Image Prompt
-
-Generate a landscape technical architecture diagram only after `assets/style-direction.md` passes validation. Use Infographic information planning and choose a truthful structural-breakdown, hub-spoke, isometric-map, or other fitting layout. Use English for every title, node, and annotation. Inherit palette, materials, line treatment, composition, typography, mood, and text level from `style-direction.md`; never fall back to dark neon or a fixed white/blue/green/orange scheme. Derive every boundary and arrow from verified project facts and do not invent modules, metrics, or deployment relationships. Render the final bitmap with Codex-native `imagegen`.

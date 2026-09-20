@@ -8,7 +8,7 @@
 |---|---|
 | [workflow-new-project.md](workflow-new-project.md) | 新项目 / 空目标目录 |
 | [workflow-existing-project.md](workflow-existing-project.md) | 已有代码的项目 |
-| [workflow-open-source-fork.md](workflow-open-source-fork.md) | 下载/克隆/复制公开仓库到新项目名，并要求产品化、换品牌、升级 UI、开源 README 或双语资产 |
+| [workflow-open-source-fork.md](workflow-open-source-fork.md) | 下载/克隆/复制公开仓库到新项目名，并要求产品化、换品牌、升级 UI 或中文开源 README |
 | [workflow-hybrid.md](workflow-hybrid.md) | 已有项目想从 omni-platform 母版重塑（基座派生） |
 
 ## State & Reporting (HARD RULE)
@@ -37,6 +37,7 @@
 | [ui-experience-profiles.md](ui-experience-profiles.md) | UI Profile 路由、外部 Skill 安全适配、数据体验与前端验收门禁 |
 | [name-replacement-rules.md](name-replacement-rules.md) | 派生新项目时做名称替换 |
 | [upgrade-report-template.md](upgrade-report-template.md) | 写老项目升级报告 |
+| [spec-kit-rules.md](spec-kit-rules.md) | 项目原则、自然语言路由、Spec Kit bootstrap 与阶段边界 |
 
 ## Loading discipline
 
