@@ -43,6 +43,15 @@ if [[ ! -d "$TEMPLATE_DIR" ]]; then
   exit 1
 fi
 
+if [[ -L "$TARGET_PARENT/$PROJECT_SLUG" ]]; then
+  echo "error: target must not be a symlink" >&2
+  exit 1
+fi
+if find "$TEMPLATE_DIR" -type d \( -name node_modules -o -name dist -o -name tmp -o -name .git -o -name screenshots \) -prune -o -type l -print -quit | grep -q .; then
+  echo "error: template contains a symlink; review before deriving" >&2
+  exit 1
+fi
+
 mkdir -p "$TARGET_PARENT"
 TARGET_DIR="$(cd "$TARGET_PARENT" && pwd)/$PROJECT_SLUG"
 
@@ -64,7 +73,9 @@ rsync -a --delete \
   "$TEMPLATE_DIR/" "$TARGET_DIR/"
 
 # 把 Spec Kit bootstrap 保留在派生项目内，避免自然语言路由依赖当前电脑的 skill 源码路径。
-cp "$SKILL_ROOT/scripts/ensure-spec-kit.sh" "$TARGET_DIR/scripts/ensure-spec-kit.sh"
+for helper in ensure-spec-kit.sh spec_kit_bootstrap.py project_safety.py; do
+  cp "$SKILL_ROOT/scripts/$helper" "$TARGET_DIR/scripts/$helper"
+done
 chmod +x "$TARGET_DIR/scripts/ensure-spec-kit.sh"
 
 SKILL_VERSION="$(awk '$1 == "version:" {gsub(/"/, "", $2); print $2; exit}' "$SKILL_ROOT/SKILL.md")"
@@ -114,35 +125,37 @@ fi
 [[ -d "$TARGET_DIR/assets/omni-platform-mobile" ]] && mv "$TARGET_DIR/assets/omni-platform-mobile" "$TARGET_DIR/assets/$mobile_slug"
 [[ -d "$TARGET_DIR/assets/omni-platform-server" ]] && mv "$TARGET_DIR/assets/omni-platform-server" "$TARGET_DIR/assets/$server_slug"
 
-# 3) 文本替换 (perl, 二进制和锁文件跳过)
-#    顺序很关键: 长的先替换，避免 omni-platform 提前吃掉 omni-platform-front
-escape() { printf '%s' "$1" | sed 's/[\/&]/\\&/g; s/[$@]/\\&/g'; }
-
-safe_front="$(escape "$front_slug")"
-safe_mobile="$(escape "$mobile_slug")"
-safe_server="$(escape "$server_slug")"
-safe_slug="$(escape "$PROJECT_SLUG")"
-safe_slug_underscore="$(escape "$SLUG_UNDERSCORE")"
-safe_base="$(escape "$BASE_SLUG")"
-safe_display="$(escape "$DISPLAY_NAME")"
-safe_chinese="$(escape "$CHINESE_NAME")"
-
-while IFS= read -r file; do
-  case "$file" in
-    *.png|*.jpg|*.jpeg|*.webp|*.gif|*.pdf|*.zip|*.ico|*.woff|*.woff2|*.ttf|*.otf|*.mp4|*.mp3) continue ;;
-    */pnpm-lock.yaml|*/yarn.lock|*/package-lock.json|*.lock) continue ;;
-    */node_modules/*|*/dist/*|*/.git/*) continue ;;
-  esac
-  perl -0pi -e "
-    s/omni-platform-front/$safe_front/g;
-    s/omni-platform-mobile/$safe_mobile/g;
-    s/omni-platform-server/$safe_server/g;
-    s/omni_platform/$safe_slug_underscore/g;
-    s/omni-platform/$safe_slug/g;
-    s/通用平台项目初始化模板/$safe_chinese/g;
-    s/Omni Platform/$safe_display/g;
-  " "$file"
-done < <(find "$TARGET_DIR" -type f)
+# 3) 字面量替换：不把用户输入拼进 Perl 或 Shell 表达式。
+python3 - "$TARGET_DIR" "$front_slug" "$mobile_slug" "$server_slug" "$SLUG_UNDERSCORE" "$PROJECT_SLUG" "$CHINESE_NAME" "$DISPLAY_NAME" <<'PY_RENAME'
+import json, sys
+from pathlib import Path
+root = Path(sys.argv[1])
+replacements = list(zip(("omni-platform-front", "omni-platform-mobile", "omni-platform-server", "omni_platform", "omni-platform", "通用平台项目初始化模板", "Omni Platform"), sys.argv[2:]))
+def replace(text):
+    for source, target in replacements:
+        text = text.replace(source, target)
+    return text
+def structured(value):
+    if isinstance(value, str):
+        return replace(value)
+    if isinstance(value, list):
+        return [structured(item) for item in value]
+    if isinstance(value, dict):
+        return {replace(key): structured(item) for key, item in value.items()}
+    return value
+for file in root.rglob('*'):
+    if not file.is_file() or file.suffix in ('.png','.jpg','.jpeg','.webp','.gif','.pdf','.zip','.ico','.woff','.woff2','.ttf','.otf','.mp4','.mp3','.lock') or file.name in ('pnpm-lock.yaml','yarn.lock','package-lock.json'):
+        continue
+    try:
+        old = file.read_text(encoding='utf-8')
+    except UnicodeDecodeError:
+        continue
+    new = replace(old)
+    if new != old:
+        if file.suffix == '.json':
+            new = json.dumps(structured(json.loads(old)), ensure_ascii=False, indent=2) + '\n'
+        file.write_text(new, encoding='utf-8')
+PY_RENAME
 
 # 4) 更新 VERSION.md 元数据
 if [[ -f "$TARGET_DIR/VERSION.md" ]]; then
@@ -211,18 +224,21 @@ EOF
 
 # 9) 注入项目专属的 asset-manifest.json (替换 __PROJECT_*__ 占位符)
 MANIFEST="$TARGET_DIR/assets/asset-manifest.json"
-if [[ -f "$MANIFEST" ]]; then
-  perl -0pi -e "
-    s/__PROJECT_SLUG__/$safe_slug/g;
-    s/__PROJECT_FRONT__/$safe_front/g;
-    s/__PROJECT_MOBILE__/$safe_mobile/g;
-    s/__PROJECT_SERVER__/$safe_server/g;
-  " "$MANIFEST"
-fi
 STYLE_PREVIEW_MANIFEST="$TARGET_DIR/assets/style-previews/manifest.json"
-if [[ -f "$STYLE_PREVIEW_MANIFEST" ]]; then
-  perl -0pi -e "s/__PROJECT_SLUG__/$safe_slug/g" "$STYLE_PREVIEW_MANIFEST"
-fi
+python3 - "$MANIFEST" "$STYLE_PREVIEW_MANIFEST" "$PROJECT_SLUG" "$front_slug" "$mobile_slug" "$server_slug" <<'PY_MANIFEST'
+import json, sys
+from pathlib import Path
+pairs = list(zip(('__PROJECT_SLUG__','__PROJECT_FRONT__','__PROJECT_MOBILE__','__PROJECT_SERVER__'), sys.argv[3:]))
+for name in sys.argv[1:3]:
+    file = Path(name)
+    if not file.is_file():
+        continue
+    data = file.read_text()
+    for source, target in pairs:
+        data = data.replace(source, target)
+    json.loads(data)
+    file.write_text(data)
+PY_MANIFEST
 
 # 10) 创建可机读的图片人工验收记录（初始均为 pending）
 python3 - "$MANIFEST" "$TARGET_DIR/assets/visual-acceptance.json" <<'PY'
@@ -264,7 +280,18 @@ output_path.write_text(json.dumps({
 }, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 PY
 
-# 11) 输出结果（明确 STATE）
+# 11) 保存已安装的托管文件指纹；将来的升级只能替换已知未改动文件。
+python3 - "$TARGET_DIR" "$SKILL_VERSION" <<'PY_MANAGED'
+from pathlib import Path
+import hashlib, json, sys
+root = Path(sys.argv[1])
+files = [p for p in (root / '.agents').rglob('*') if p.is_file() and p.name not in ('manifest.json', 'platform-managed.json')]
+files += [root / 'scripts' / name for name in ('ensure-spec-kit.sh', 'spec_kit_bootstrap.py', 'project_safety.py', 'util-verify-agent-skills.sh', 'util-select-agent-profiles.sh', 'util-verify-task-scope.py', 'util-verify-frontend-experience.sh')]
+registry = {p.relative_to(root).as_posix(): hashlib.sha256(p.read_bytes()).hexdigest() for p in files}
+(root / '.agents/platform-managed.json').write_text(json.dumps({'schema_version': 1, 'version': sys.argv[2], 'files': registry}, ensure_ascii=False, sort_keys=True, indent=2) + '\n')
+PY_MANAGED
+
+# 12) 输出结果（明确 STATE）
 cat <<EOF
 STATE=scaffold_done
 CREATED=$TARGET_DIR
@@ -288,14 +315,14 @@ WARN scaffold 完成 ≠ 初始化完成。还差 6 步:
   2) 为同一项目概览生成5张 16:9 normal/1K 风格预览与提示词，展示后等待用户选择
   3) 一次性确认视觉选项并生成 assets/style-direction.md，达到 style_direction_done
   4) 对 .asset-todo.json.required 的5张简体中文认知图运行 Codex 原生 imagegen；落盘后用 register-asset.sh 登记
-  5) 按 docs/testing/checklist-图片人工验收.md 逐张正式图验收并用 record-visual-acceptance.py 留证
+  5) 按 docs/测试与验收/checklist-图片人工验收.md 逐张正式图验收并用 record-visual-acceptance.py 留证
   6) 跑 Skill 的 validate-platform-project.sh，统一完成 Agent、风格、资产、体验、结构、README 与双 Compose 校验
 
 NEXT_AGENT_VERIFY=bash "$TARGET_DIR/scripts/util-verify-agent-skills.sh" --baseline && bash "$TARGET_DIR/scripts/util-verify-agent-skills.sh" --profiles
 NEXT_UI_PROFILE=bash "$TARGET_DIR/scripts/util-select-agent-profiles.sh" --surface data --stack react --motion micro --phase plan
 NEXT_FRONTEND_EXPERIENCE=bash "$TARGET_DIR/scripts/util-verify-frontend-experience.sh" --contract
 NEXT_CODEBASE_MEMORY=after explicit approval, install a verified binary under "$TARGET_DIR/.local-tools/codebase-memory-mcp/bin/" and run scripts/util-codebase-memory.sh doctor
-NEXT_SPEC_KIT=for complex projects, run bash "$SKILL_ROOT/scripts/ensure-spec-kit.sh" "$TARGET_DIR"; simple projects may defer until the user requests project principles
+NEXT_SPEC_KIT=for complex projects, initialize project Git if needed, then run bash "$TARGET_DIR/scripts/ensure-spec-kit.sh" "$TARGET_DIR" to review a plan; apply explicitly with --apply --expect-plan
 NEXT_STYLE_PREVIEW=write assets/style-previews/project-overview-brief.md → generate five saved-prompt previews → python3 "$SKILL_ROOT/scripts/record-style-preview.py" ... → verify-style-previews.py → show and wait
 NEXT_STYLE_DIRECTION=after user selection, create assets/style-direction.md → python3 "$SKILL_ROOT/scripts/verify-style-direction.py" "$TARGET_DIR"
 NEXT_GENERATE=after style_direction_done, for each assets/.asset-todo.json.required item: Codex native imagegen → bash "$SKILL_ROOT/scripts/register-asset.sh" "$TARGET_DIR" <image-path> <saved-prompt-path>

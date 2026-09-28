@@ -1,6 +1,6 @@
 ---
 name: gsap-motion
-description: Implement purposeful GSAP motion in React web interfaces. Use only for rich sequencing, coordinated state transitions, or data animation that exceeds simple CSS micro-interactions and when the selected motion Profile is motion-gsap or motion-gsap-advanced.
+description: Implement purposeful GSAP motion using the existing web stack. Use only for rich sequencing, coordinated state transitions, or data animation beyond CSS micro-interactions when the selected Profile is motion-gsap or motion-gsap-advanced. React lifecycle rules apply only to React.
 ---
 
 # GSAP Motion

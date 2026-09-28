@@ -22,4 +22,4 @@ These rules apply to `omni-platform-mobile/`, the React + Vite mobile web interf
 - Run this package's build after source changes and use browser evidence for interaction or layout work.
 - Select the mobile surface and artifact through ../scripts/util-select-agent-profiles.sh; do not inherit the Ant Design enterprise Profile. HTML prototypes stay isolated from production mobile code.
 - Use CSS for micro-interactions; GSAP remains opt-in and must preserve touch, scrolling, reduced motion, and cleanup.
-- After real UI work, complete ../docs/testing/frontend-experience.json and run ../scripts/util-verify-frontend-experience.sh.
+- After real UI work, complete ../docs/测试与验收/frontend-experience.json and run ../scripts/util-verify-frontend-experience.sh.

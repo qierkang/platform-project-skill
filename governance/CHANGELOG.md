@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- 新项目 docs 改为中文优先的七类结构；老项目仅在显式 `--with-platform-docs` 时补齐，并保留已有目录与旧 `docs/ai-upgrade` 兼容路径。
 - 派生项目默认改为中文单语：只保留中文根 README 与5张 `zh-CN` 必需认知图，不再生成英文 README、英文图片、英文提示词和英文验收门禁。
 - Taste 项目级适配增加 Design Read、三档改版模式、三个视觉调节值、反模板化检查和 pre-flight；不引入上游安装器、依赖默认值、强制 image-to-code 或正式图片所有权。
 
@@ -157,3 +158,11 @@
   - accepted `.claude/CLAUDE.md` as a valid Claude handoff file
   - upgraded existing-project script to create `assets/README.md`
   - upgraded existing-project report with project type, detected stack, and scanned scope
+
+## 2026-09-28 — 0.9.0 本地升级安全与能力去重
+
+- 采用先计划、显式应用、逐文件指纹与恢复回执，源验证前置；不将旧项目建议性基线通过当升级完成。
+- 完整 Skills 迁移改为显式选项，未知定制阻断；普通文档升级不虚增能力版本。
+- 防漂移范围门禁复用现有 karpathy-guidelines/project-verification，不新增重叠 Skill。
+- 按用户最新取舍不内置 Alembic、不新增数据库 Skill、不自动连库；迁移协作规范归既有后端/验收能力。
+- 新行为、验证和限制见 references/upgrade-safety.md 与 docs/测试与验收/，当前未发布。

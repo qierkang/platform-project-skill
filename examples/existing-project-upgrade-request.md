@@ -29,7 +29,11 @@
 1. `scripts/inspect-project.sh <path>`
 2. `scripts/upgrade-existing-project.sh <path> --dry-run`
 3. 按非侵入边界执行确认后的升级
-4. 输出 `docs/ai-upgrade/report-老项目AI能力升级.md`
+4. 输出 `docs/方案与交接/AI治理记录/report-老项目AI能力升级.md`；已有旧路径时保留兼容，不自动迁移
 5. `scripts/check-project-baseline.sh --existing <path>`
 
 如果目标是复制公开仓库后重命名、产品化或公开发布，应改走 `open-source-fork`，不要使用普通 `existing` 路由。
+
+## 0.9.0 执行边界
+
+升级、Spec Kit 与母版同步默认只计划。审核后使用相同选项加 `--apply --expect-plan <PLAN_ID>`；完整项目 Skills 迁移另加 `--with-agent-skills`。操作与恢复契约见 `references/upgrade-safety.md`。

@@ -4,7 +4,7 @@ Use this workflow only after `ui-experience-orchestrator` selects `ui-visual-pre
 
 ## 1. Read Project Facts
 
-Read the user brief, `AGENTS.md`, `docs/product/design/DESIGN.md`, existing tokens and components, real page content, reference images or URLs, audience, accessibility needs, and regulated or trust-sensitive constraints. Existing evidence outranks aesthetic preference.
+Read the user brief, `AGENTS.md`, `docs/架构与设计/DESIGN.md`, existing tokens and components, real page content, reference images or URLs, audience, accessibility needs, and regulated or trust-sensitive constraints. Existing evidence outranks aesthetic preference.
 
 Before choosing a style, write one short Design Read:
 
@@ -41,7 +41,7 @@ Derive values from the audience and task instead of using a universal preset. Tr
 
 Reuse the project's framework, component system, tokens, fonts, and dependencies. When an official design system already exists, extend it rather than approximating or mixing another system into the tree. A new package is a separate dependency decision and must not be installed by this Skill.
 
-Update `docs/product/design/DESIGN.md` with:
+Update `docs/架构与设计/DESIGN.md` with:
 
 - Design Read, change mode, verified facts, and preserved elements;
 - the three dials and their reasons;
@@ -68,7 +68,7 @@ Do not invent "realistic" data to make a screen feel complete. Use verified cont
 
 ## 6. Keep Artifact Boundaries Clear
 
-- HTML concepts and variant selection belong to `baoyu-design-prototyping` under `docs/product/design/prototypes/`.
+- HTML concepts and variant selection belong to `baoyu-design-prototyping` under `docs/架构与设计/原型/`.
 - Production code belongs to the selected frontend implementation Profile.
 - Rich or advanced motion belongs to the matching GSAP Profile only when selected.
 - Formal images follow the project image-orchestration and Codex-native `imagegen` gates.

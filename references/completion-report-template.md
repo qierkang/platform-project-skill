@@ -47,7 +47,7 @@
 - 子项目按需图：<未生成 / 列出已登记 extra> ✅
 
 ### 5. 图片人工验收 (STATE=visual_acceptance_done)
-- 验收清单：`docs/testing/checklist-图片人工验收.md`
+- 验收清单：`docs/测试与验收/checklist-图片人工验收.md`
 - 验收记录：`assets/visual-acceptance.json`
 - 已验收：required 5/5；extra <n>/<n>
 - reviewer：<姓名或角色>

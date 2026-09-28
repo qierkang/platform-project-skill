@@ -92,7 +92,7 @@ none/micro 动效默认使用 CSS；rich/advanced 才使用 GSAP。Ant Design �
 | Taste Skill | [github.com/Leonxlnx/taste-skill](https://github.com/Leonxlnx/taste-skill) | 高级视觉方向与反模板化 |
 | UI UX Pro Max | [github.com/nextlevelbuilder/ui-ux-pro-max-skill](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) | Token、组件状态和设计系统 |
 | Impeccable | [github.com/pbakaus/impeccable](https://github.com/pbakaus/impeccable) | 页面实现后的安全精修 |
-| Handoff | [github.com/mattpocock/skills/tree/main/skills/productivity/handoff](https://github.com/mattpocock/skills/tree/main/skills/productivity/handoff) | docs/delivery/handoffs 下的阶段交接 |
+| Handoff | [github.com/mattpocock/skills/tree/main/skills/productivity/handoff](https://github.com/mattpocock/skills/tree/main/skills/productivity/handoff) | docs/方案与交接/交接记录 下的阶段交接 |
 | Baoyu Design | [github.com/JimLiu/baoyu-design](https://github.com/JimLiu/baoyu-design) | 隔离的高保真 HTML 原型、线框和设计系统预览 |
 
 这些能力是经过审查的项目级安全适配，不会自动运行上游安装器、Hook、全局 MCP 或修改用户配置。来源 commit、许可证、本地 SHA256 和第三方声明分别记录在 .agents/vendor-skills.lock.json 与 .agents/VENDOR-NOTICES.md。
@@ -107,7 +107,7 @@ none/micro 动效默认使用 CSS；rich/advanced 才使用 GSAP。Ant Design �
 
     bash scripts/util-select-agent-profiles.sh --surface data --stack react --motion micro --phase plan --artifact prototype
 
-实际 UI 完成后必须填写 docs/testing/frontend-experience.json，并运行：
+实际 UI 完成后必须填写 docs/测试与验收/frontend-experience.json，并运行：
 
     pnpm verify:frontend-experience
 
@@ -161,8 +161,8 @@ none/micro 动效默认使用 CSS；rich/advanced 才使用 GSAP。Ant Design �
 ### 文档与资产模块
 
 - `assets/` 统一存放平台总图和 front / mobile / server 各自的视觉资产
-- `docs/` 只保留五个易找的分组：`ai-upgrade/`、`product/`、`engineering/`、`delivery/`、`testing/`
-- `scripts/` 统一存放项目脚本，不再把脚本混在 `docs/` 下面
+- `docs/` 使用中文标准分类：`正式需求文档/`、`架构与设计/`、`部署与运维/`、`测试与验收/`、`方案与交接/`、`历史归档/`、`维护脚本/`
+- `scripts/` 统一存放项目构建与运行脚本；`docs/维护脚本/` 只承接文档维护工具及说明
 - `START-HERE.md` 和 `README.md` 作为首次接手入口
 
 ## 🛠️ 技术栈
@@ -346,27 +346,27 @@ cd omni-platform-mobile && pnpm dev
 | 平台端口与地址 | `.env` | 根级统一端口与服务地址 |
 | workspace 编排 | `pnpm-workspace.yaml` | 根级统一三端依赖安装入口 |
 | Docker 编排 | `docker-compose.yml` | 整个平台部署入口 |
-| 架构说明 | `docs/engineering/architecture/spec-平台初始化架构说明.md` | 平台分层与边界说明 |
-| 部署说明 | `docs/delivery/deployment/spec-docker部署说明.md` | Docker 运行方式和挂载说明 |
+| 架构说明 | `docs/架构与设计/架构/spec-平台初始化架构说明.md` | 平台分层与边界说明 |
+| 部署说明 | `docs/部署与运维/spec-docker部署说明.md` | Docker 运行方式和挂载说明 |
 
 ### 常见改动位置
 
 - 改管理后台优先看 `omni-platform-front/`
 - 改移动端优先看 `omni-platform-mobile/`
 - 改接口优先看 `omni-platform-server/`
-- 改部署优先看 `docker-compose.yml` 和 `docs/delivery/deployment/`
+- 改部署优先看 `docker-compose.yml` 和 `docs/部署与运维/`
 - 改项目规则优先看 `README.md`、`AGENTS.md`、`CLAUDE.md`
 - 任务匹配时再读取 `.agents/skills/<name>/SKILL.md`，不要默认通读全部 Skill
 - 修改项目 Skill 后运行 `pnpm verify:agents`；检查初始化必需集合时运行 `pnpm verify:agents:baseline`
 - UI 开发前运行 scripts/util-select-agent-profiles.sh，显式提供 surface、stack、motion、phase、artifact。
-- 初始化运行 pnpm verify:frontend-experience:contract；真实页面完成后填写 docs/testing/frontend-experience.json 并运行 pnpm verify:frontend-experience。
+- 初始化运行 pnpm verify:frontend-experience:contract；真实页面完成后填写 docs/测试与验收/frontend-experience.json 并运行 pnpm verify:frontend-experience。
 
 ### 二开建议
 
 - 优先保留根级 `assets/`、`docs/`、Docker 编排和接手文件结构
 - 新项目业务名称替换时，同步替换 `*-front / *-mobile / *-server`
 - 若未来切到 Java / UniApp 等技术栈，保留目录命名和部署边界，不必强行保留当前实现语言
-- 完整派生步骤可直接参考 `docs/product/documents/spec-平台母版派生说明.md`
+- 完整派生步骤可直接参考 `docs/方案与交接/方案文档/spec-平台母版派生说明.md`
 
 ### 环境边界
 

@@ -25,7 +25,7 @@
         "no automatic package installation"
       ],
       "local_checksums": {
-        "ant-design-experience": "sha256:f7e8fc0690bb4b9f7d10ce6e85111f84ed1decb102066c5c2a11d1ab6431d8b8"
+        "ant-design-experience": "sha256:270c2efa047be0c2b3904396bbdd6acb3a1680a3b5271e510abeed56b22adaa4"
       }
     },
     {
@@ -50,10 +50,11 @@
         "two-level motion profile",
         "reduced-motion required",
         "no scroll hijacking",
-        "lifecycle cleanup required"
+        "lifecycle cleanup required",
+        "existing framework is authoritative; React lifecycle guidance is conditional"
       ],
       "local_checksums": {
-        "gsap-motion": "sha256:6e68296b5eb7e394939e2adbfaf83074fb0fb569575f773b0af282f45b89e2d2",
+        "gsap-motion": "sha256:21a0efd678f8fcecf23e2475903af932f38defe226e30abda29adf4cfd0ad9e2",
         "gsap-motion-advanced": "sha256:c645b7c891bb9c2e6ec1b99bfca49edb1e68ede254120d4aac94ada2ef62dafe"
       }
     },
@@ -78,10 +79,10 @@
         "no upstream installer, dependency defaults, mandatory image-to-code flow, or raster ownership"
       ],
       "local_checksums": {
-        "taste-visual-direction": "sha256:125c5392f2d29dcc23c00bbd24b482a9d46cb79fb5bf7fbc515e6910f04824c3"
+        "taste-visual-direction": "sha256:f95b27424ff472a7b839df89aa41aaf50b6548977d338e838d376b5c58d2e323"
       },
       "local_reference_checksums": {
-        "taste-visual-direction/references/visual-direction-workflow.md": "sha256:2c526ebf8cfffbe06eb602293cbb087519550c26d961cace96e6ad9c830db182"
+        "taste-visual-direction/references/visual-direction-workflow.md": "sha256:0ea2121c4a6b0fa87d5a19d81cd5bcfcadb869802e80d20b425b4c5448d6d713"
       }
     },
     {
@@ -103,7 +104,7 @@
         "project-local references"
       ],
       "local_checksums": {
-        "ui-ux-pro-max-design-system": "sha256:94214f1372202c0a9cb6a2d9df284114b39a2d4e6ae8b766307678b261dde505"
+        "ui-ux-pro-max-design-system": "sha256:ef7d6b13d045f8f98f77bbb14d0ae3a388e2bdada6f8943f3e4a64d2f666173a"
       }
     },
     {
@@ -149,7 +150,7 @@
       ],
       "adaptations": [
         "prototype and design-system HTML scope only",
-        "project-local docs/product/design/prototypes output",
+        "project-local docs/架构与设计/原型 output",
         "production source and dependency changes excluded",
         "raster asset substitution prohibited",
         "external AI providers and publishing integrations removed",
@@ -157,7 +158,7 @@
         "no installer or automatic update"
       ],
       "local_checksums": {
-        "baoyu-design-prototyping": "sha256:5bb5a03b3722aad3d5ea28418b610c1596c45d3e6564b57b51e9dff58837e05c"
+        "baoyu-design-prototyping": "sha256:c74215564fa1a1cfb86bce9000a933ba7b2fbf4ba2caa5a7df1a96619e8972c1"
       }
     },
     {
@@ -173,12 +174,12 @@
         "skills/productivity/handoff/SKILL.md"
       ],
       "adaptations": [
-        "project-local docs/delivery/handoffs output",
+        "project-local docs/方案与交接/交接记录 output",
         "no system mktemp",
         "no raw transcript or secrets"
       ],
       "local_checksums": {
-        "handoff-project-safe": "sha256:72f8ea6e3dab7939978d43f621f0c5bb8e5bf85d315544bfb68a4eb7bba7e71a"
+        "handoff-project-safe": "sha256:0cf9fced163b1a005c613d78db1268bc0a10f7470e1d3c6a883d9973d7acfdd3"
       }
     }
   ]

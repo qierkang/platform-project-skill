@@ -7,7 +7,7 @@ description: Define or refine a project design system for web and mobile interfa
 
 Use this adaptation for design-system decisions, not as a second competing art director.
 
-Update docs/product/design/DESIGN.md and the owning UI specification with semantic color, typography, spacing, radius, elevation, motion, grid, breakpoints, density, component states, accessibility, reduced motion, and data-display rules.
+Update docs/架构与设计/DESIGN.md and the owning UI specification with semantic color, typography, spacing, radius, elevation, motion, grid, breakpoints, density, component states, accessibility, reduced motion, and data-display rules.
 
 1. Reuse an existing system before creating tokens.
 2. Trace each rule to a recurring product need.

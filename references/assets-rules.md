@@ -74,6 +74,6 @@ After generating images:
 
 ## Human Visual Acceptance (HARD RULE)
 
-After final README references are in place, review every required image and every generated optional image against `docs/testing/checklist-图片人工验收.md`. Record each result with `scripts/record-visual-acceptance.py`; the record binds reviewer, time, seven checks, and the current image sha256. `scripts/verify-visual-acceptance.py` must output `STATE=visual_acceptance_done` before total validation can pass.
+After final README references are in place, review every required image and every generated optional image against `docs/测试与验收/checklist-图片人工验收.md`. Record each result with `scripts/record-visual-acceptance.py`; the record binds reviewer, time, seven checks, and the current image sha256. `scripts/verify-visual-acceptance.py` must output `STATE=visual_acceptance_done` before total validation can pass.
 
 Changing an accepted image invalidates its hash-bound evidence and requires a new review. CI fixtures may use reviewer `ci-fixture` only when `PLATFORM_ALLOW_TEST_ASSET_FIXTURES=1`; that evidence is never valid for a real project delivery.

@@ -48,21 +48,22 @@ assets/
     └── api/
 
 docs/
-├── ai-upgrade/
-├── product/
-│   ├── requirements/
-│   ├── design/
-│   └── documents/
-├── engineering/
-│   ├── architecture/
-│   ├── api/
-│   └── config/
-├── delivery/
-│   ├── deployment/
-│   ├── release/
-│   └── handoffs/
-├── testing/
-│   └── control/
+├── 正式需求文档/
+├── 架构与设计/
+│   ├── 架构/
+│   ├── 接口/
+│   ├── 配置/
+│   └── 原型/
+├── 部署与运维/
+│   └── 发布记录/
+├── 测试与验收/
+│   └── 控制/
+├── 方案与交接/
+│   ├── 方案文档/
+│   ├── 交接记录/
+│   └── AI治理记录/
+├── 历史归档/
+└── 维护脚本/
 ```
 
 ## Docker 约定
@@ -76,10 +77,11 @@ docs/
 
 ## 开发规则
 
-1. 平台级配置优先收口到根目录 `.env`、`docker-compose.yml` 和 `docs/delivery/deployment/`
+1. 平台级配置优先收口到根目录 `.env`、`docker-compose.yml` 和 `docs/部署与运维/`
 2. 业务与工程入口先在 README 和 START-HERE 中解释清楚，再扩代码
 3. 架构图、流程图优先生成到 `assets/`，不要散落在 `docs/`
 4. 任何新截图、临时文件、验证文件只能放当前项目的 `screenshots/` 和 `tmp/`
+5. 新文档优先进入中文标准分类；不得重新创建 `product/engineering/delivery/testing` 平行目录
 
 ## AI 省 Token 接手规则
 
@@ -112,17 +114,17 @@ docs/
 - `.agents/skills/manifest.json` 的 `skill_routing` 是作用域真值：自动任务路由只使用项目清单声明的 Skill，不得回退到 `~/.agents/skills/` 或其他电脑上的全局 ECC Skill。
 - 项目 Skill 缺失属于初始化完整性错误，必须报告并修复项目，不能用同名或近似的全局 Skill 静默补齐。
 - 只有用户显式点名某个全局 Skill 时，才允许按 manifest 的 `allow_explicit_global` 使用，并必须在回复中标注其全局来源。
-- 复杂项目治理默认走 Spec Kit：先阅读 `docs/ai-upgrade/spec-kit-rules.md`。
+- 复杂项目治理默认走 Spec Kit：先阅读 `docs/方案与交接/AI治理记录/spec-kit-rules.md`。
 - 更短触发词：`项目治理` 只做 constitution，`需求规划` 做 specify/plan/tasks，`规范实现` 做 implement/converge。
 - “梳理项目原则 / 定项目方向 / 建立项目宪章”只执行 constitution，不修改业务代码；“按项目规范规划”停在 specify/plan/tasks；只有“按项目规范实现”才进入 implement/converge。
-- 首次启用 Spec Kit 时运行 `scripts/ensure-spec-kit.sh <project-path>`；已有 `.specify/`、spec、plan、tasks、constitution 必须保留。
+- 首次启用 Spec Kit 时先运行 `scripts/ensure-spec-kit.sh <project-path>` 审计划，再以 `--apply --expect-plan <PLAN_ID>` 应用；已有 `.specify/`、spec、plan、tasks、constitution 必须保留。
 - `SKILL.md` 只保留触发条件和执行骨架，详细清单放在 Skill 自己的 `references/`。
 - 修改任意项目 Skill 后运行 `pnpm verify:agents`；验证初始化必需集合时运行 `pnpm verify:agents:baseline`。
 - UI 工作开始前必须确定 surface、stack、motion、phase、artifact，并运行 scripts/util-select-agent-profiles.sh；prototype/wireframe/design-system 只选 ui-prototype-html，implementation 才进入生产 UI Profile。
 - Ant Design 只用于 React 管理端或数据产品；移动端和既有其他组件体系不得被强制替换。
 - rich/advanced 动效才启用 GSAP；none/micro 优先 CSS。ui-polish 只在真实页面运行后启用。
-- `ui-visual-premium` 或 `ui-mobile-premium` 加载 Taste 时，已有项目默认 `Redesign - Preserve`；不得静默改路由、导航、表单字段、埋点、品牌或法律文案，正式实现前先更新 `docs/product/design/DESIGN.md`。
-- 实际 UI 交付必须填写 docs/testing/frontend-experience.json 并通过 pnpm verify:frontend-experience；初始化只验证 --contract。
+- `ui-visual-premium` 或 `ui-mobile-premium` 加载 Taste 时，已有项目默认 `Redesign - Preserve`；不得静默改路由、导航、表单字段、埋点、品牌或法律文案，正式实现前先更新 `docs/架构与设计/DESIGN.md`。
+- 实际 UI 交付必须填写 docs/测试与验收/frontend-experience.json 并通过 pnpm verify:frontend-experience；初始化只验证 --contract。
 
 ## Assets 规则
 
@@ -158,4 +160,10 @@ docs/
 9. 按需图生成后必须登记到 `asset-manifest.json.extra`，并由对应子项目 README 直接引用
 10. 所有最终图片必须通过 Codex 原生 `imagegen` 生成，不得用 Mermaid、SVG、HTML 截图或本地脚本伪装
 11. 新增图片后，必须同步更新 `assets/README.md` 和实际使用该图的 README 引用路径
-12. required 和所有已生成 optional 图片必须按 `docs/testing/checklist-图片人工验收.md` 留证，`visual_acceptance_done` 前不得报告初始化完成
+12. required 和所有已生成 optional 图片必须按 `docs/测试与验收/checklist-图片人工验收.md` 留证，`visual_acceptance_done` 前不得报告初始化完成
+
+## 任务范围与数据变更
+
+多文件实现前按 `karpathy-guidelines` 建任务范围快照，收尾运行 `scripts/util-verify-task-scope.py check`。越界不得自行扩大白名单。
+
+数据库变更沿用现有唯一迁移体系；先读后端 Skill 的 `references/database-migrations.md`。本项目骨架不安装 Alembic、不自动连接或同步数据库。

@@ -142,7 +142,7 @@
 - 当前工程负责管理端展示和交互，不承载服务端逻辑。
 - 页面能力通过 API 与 `omni-platform-server` 解耦连接。
 - 后续建议把布局、页面、组件、请求层继续分目录收口。
-- 视觉规则默认对齐 [DESIGN.md](../docs/product/design/DESIGN.md)。
+- 视觉规则默认对齐 [DESIGN.md](../docs/架构与设计/DESIGN.md)。
 
 ## 📁 目录结构
 

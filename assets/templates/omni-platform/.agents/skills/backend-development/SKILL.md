@@ -1,17 +1,18 @@
 ---
 name: backend-development
-description: Build or refactor the TypeScript Fastify server package. Use for routes, schemas, validation, errors, environment configuration, service boundaries, health checks, and persistence integration. Do not use for reviews or frontend-only work.
+description: Build or refactor the project's existing server stack. Use for routes, schemas, validation, errors, environment configuration, persistence and versioned database migrations. Do not replace the existing framework or use this skill for review-only requests.
 ---
 
 # Backend Development
 
-Use this skill for work under `omni-platform-server/`.
+Locate the existing server package and its actual stack first. The new-project template uses TypeScript/Fastify; upgrading an existing project must not impose that stack.
 
 ## Required Context
 
-1. Read the server README, `package.json`, `tsconfig.json`, and nearby routes or services.
+1. Read the server README, its actual build/dependency configuration, and nearby routes or services.
 2. Read [`references/api-checklist.md`](references/api-checklist.md) for API, validation, error, or configuration work.
 3. Use `karpathy-guidelines` for scope and verification discipline.
+4. For schema changes, first read [`references/database-migrations.md`](references/database-migrations.md); reuse the existing migration authority and never connect to a database just to install a Skill.
 
 ## Defaults
 

@@ -23,7 +23,9 @@
 | File | Use when |
 |---|---|
 | [non-invasive-upgrade.md](non-invasive-upgrade.md) | 任何修改老项目时必读 |
+| [upgrade-safety.md](upgrade-safety.md) | 升级计划、显式应用、Skills 迁移、路径防护与失败恢复 |
 | [platform-rules.md](platform-rules.md) | 设计新项目目录结构、命名、根文件清单 |
+| [docs-structure-rules.md](docs-structure-rules.md) | 初始化或升级项目时生成、补齐或解释中文优先的 `docs/` 结构 |
 | [shared-infrastructure-rules.md](shared-infrastructure-rules.md) | 设计 Docker / PostgreSQL / Redis / 本地或服务器基础设施连接方式 |
 | [readme-rules.md](readme-rules.md) | 撰写或校验 README |
 | [readme-open-source-style.md](readme-open-source-style.md) | 重构开源 README 或要求按 `platform-project-skill/README.md` 新版样式生成 README |

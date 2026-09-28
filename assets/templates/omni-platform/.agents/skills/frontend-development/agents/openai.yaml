@@ -1,4 +1,4 @@
 interface:
   display_name: "Frontend Development"
-  short_description: "Build accessible, responsive React and TypeScript interfaces"
+  short_description: "Build accessible, responsive interfaces using the existing stack"
   default_prompt: "Use $frontend-development to implement this frontend request using the owning package patterns."

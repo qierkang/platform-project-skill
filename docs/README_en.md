@@ -1,5 +1,7 @@
 # Platform Project Skill — English Documentation
 
+> 0.9.0 本地安全更新：升级、Spec Kit 和母版同步命令默认只计划；应用必须加 `--apply`（建议绑定 `--expect-plan`，母版同步必填）。本文较早的行为说明以[简体中文 README](../README.md)和[升级安全契约](../references/upgrade-safety.md)为准；会明确更新治理文件，并非永不修改已有文件。
+
 <!-- Keywords: platform project scaffold, Codex skills, Claude Code, AI agent, UI UX profiles, Ant Design, GSAP, data product UX -->
 
 <div align="center">
@@ -78,9 +80,13 @@ my-platform/
 ├── assets/
 │   └── platform/architecture/    ← Architecture diagram directory
 ├── docs/
-│   ├── requirements/             ← Requirements templates
-│   ├── design/                   ← Technical design, UI specs
-│   └── testing/                  ← Test cases, acceptance report templates
+│   ├── 正式需求文档/              ← Current requirements and scope
+│   ├── 架构与设计/                ← Architecture, APIs, configuration, UI
+│   ├── 部署与运维/                ← Deployment, releases, operations
+│   ├── 测试与验收/                ← Tests, reviews, acceptance evidence
+│   ├── 方案与交接/                ← Plans, governance, handoffs
+│   ├── 历史归档/                  ← Superseded and read-only material
+│   └── 维护脚本/                  ← Documentation maintenance tools
 ├── my-platform-front/            ← Frontend project (React + Vite)
 ├── my-platform-server/           ← Backend project (with Docker)
 ├── my-platform-mobile/           ← Mobile project
@@ -111,7 +117,7 @@ scripts/upgrade-existing-project.sh /path/to/existing-project --with-platform-do
 | `AGENTS.md` | Source code |
 | `CLAUDE.md` | Existing directory structure |
 | `START-HERE.md` | Tech stack / frameworks |
-| `docs/ai-upgrade/upgrade-report.md` | Config files, `.gitignore` |
+| `docs/方案与交接/AI治理记录/upgrade-report.md` | Config files, `.gitignore` |
 
 ---
 
@@ -145,7 +151,7 @@ One skill covers both workflows. The agent auto-detects the route:
 
 Generated projects include eight baseline project Skills and deterministic UI routing based on surface, stack, motion level, delivery phase, and artifact type. HTML prototypes, wireframes, and design-system previews use an isolated Baoyu Design adaptation; production implementation remains on the real project stack. Other reviewed local adaptations cover Ant Design, GSAP Skills, Taste Skill, UI UX Pro Max, Impeccable, and Handoff.
 
-Ant Design and GSAP dependencies remain opt-in. Handoff output stays under docs/delivery/handoffs. Impeccable provider hooks and Headroom integration are excluded. Real UI delivery requires an observed build plus desktop/mobile, state, accessibility, responsiveness, data, and motion evidence before frontend_experience_done.
+Ant Design and GSAP dependencies remain opt-in. Handoff output stays under docs/方案与交接/交接记录. Impeccable provider hooks and Headroom integration are excluded. Real UI delivery requires an observed build plus desktop/mobile, state, accessibility, responsiveness, data, and motion evidence before frontend_experience_done.
 
 ### Upstream Sources
 
@@ -156,8 +162,8 @@ Ant Design and GSAP dependencies remain opt-in. Handoff output stays under docs/
 | Taste Skill | [github.com/Leonxlnx/taste-skill](https://github.com/Leonxlnx/taste-skill) | Stable visual-direction concepts |
 | UI UX Pro Max | [github.com/nextlevelbuilder/ui-ux-pro-max-skill](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) | Design tokens, states, accessibility, and responsive system rules |
 | Impeccable | [github.com/pbakaus/impeccable](https://github.com/pbakaus/impeccable) | Post-implementation polish with provider hooks removed |
-| Handoff | [github.com/mattpocock/skills/tree/main/skills/productivity/handoff](https://github.com/mattpocock/skills/tree/main/skills/productivity/handoff) | Repository-local handoffs under docs/delivery/handoffs |
-| Baoyu Design | [github.com/JimLiu/baoyu-design](https://github.com/JimLiu/baoyu-design) | Isolated high-fidelity HTML prototypes and design-system previews under docs/product/design/prototypes |
+| Handoff | [github.com/mattpocock/skills/tree/main/skills/productivity/handoff](https://github.com/mattpocock/skills/tree/main/skills/productivity/handoff) | Repository-local handoffs under docs/方案与交接/交接记录 |
+| Baoyu Design | [github.com/JimLiu/baoyu-design](https://github.com/JimLiu/baoyu-design) | Isolated high-fidelity HTML prototypes and design-system previews under docs/架构与设计/原型 |
 
 The generated project pins source commits, licenses, local SHA256 checksums, and adaptation notes in .agents/vendor-skills.lock.json. It also preserves third-party attribution in .agents/VENDOR-NOTICES.md. No upstream installer, automatic update, global MCP registration, proxy, or provider hook runs during initialization.
 
@@ -264,7 +270,7 @@ Requirements: Bash 3.2+ (the macOS built-in Bash satisfies this). Optional: `ima
 ## FAQ
 
 **Does the upgrade touch my business code?**  
-No. `upgrade-existing-project.sh` only creates new files. It never modifies, moves, or deletes existing files.
+By default the command only plans. Explicit application preserves business source, but can append governance rules and update known-managed files. See the current safety contract; use --with-agent-skills for complete Skill migration.
 
 **Can I use Mermaid or SVG instead of `image_gen` for diagrams?**  
 For draft discussion: yes. For README display images: no. First complete style previews and user-confirmed `style-direction.md`; final `.png` files are rendered with Codex-native `imagegen` and registered with their saved prompts. The gates reject previews used as formal assets.

@@ -22,7 +22,7 @@ Run scripts/util-select-agent-profiles.sh with all five facts when available. In
 ## Precedence
 
 1. Explicit user requirements and accessibility needs.
-2. Existing AGENTS.md, docs/product/design/DESIGN.md, tokens, and component system.
+2. Existing AGENTS.md, docs/架构与设计/DESIGN.md, tokens, and component system.
 3. For prototype, wireframe, or design-system artifacts: `ui-prototype-html` only.
 4. For implementation: one primary UI Profile and one optional motion Profile.
 5. ui-polish only after a running production implementation exists.

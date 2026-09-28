@@ -36,7 +36,7 @@ Run the generated project selector with all five facts. `artifact` defaults to `
 
 None and micro motion use CSS or native behavior first. UI polish is never an initial design source.
 
-`ui-prototype-html` uses the reviewed Baoyu Design adaptation and writes only to `docs/product/design/prototypes/`. It may inspect the real project design system, but it must not change production source, dependencies, or build tools. Once the user approves a prototype, switch to `artifact=implementation` for real application work.
+`ui-prototype-html` uses the reviewed Baoyu Design adaptation and writes only to `docs/架构与设计/原型/`. It may inspect the real project design system, but it must not change production source, dependencies, or build tools. Once the user approves a prototype, switch to `artifact=implementation` for real application work.
 
 ## Quality Boundary
 
@@ -49,6 +49,6 @@ A Profile selection is guidance, not acceptance evidence. UI delivery requires a
 - UI UX Pro Max is a stage-specific design-system adaptation.
 - GSAP is split into rich and advanced motion Profiles.
 - Impeccable is review-only and includes no provider hooks.
-- Handoff writes only to docs/delivery/handoffs.
+- Handoff writes only to docs/方案与交接/交接记录.
 - Baoyu Design is prototype/HTML-only, has no installer or external publishing integration, and cannot substitute HTML screenshots for formal raster assets.
 - Headroom is intentionally excluded.

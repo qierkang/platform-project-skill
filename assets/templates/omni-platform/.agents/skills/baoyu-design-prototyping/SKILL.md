@@ -26,8 +26,8 @@ Run `scripts/util-select-agent-profiles.sh` with `--artifact wireframe|prototype
 
 ## Hard Boundaries
 
-- Write prototypes only under `docs/product/design/prototypes/<slug>/`; never scatter them in the repository root.
-- Read existing code, `docs/product/design/DESIGN.md`, tokens, components, copy, and states before inventing a new visual language.
+- Write prototypes only under `docs/架构与设计/原型/<slug>/`; never scatter them in the repository root.
+- Read existing code, `docs/架构与设计/DESIGN.md`, tokens, components, copy, and states before inventing a new visual language.
 - Existing brand and design-system rules outrank upstream examples and automatic suggestions.
 - Prototype HTML is review material, not production implementation. Do not replace the project's framework, build tools, dependencies, or source structure.
 - Do not use HTML, SVG, canvas, or screenshots as substitutes for required raster assets. Formal README images still use the project image pipeline and Codex-native `imagegen`.

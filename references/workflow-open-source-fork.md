@@ -34,11 +34,11 @@ Switch from `existing` to this route when any of these are true:
 ## Steps
 
 1. Inspect the copied target with `scripts/inspect-project.sh <project-path>`.
-2. Run `scripts/upgrade-existing-project.sh <project-path> --with-assets --with-platform-docs`
+2. Review `scripts/upgrade-existing-project.sh <project-path> --with-assets --with-platform-docs`, then use identical options plus `--apply --expect-plan <PLAN_ID>` to apply the approved plan.
    to add the AI handoff layer without touching source shape.
 3. Analyze upstream logic and write a concise source/logic report under `docs/`.
    - When UI productization needs a new direction, first route `artifact=prototype` through the bundled Baoyu Design adaptation, compare 3-5 HTML directions, and wait for selection.
-   - After approval, route `artifact=implementation` back to the copied repository's real framework. Prototype files stay under `docs/product/design/prototypes/` and never replace production source or formal README images.
+   - After approval, route `artifact=implementation` back to the copied repository's real framework. Prototype files stay under `docs/架构与设计/原型/` and never replace production source or formal README images.
 4. Preserve upstream attribution:
    - keep `LICENSE` and original copyright notices;
    - link the upstream repository in README acknowledgements and license sections;
@@ -90,3 +90,7 @@ Stop and ask before:
 - changing package namespaces or published package identity;
 - replacing the framework/build/deployment system;
 - publishing, pushing, or configuring a remote GitHub repository.
+
+## 0.9.0 执行边界
+
+升级、Spec Kit 与母版同步默认只计划。审核后使用相同选项加 `--apply --expect-plan <PLAN_ID>`；完整项目 Skills 迁移另加 `--with-agent-skills`。操作与恢复契约见 `references/upgrade-safety.md`。

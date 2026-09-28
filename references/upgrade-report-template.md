@@ -3,7 +3,7 @@
 Use this template for:
 
 ```text
-docs/ai-upgrade/report-老项目AI能力升级.md
+docs/方案与交接/AI治理记录/report-老项目AI能力升级.md
 ```
 
 ## Project

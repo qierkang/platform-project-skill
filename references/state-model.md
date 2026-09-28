@@ -97,7 +97,7 @@ agent_ready_done 只证明开发能力和验收契约已就绪，不证明具体
 
 这是后续真实 UI 开发门禁，不是初始化状态的组成部分。
 
-实际页面完成后，docs/testing/frontend-experience.json 必须记录：
+实际页面完成后，docs/测试与验收/frontend-experience.json 必须记录：
 
 - 使用的 Profile、范围、reviewer 和 reviewed_at
 - 至少一个真实通过的 build 命令

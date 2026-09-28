@@ -1,5 +1,7 @@
 # Platform Project Skill — 繁體中文文件
 
+> 0.9.0 本地安全更新：升级、Spec Kit 和母版同步命令默认只计划；应用必须加 `--apply`（建议绑定 `--expect-plan`，母版同步必填）。本文较早的行为说明以[简体中文 README](../README.md)和[升级安全契约](../references/upgrade-safety.md)为准；会明确更新治理文件，并非永不修改已有文件。
+
 <div align="center">
   <em>一套 SKILL.md 格式的 AI Agent 技能包，為 AI 輔助開發初始化平台專案、升級舊有程式碼庫。</em>
 </div>
@@ -93,7 +95,7 @@ scripts/upgrade-existing-project.sh /path/to/existing-project --dry-run
 | `AGENTS.md` | 業務程式碼 |
 | `CLAUDE.md` | 既有目錄結構 |
 | `START-HERE.md` | 技術棧 / 框架 |
-| `docs/ai-upgrade/upgrade-report.md` | 設定檔、`.gitignore` |
+| `docs/方案与交接/AI治理记录/upgrade-report.md` | 設定檔、`.gitignore` |
 
 ---
 
@@ -155,7 +157,7 @@ scripts/validate-platform-project.sh /path/to/project
 ## 常見問題
 
 **升級會動到我的業務程式碼嗎？**  
-不會。`upgrade-existing-project.sh` 只建立新檔案，絕不修改、移動或刪除既有檔案。
+預設只產生計畫。明確套用後保留業務原始碼，但可能追加治理規則並更新已知受管檔案；完整 Skill 遷移需另加 --with-agent-skills。
 
 **架構圖可以用 Mermaid 或 SVG 取代 `image_gen` 嗎？**  
 草稿討論可以；README 展示圖不行。正式圖片前必須完成5張低清預覽和使用者確認的 `style-direction.md`；最終 `.png` 由 Codex 原生 `imagegen` 產生，並連同已保存提示詞經 `register-asset.sh` 註冊。

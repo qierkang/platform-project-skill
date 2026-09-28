@@ -20,6 +20,6 @@ These rules apply to `omni-platform-front/`, the React + Vite management interfa
 - Preserve semantic HTML, visible keyboard focus, responsive stability, and explicit loading/error/empty states.
 - Keep API access behind typed boundaries rather than embedding transport details throughout UI components.
 - Run this package's build after source changes and use browser evidence for visual or interaction changes.
-- Select surface, stack, motion, phase, and artifact through ../scripts/util-select-agent-profiles.sh before broad UI work. HTML prototypes stay under docs/product/design/prototypes; production code stays in this package.
+- Select surface, stack, motion, phase, and artifact through ../scripts/util-select-agent-profiles.sh before broad UI work. HTML prototypes stay under docs/架构与设计/原型; production code stays in this package.
 - Ant Design is opt-in for the React enterprise Profile; rich GSAP motion is opt-in and must support reduced motion and cleanup.
-- After real UI work, complete ../docs/testing/frontend-experience.json and run ../scripts/util-verify-frontend-experience.sh.
+- After real UI work, complete ../docs/测试与验收/frontend-experience.json and run ../scripts/util-verify-frontend-experience.sh.

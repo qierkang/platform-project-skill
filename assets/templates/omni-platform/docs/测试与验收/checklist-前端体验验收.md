@@ -1,6 +1,6 @@
 # 前端体验验收清单
 
-> UI 实现完成后填写 docs/testing/frontend-experience.json，再运行 scripts/util-verify-frontend-experience.sh。项目初始化阶段只运行 --contract，不得把待开发页面伪装成已验收。
+> UI 实现完成后填写 docs/测试与验收/frontend-experience.json，再运行 scripts/util-verify-frontend-experience.sh。项目初始化阶段只运行 --contract，不得把待开发页面伪装成已验收。
 
 ## 1. 产品任务
 

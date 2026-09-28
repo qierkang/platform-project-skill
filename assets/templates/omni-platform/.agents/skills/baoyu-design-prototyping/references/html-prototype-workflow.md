@@ -6,7 +6,7 @@ Use this workflow for wireframes and high-fidelity interactive HTML prototypes. 
 
 Read only the relevant sources:
 
-1. `docs/product/design/DESIGN.md` and any owning UI specification.
+1. `docs/架构与设计/DESIGN.md` and any owning UI specification.
 2. Existing tokens, component library, fonts, icons, and representative screens.
 3. The actual user flow, roles, permissions, data states, and copy.
 4. User-provided screenshots, Figma exports, or reference applications.
@@ -24,14 +24,14 @@ For a new or ambiguous artifact, ask one focused round covering:
 - 3-5 variations by default when the user is choosing a direction;
 - target desktop/mobile viewports and interaction depth.
 
-Do not re-ask palette, type, or brand choices already accepted in `docs/product/design/DESIGN.md` or another current design decision record. If context is missing, state the gap and use clearly labeled assumptions.
+Do not re-ask palette, type, or brand choices already accepted in `docs/架构与设计/DESIGN.md` or another current design decision record. If context is missing, state the gap and use clearly labeled assumptions.
 
 ## 3. Create the Artifact Folder
 
 Use:
 
 ```text
-docs/product/design/prototypes/<slug>/
+docs/架构与设计/原型/<slug>/
 ├── index.html
 ├── prototype.css          # optional when styles are split
 ├── prototype.js           # optional when behavior is split

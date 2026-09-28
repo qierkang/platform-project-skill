@@ -1,6 +1,6 @@
 # New Project Workflow
 
-> 配套必读：[state-model.md](state-model.md)、[completion-report-template.md](completion-report-template.md)、[codex-project-skills.md](codex-project-skills.md)、[ui-experience-profiles.md](ui-experience-profiles.md)、[assets-rules.md](assets-rules.md)、[image-orchestration.md](image-orchestration.md)、[name-replacement-rules.md](name-replacement-rules.md)
+> 配套必读：[state-model.md](state-model.md)、[completion-report-template.md](completion-report-template.md)、[codex-project-skills.md](codex-project-skills.md)、[docs-structure-rules.md](docs-structure-rules.md)、[ui-experience-profiles.md](ui-experience-profiles.md)、[assets-rules.md](assets-rules.md)、[image-orchestration.md](image-orchestration.md)、[name-replacement-rules.md](name-replacement-rules.md)
 
 ## Goal
 
@@ -19,6 +19,7 @@ Create a new `*-platform` project that closely follows `assets/templates/omni-pl
 
 1. 创建：`scripts/create-platform-project.sh <slug> <parent> "<Display Name>" "<中文名>"`
 2. 校验脚本输出含 `STATE=scaffold_done`
+   - 同时确认 `docs/` 使用中文标准分类，不存在新生成的 `product/engineering/delivery/testing/ai-upgrade` 平行目录。
 3. 母版占位图已被脚本删除；`assets/asset-manifest.json` 与 `.asset-todo.json` 已就位，其中 required 为5张简体中文根 README 认知图，optional 为子项目按需图；不生成英文 README 或英文图片待办
 4. 基础设施默认按 [shared-infrastructure-rules.md](shared-infrastructure-rules.md) 执行：优先复用共享 PostgreSQL / Redis，只在共享服务不存在或用户明确要求隔离时启用 `standalone-infra` profile。
 ### B. Codex readiness（**禁止跳过**）
@@ -32,7 +33,7 @@ Create a new `*-platform` project that closely follows `assets/templates/omni-pl
    - 根 `AGENTS.md`：项目结构、全局边界、Skill 路由。
    - 三个子项目 `AGENTS.md`：各自入口、局部技术约束和验证方式。
 9. 确认项目已生成 `.cbmignore` 与 `scripts/util-codebase-memory.sh`。不得在初始化期间安装、全局注册或自动索引；仅在用户明确授权后启用项目级二进制。
-10. 复杂项目默认启用 Spec Kit 治理：运行 `scripts/ensure-spec-kit.sh <project-path>`，确认 `.specify/`、Claude 集成和 Codex 集成均存在。简单项目可跳过，但必须在报告中注明。
+10. 复杂项目默认启用 Spec Kit 治理：先运行 `scripts/ensure-spec-kit.sh <project-path>` 审计划，再以相同入口加 `--apply --expect-plan <PLAN_ID>` 应用，确认 `.specify/`、Claude 集成和 Codex 集成均存在。简单项目可跳过，但必须在报告中注明。
 
 ### C. style preview（默认禁止跳过）
 
@@ -65,7 +66,7 @@ Create a new `*-platform` project that closely follows `assets/templates/omni-pl
 
 ### G. visual acceptance（**禁止跳过**）
 
-20. 按 `docs/testing/checklist-图片人工验收.md` 检查5张 required 和所有已生成 optional 图片；5张低清预览不进入本阶段。
+20. 按 `docs/测试与验收/checklist-图片人工验收.md` 检查5张 required 和所有已生成 optional 图片；5张低清预览不进入本阶段。
 21. 逐图运行 `scripts/record-visual-acceptance.py` 留下 reviewer、reviewed_at、当前 sha256 和7项检查结果；随后运行 `verify-visual-acceptance.py`，必须看到 `STATE=visual_acceptance_done`。
 
 ### H. validation
@@ -113,3 +114,7 @@ Create a new `*-platform` project that closely follows `assets/templates/omni-pl
 - Do not place README display images in fenced code blocks.
 - Do not generate final images with Mermaid/SVG/HTML as substitutes for Codex-native `imagegen`.
 - Do not write `initialization_done` 在用户面前，除非 `validate-platform-project.sh` 输出 `STATE=validation_done`。
+
+## 0.9.0 执行边界
+
+升级、Spec Kit 与母版同步默认只计划。审核后使用相同选项加 `--apply --expect-plan <PLAN_ID>`；完整项目 Skills 迁移另加 `--with-agent-skills`。操作与恢复契约见 `references/upgrade-safety.md`。

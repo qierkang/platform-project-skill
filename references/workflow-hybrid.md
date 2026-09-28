@@ -9,7 +9,7 @@ Use this workflow when target already contains an existing project that itself w
    - `HAS_PACKAGE_JSON / HAS_DOCKER` 等结构与 omni-platform 是否吻合
 2. 列出三类目录：
    - **业务目录** — 与母版命名一致（如 `*-front / *-mobile / *-server`）→ 保留
-   - **AI 接手层** — `AGENTS.md / CLAUDE.md / START-HERE.md / docs/ai-upgrade/` → 走老项目升级流程补齐
+   - **AI 接手层** — `AGENTS.md / CLAUDE.md / START-HERE.md / docs/方案与交接/AI治理记录/` → 走老项目升级流程补齐
    - **基线设施** — `docker-compose.yml / .env.example / scripts/util-*` → 仅在缺失时补母版版本
 3. 如果用户要"重对齐"业务代码到母版规范，**必须显式确认**：
    - 是否允许重命名子项目目录（默认不允许）
@@ -21,7 +21,7 @@ Use this workflow when target already contains an existing project that itself w
 2. 用 `diff` 对比 `assets/templates/omni-platform/` 与目标的基线设施差异，列出建议清单
 3. 让用户选择对建议清单中的哪些项做"采纳/拒绝"
 4. 采纳的项手动同步，不要批量 rsync 覆盖
-5. 全程将每个采纳/拒绝决策写入 `docs/ai-upgrade/report-老项目AI能力升级.md` 的 "Hybrid Decisions" 段
+5. 全程将每个采纳/拒绝决策写入 `docs/方案与交接/AI治理记录/report-老项目AI能力升级.md` 的 "Hybrid Decisions" 段
 
 ## Stop Conditions
 

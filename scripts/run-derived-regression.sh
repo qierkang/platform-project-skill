@@ -11,7 +11,8 @@ fi
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 SKILL_ROOT="$(cd "$SCRIPT_DIR/.." && pwd)"
-WORK_ROOT="$SKILL_ROOT/tmp/derived-regression"
+mkdir -p "$SKILL_ROOT/tmp"
+WORK_ROOT="$(mktemp -d "$SKILL_ROOT/tmp/derived-regression.XXXXXX")"
 PROJECT="$WORK_ROOT/regression-demo-platform"
 GLOBAL_CONFIG="${CODEX_HOME:-$HOME/.codex}/config.toml"
 
@@ -41,18 +42,24 @@ expect_failure() {
 }
 
 [[ "$WORK_ROOT" == "$SKILL_ROOT/tmp/"* ]] || { echo "unsafe regression path" >&2; exit 1; }
-rm -rf "$WORK_ROOT"
-mkdir -p "$WORK_ROOT"
 before_global_hash="$(hash_file "$GLOBAL_CONFIG")"
 
 echo "==> Bash and Python syntax"
+export PYTHONDONTWRITEBYTECODE=1
 while IFS= read -r script; do bash -n "$script"; done < <(
   find "$SKILL_ROOT/scripts" "$SKILL_ROOT/assets/templates/omni-platform" -type f -name '*.sh' -print
 )
-python3 -m py_compile \
-  "$SKILL_ROOT/scripts/readme-gate.py" \
-  "$SKILL_ROOT/scripts/record-visual-acceptance.py" \
-  "$SKILL_ROOT/scripts/verify-visual-acceptance.py"
+python3 - "$SKILL_ROOT" <<'PY_SYNTAX'
+import ast, sys
+from pathlib import Path
+root = Path(sys.argv[1])
+for base in (root / 'scripts', root / 'tests', root / 'assets/templates/omni-platform/scripts'):
+    for path in base.rglob('*.py'):
+        ast.parse(path.read_bytes(), filename=str(path))
+PY_SYNTAX
+
+echo "==> Upgrade safety and integration regressions"
+python3 -m unittest discover -s "$SKILL_ROOT/tests" -v
 
 echo "==> Derive a real project"
 bash "$SCRIPT_DIR/create-platform-project.sh" \
@@ -68,6 +75,15 @@ test -f "$PROJECT/assets/style-previews/manifest.json"
 test -f "$PROJECT/assets/style-previews/project-overview-brief.template.md"
 test -f "$PROJECT/assets/style-direction.template.md"
 test ! -f "$PROJECT/docs/README_en.md"
+for docs_dir in 正式需求文档 架构与设计 部署与运维 测试与验收 方案与交接 历史归档 维护脚本; do
+  test -d "$PROJECT/docs/$docs_dir"
+  test -f "$PROJECT/docs/$docs_dir/README.md"
+done
+for legacy_docs_dir in product engineering delivery testing ai-upgrade; do
+  test ! -e "$PROJECT/docs/$legacy_docs_dir"
+done
+test -f "$PROJECT/docs/README.md"
+test -f "$PROJECT/docs/INDEX.md"
 test ! -d "$PROJECT/assets/platform/cognition/en"
 test ! -f "$PROJECT/assets/prompts/project-cognition-image-prompt-en.md"
 test ! -f "$PROJECT/assets/prompts/subproject-image-prompt-en.md"
@@ -93,6 +109,27 @@ for item in todo["optional"]:
 PY
 ! rg -n 'codex mcp add|auto_index=true|auto_watch=true' "$PROJECT" \
   --glob '!node_modules/**' --glob '!dist/**'
+
+echo "==> Existing-project Chinese docs upgrade and legacy compatibility"
+UPGRADE_FRESH="$WORK_ROOT/existing-upgrade-fresh"
+UPGRADE_LEGACY="$WORK_ROOT/existing-upgrade-legacy"
+mkdir -p "$UPGRADE_FRESH" "$UPGRADE_LEGACY/docs/ai-upgrade"
+printf '# Existing demo\n' > "$UPGRADE_FRESH/README.md"
+printf '{"name":"existing-demo"}\n' > "$UPGRADE_FRESH/package.json"
+bash "$SCRIPT_DIR/upgrade-existing-project.sh" "$UPGRADE_FRESH" --with-platform-docs --apply >/dev/null
+for docs_dir in 正式需求文档 架构与设计 部署与运维 测试与验收 方案与交接 历史归档 维护脚本; do
+  test -f "$UPGRADE_FRESH/docs/$docs_dir/README.md"
+done
+test -f "$UPGRADE_FRESH/docs/方案与交接/AI治理记录/report-老项目AI能力升级.md"
+for legacy_docs_dir in product engineering delivery testing ai-upgrade; do
+  test ! -e "$UPGRADE_FRESH/docs/$legacy_docs_dir"
+done
+printf '# Existing legacy demo\n' > "$UPGRADE_LEGACY/README.md"
+printf 'legacy-report-sentinel\n' > "$UPGRADE_LEGACY/docs/ai-upgrade/report-老项目AI能力升级.md"
+bash "$SCRIPT_DIR/upgrade-existing-project.sh" "$UPGRADE_LEGACY" --apply >/dev/null
+grep -q 'legacy-report-sentinel' "$UPGRADE_LEGACY/docs/ai-upgrade/report-老项目AI能力升级.md"
+test ! -e "$UPGRADE_LEGACY/docs/方案与交接/AI治理记录/report-老项目AI能力升级.md"
+grep -q 'docs/ai-upgrade/report-老项目AI能力升级.md' "$UPGRADE_LEGACY/START-HERE.md"
 
 ! rg -n -i 'headroom|mktemp[[:space:]]+-t[[:space:]]+handoff'   "$PROJECT/.agents/skills" "$PROJECT/.agents/vendor-skills.lock.json"
 
@@ -202,7 +239,7 @@ expect_failure 'STATE=frontend_experience_failed'   bash "$PROJECT/scripts/util-
 mkdir -p "$PROJECT/screenshots"
 printf '%s\n' 'CI desktop browser evidence' > "$PROJECT/screenshots/ci-frontend-desktop.txt"
 printf '%s\n' 'CI mobile browser evidence' > "$PROJECT/screenshots/ci-frontend-mobile.txt"
-python3 - "$PROJECT/docs/testing/frontend-experience.json" <<'PY_EXPERIENCE'
+python3 - "$PROJECT/docs/测试与验收/frontend-experience.json" <<'PY_EXPERIENCE'
 import json, sys
 from datetime import datetime, timezone
 from pathlib import Path
@@ -693,4 +730,5 @@ if [[ "$before_global_hash" != "$after_global_hash" ]]; then
 fi
 
 echo "OK global MCP config unchanged"
+echo "REGRESSION_EVIDENCE=$WORK_ROOT"
 echo "STATE=regression_done"

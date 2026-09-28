@@ -19,13 +19,15 @@ const path = require('node:path')
 const args = process.argv.slice(2)
 const root = args[0]
 const mode = args[1]
-const evidenceFile = path.join(root, 'docs/testing/frontend-experience.json')
-const checklistFile = path.join(root, 'docs/testing/checklist-前端体验验收.md')
+const evidenceDir = !fs.existsSync(path.join(root, 'docs/测试与验收/frontend-experience.json')) && fs.existsSync(path.join(root, 'docs/testing/frontend-experience.json'))
+  ? 'docs/testing' : 'docs/测试与验收'
+const evidenceFile = path.join(root, evidenceDir, 'frontend-experience.json')
+const checklistFile = path.join(root, evidenceDir, 'checklist-前端体验验收.md')
 const failures = []
 const allowFixtures = process.env.PLATFORM_ALLOW_TEST_EXPERIENCE_FIXTURES === '1'
 function fail(message) { failures.push(message); console.error('FAIL ' + message) }
 if (!fs.existsSync(checklistFile)) fail('missing frontend experience checklist')
-if (!fs.existsSync(evidenceFile)) fail('missing docs/testing/frontend-experience.json')
+if (!fs.existsSync(evidenceFile)) fail('missing docs/测试与验收/frontend-experience.json')
 let data = {}
 if (fs.existsSync(evidenceFile)) {
   try { data = JSON.parse(fs.readFileSync(evidenceFile, 'utf8')) }

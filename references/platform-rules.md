@@ -46,22 +46,18 @@ assets/
 
 ```text
 docs/
-├── ai-upgrade/
-├── product/
-│   ├── requirements/
-│   ├── design/
-│   └── documents/
-├── engineering/
-│   ├── architecture/
-│   ├── api/
-│   └── config/
-├── delivery/
-│   ├── deployment/
-│   ├── release/
-│   └── handoffs/
-├── testing/
-│   └── control/
+├── README.md
+├── INDEX.md
+├── 正式需求文档/
+├── 架构与设计/
+├── 部署与运维/
+├── 测试与验收/
+├── 方案与交接/
+├── 历史归档/
+└── 维护脚本/
 ```
+
+Detailed ownership and compatibility rules are defined in `docs-structure-rules.md`.
 
 ## AI Token Saving Rules
 

@@ -13,6 +13,8 @@ Add an AI collaboration and handoff layer without changing the existing project 
 ## Required First Reads
 
 - `references/non-invasive-upgrade.md`
+- `references/upgrade-safety.md`
+- `references/docs-structure-rules.md`
 - `references/readme-rules.md`
 - `references/assets-rules.md`
 - `references/image-orchestration.md`
@@ -39,15 +41,17 @@ Add an AI collaboration and handoff layer without changing the existing project 
 4. Build an upgrade plan before editing. Prefer additions over rewrites.
    - If the plan includes public README polish, project rebranding, or UI productization,
      switch to `workflow-open-source-fork.md`.
-   - If the requested deliverable is a wireframe, high-fidelity HTML prototype, or design-system preview, use the bundled `baoyu-design-prototyping` workflow and write only under the target's `docs/product/design/prototypes/`. Do not install project Skills or modify production source unless separately requested.
+   - If the requested deliverable is a wireframe, high-fidelity HTML prototype, or design-system preview, use the bundled `baoyu-design-prototyping` workflow and write only under the target's `docs/架构与设计/原型/`. Do not install project Skills or modify production source unless separately requested.
    - If the requested deliverable is production UI implementation, preserve the existing framework and route to its normal frontend workflow; do not copy prototype HTML into source.
    - If the user asks to establish project principles, first run `scripts/ensure-spec-kit.sh <project-path>` and follow `references/spec-kit-rules.md`; constitution work stops before business-code changes.
 5. Add missing AI handoff files:
    - `AGENTS.md`
    - `CLAUDE.md`
    - `START-HERE.md`
-   - `docs/ai-upgrade/report-老项目AI能力升级.md`
+   - `docs/方案与交接/AI治理记录/report-老项目AI能力升级.md`
    - When Spec Kit is requested, add `.specify/` and both agent integrations through `scripts/ensure-spec-kit.sh`; preserve any existing Spec Kit artifacts.
+   - Review the complete plan, then apply with identical flags plus `--apply --expect-plan <PLAN_ID>`; without `--apply` no upgrade takes place.
+   - Full project-local Skill migration requires `--with-agent-skills`. Preserve custom files; unresolved ownership or Profile conflicts stop the upgrade. Do not bump generator.version for documentation-only upgrades.
 6. Enhance README only when safe:
    - If README is missing, create a complete README.
    - If README exists, preserve existing business content and append missing sections.
@@ -72,6 +76,7 @@ Add an AI collaboration and handoff layer without changing the existing project 
 12. Run the baseline checker and applicable locale-aware README gates.
     - Use `scripts/check-project-baseline.sh --existing <project-path>` for existing projects.
     - Treat existing `node_modules`, `dist`, or `.DS_Store` as cleanup recommendations, not automatic deletion targets.
+    - Require the current upgrade receipt to be `verified`; ignored outputs mean a partial upgrade, not full completion. The existing-mode baseline checker remains advisory.
 13. When publishing a new public GitHub repository, use the two-phase release in `references/github-publish.md`:
     - publish the validated baseline first;
     - configure About, Topics, and Homepage;

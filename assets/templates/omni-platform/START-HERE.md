@@ -6,16 +6,16 @@
 2. `README.md`
 3. `docs/INDEX.md`
 4. UI 任务先用 `scripts/util-select-agent-profiles.sh` 确定 surface/stack/motion/phase/artifact；HTML 原型自动走 Baoyu Design，真实实现回到生产 Profile
-5. `docs/product/documents/spec-平台母版派生说明.md`
+5. `docs/方案与交接/方案文档/spec-平台母版派生说明.md`
 6. 按任务进入 `omni-platform-front/`、`omni-platform-mobile/` 或 `omni-platform-server/`
 
 ## 什么时候读完整 docs
 
-- 写需求：读 `docs/product/requirements/`
-- 做 UI：读 `docs/product/design/DESIGN.md` 和 `docs/product/design/UI交互设计规范.md`
-- 做后端：读 `docs/product/design/技术方案.md`、`docs/engineering/api/`、`omni-platform-server/README.md`
-- 做部署：读 `docs/delivery/deployment/` 和 `docker-compose.yml`
-- 做验收：读 `docs/testing/`、`docs/testing/control/`、`docs/delivery/release/`
+- 写需求：读 `docs/正式需求文档/`
+- 做 UI：读 `docs/架构与设计/DESIGN.md` 和 `docs/架构与设计/UI交互设计规范.md`
+- 做后端：读 `docs/架构与设计/技术方案.md`、`docs/架构与设计/接口/`、`omni-platform-server/README.md`
+- 做部署：读 `docs/部署与运维/` 和 `docker-compose.yml`
+- 做验收：读 `docs/测试与验收/`、`docs/测试与验收/控制/`、`docs/部署与运维/发布记录/`
 
 ## 这个项目验证什么
 

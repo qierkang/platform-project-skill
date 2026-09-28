@@ -4,18 +4,20 @@
 
 Treat existing projects as production-adjacent assets. Add AI handoff capability without changing the project identity or source shape.
 
+Read `upgrade-safety.md` first. CLI defaults to planning; approved application uses `--apply --expect-plan`. Unknown custom managed files stop before writes. Do not report advisory `check-project-baseline.sh --existing` results as proof of the upgrade's promised outputs: use the transaction's verified receipt and report all skips.
+
 ## Allowed by Default
 
 - Add `AGENTS.md`
 - Add `CLAUDE.md`
 - Add `START-HERE.md`
-- Add missing `assets/` folders
-- Add missing `docs/ai-upgrade/`
+- Add missing `assets/` folders only when `--with-assets` is explicitly approved
+- Add missing `docs/方案与交接/AI治理记录/`
 - Add an upgrade report
 - Add architecture/design/process images generated from saved prompts with Codex-native `imagegen`
 - When assets are explicitly enabled, add the project-local style preview manifest/templates and visual-direction gate before formal image generation
 - Generate new README/image content in Simplified Chinese only; preserve existing translations but never delete or refresh them automatically
-- Add or refresh `graphify-out/GRAPH_REPORT.md` when useful
+- Add or refresh `graphify-out/GRAPH_REPORT.md` only when the current task actually needs it
 - Enhance README while preserving existing content
 
 ## Not Allowed Without Explicit User Approval
@@ -41,7 +43,7 @@ Treat existing projects as production-adjacent assets. Add AI handoff capability
 Always produce a report under:
 
 ```text
-docs/ai-upgrade/report-老项目AI能力升级.md
+docs/方案与交接/AI治理记录/report-老项目AI能力升级.md
 ```
 
 The report must list:

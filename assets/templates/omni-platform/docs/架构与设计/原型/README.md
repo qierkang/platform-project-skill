@@ -3,7 +3,7 @@
 高保真交互原型、线框和设计系统预览统一放在本目录，每个原型使用独立子目录：
 
 ```text
-docs/product/design/prototypes/<slug>/
+docs/架构与设计/原型/<slug>/
 ├── index.html
 ├── README.md
 ├── prototype-manifest.json

@@ -18,7 +18,7 @@
 执行顺序：
 
 1. 先运行 `scripts/inspect-project.sh <project-path>`，确认仓库边界、语言、服务和现有文档。
-2. 如果项目没有 `.specify/`，运行 `scripts/ensure-spec-kit.sh <project-path>`；该脚本只初始化 Spec Kit 文件，不修改业务代码。
+2. 如果项目没有 `.specify/`，先运行 `scripts/ensure-spec-kit.sh <project-path>` 审计划，再以 `--apply --expect-plan <PLAN_ID>` 应用；不修改业务代码。
 3. 读取 README、AGENTS、CLAUDE、升级报告和关键构建入口。
 4. 执行 `speckit-constitution` 工作流，写入 `.specify/memory/constitution.md`。
 5. 输出原则摘要、未决问题和修改清单。
@@ -51,15 +51,18 @@ Spec Kit CLI 是全局工具，但项目产物必须项目本地化。首次启�
 
 ```bash
 scripts/ensure-spec-kit.sh /absolute/path/to/project
+scripts/ensure-spec-kit.sh /absolute/path/to/project --apply --expect-plan <PLAN_ID>
 ```
 
-该脚本会：
+第一条只计划，第二条应用；项目有 `.gitignore` 时需要自己的 Git 工作树。该脚本会：
 
 - 检查 `specify` CLI；
-- 项目没有 `.specify/` 时初始化 Spec Kit；
+- 在调用方所属项目的 `tmp/` 隔离准备 Spec Kit，不在业务目录运行强制初始化；
 - 安装 Claude Code 和 Codex 两个项目集成（只补缺失集成）；
 - 使用 `specify integration status --json` 验证；
 - 不覆盖已存在的规格、计划、任务、宪章或业务代码。
+
+dry-run 不输出 READY；CLI 安装失败或状态异常不允许降级成成功。预演可能创建隔离暂存文件；文件恢复、路径边界和依赖条件见 [upgrade-safety.md](upgrade-safety.md)。
 
 已有项目默认仍遵守非侵入升级边界。只有用户明确说“初始化 Spec Kit / 建项目原则 / 补项目宪章”时，才运行 bootstrap。
 

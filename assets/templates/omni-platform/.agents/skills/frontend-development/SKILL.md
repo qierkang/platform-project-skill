@@ -1,11 +1,11 @@
 ---
 name: frontend-development
-description: Build or refactor React and TypeScript user interfaces in the front or mobile packages. Use for components, pages, interactions, state, accessibility, responsive layout, API integration, and frontend architecture. Do not use for server-only changes.
+description: Build or refactor user interfaces using the project's existing frontend stack. Use for components, pages, interactions, state, accessibility, responsive layout and API integration. Do not replace an existing framework or use for server-only changes.
 ---
 
 # Frontend Development
 
-Use this skill for work under `omni-platform-front/` or `omni-platform-mobile/`.
+Locate the actual front/mobile packages and existing framework first; React/TypeScript is the new-template default, not a mandate for an existing project.
 
 ## Required Context
 

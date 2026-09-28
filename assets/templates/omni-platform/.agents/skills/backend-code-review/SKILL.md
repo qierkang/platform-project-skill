@@ -1,6 +1,6 @@
 ---
 name: backend-code-review
-description: Review TypeScript, Fastify, API, persistence, or server configuration changes for correctness, security, contract stability, data integrity, and verification gaps. Use for pending-change, diff, snippet, or focused backend review requests.
+description: Review API, persistence and server changes in the project's existing stack for correctness, security, contract stability, data integrity and verification gaps. Use for pending-change, diff, snippet or focused backend review requests, not implementation.
 ---
 
 # Backend Code Review

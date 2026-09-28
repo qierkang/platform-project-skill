@@ -151,7 +151,7 @@ Reason:
 
 ## DEC-0014: Baoyu Design Is An Isolated HTML Artifact Workflow
 
-The pinned Baoyu Design adaptation is used only for high-fidelity HTML prototypes, wireframes, interaction exploration, and design-system previews. It writes to `docs/product/design/prototypes/`, binds to the project's existing design contract, and hands approved behavior back to the normal production implementation workflow.
+The pinned Baoyu Design adaptation is used only for high-fidelity HTML prototypes, wireframes, interaction exploration, and design-system previews. It writes to `docs/架构与设计/原型/`, binds to the project's existing design contract, and hands approved behavior back to the normal production implementation workflow.
 
 Reason:
 
@@ -202,3 +202,11 @@ Reason:
 - Global fallback can hide an incomplete project scaffold and produce different workflows on different machines.
 - Explicit provenance and routing fields are more stable than inferring project type from a changing list of baseline Skill names.
 - Existing schema-v2 projects remain untouched until an explicit upgrade, preserving the non-invasive boundary.
+
+## 2026-09-28 — 0.9.0 本地升级安全与能力去重
+
+- 采用先计划、显式应用、逐文件指纹与恢复回执，源验证前置；不将旧项目建议性基线通过当升级完成。
+- 完整 Skills 迁移改为显式选项，未知定制阻断；普通文档升级不虚增能力版本。
+- 防漂移范围门禁复用现有 karpathy-guidelines/project-verification，不新增重叠 Skill。
+- 按用户最新取舍不内置 Alembic、不新增数据库 Skill、不自动连库；迁移协作规范归既有后端/验收能力。
+- 新行为、验证和限制见 references/upgrade-safety.md 与 docs/测试与验收/，当前未发布。

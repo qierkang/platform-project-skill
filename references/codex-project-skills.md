@@ -27,7 +27,7 @@ Generated projects are self-contained across computers. Automatic routing must n
 | backend-development | API implementation boundaries |
 | backend-code-review | Backend correctness, security, contract, and data integrity |
 | project-verification | Build, Docker, HTTP, browser, and evidence selection |
-| handoff-project-safe | Repository-local task compression under docs/delivery/handoffs |
+| handoff-project-safe | Repository-local task compression under docs/方案与交接/交接记录 |
 | ui-experience-orchestrator | Deterministic UI, data, motion, and polish routing |
 
 ## UI Profiles
@@ -90,4 +90,4 @@ After real UI implementation and browser evidence:
 
 Agent readiness does not mean a page passed UX acceptance. Initialization validates the frontend experience contract only; full frontend_experience_done requires real implementation evidence.
 
-Existing projects remain non-invasive: the platform Skill may use its bundled Baoyu Design adaptation to create an isolated prototype under the target's `docs/product/design/prototypes/`, but it must not install or replace target project Skills unless the user explicitly requests Codex Skill enablement.
+Existing projects remain non-invasive: the platform Skill may use its bundled Baoyu Design adaptation to create an isolated prototype under the target's `docs/架构与设计/原型/`, but it must not install or replace target project Skills unless the user explicitly requests Codex Skill enablement.

@@ -7,7 +7,7 @@ Use this reference when the deliverable is a design-system definition, component
 Apply visual authority in this order:
 
 1. Explicit current user requirements and accessibility needs.
-2. Existing product brand, tokens, components, and `docs/product/design/DESIGN.md`.
+2. Existing product brand, tokens, components, and `docs/架构与设计/DESIGN.md`.
 3. An explicitly selected imported design system.
 4. The selected project UI Profile.
 5. Baoyu Design exploration suggestions.
@@ -26,7 +26,7 @@ The design-system preview must expose:
 - keyboard behavior, focus order, contrast, reduced motion, and touch targets;
 - at least one dense desktop composition and one narrow mobile composition.
 
-Keep raw values separate from semantic roles. Every new rule must trace to a recurring product need. Do not create a second token source: update `docs/product/design/DESIGN.md` after user approval, while the HTML remains the review surface.
+Keep raw values separate from semantic roles. Every new rule must trace to a recurring product need. Do not create a second token source: update `docs/架构与设计/DESIGN.md` after user approval, while the HTML remains the review surface.
 
 ## Comparison and Approval
 

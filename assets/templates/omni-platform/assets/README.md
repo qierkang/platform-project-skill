@@ -116,7 +116,7 @@ front、mobile、server 的 UI 图与模块图是按需项。只有生成并在�
   --image-type front-ui --locale zh-CN --scope front
 ```
 
-生成和登记后，按 `docs/testing/checklist-图片人工验收.md` 人工确认，再用 `<platform-project-skill>/scripts/record-visual-acceptance.py` 留证。只有 `verify-visual-acceptance.py` 输出 `STATE=visual_acceptance_done` 才能进入最终验证。
+生成和登记后，按 `docs/测试与验收/checklist-图片人工验收.md` 人工确认，再用 `<platform-project-skill>/scripts/record-visual-acceptance.py` 留证。只有 `verify-visual-acceptance.py` 输出 `STATE=visual_acceptance_done` 才能进入最终验证。
 
 ## 结论
 

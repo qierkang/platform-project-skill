@@ -36,4 +36,10 @@ docs/                    需求、设计、架构、测试、部署、接口、�
 - “梳理项目原则 / 定项目方向 / 建立项目宪章”：只执行 constitution，完成后停止，不改业务代码。
 - “按项目规范规划 / 把需求拆解清楚”：执行 specify → plan → tasks，默认停在任务清单。
 - “按项目规范实现 / 继续完成 Spec Kit 任务”：执行 implement → converge，并保留验证证据。
-- 首次启用前运行 `scripts/ensure-spec-kit.sh <project-path>`；不覆盖已有 `.specify/`、spec、plan、tasks、constitution。
+- 首次启用前先运行 `scripts/ensure-spec-kit.sh <project-path>` 审计划，再以 `--apply --expect-plan <PLAN_ID>` 应用；不覆盖已有 `.specify/`、spec、plan、tasks、constitution。
+
+## 任务范围与数据变更
+
+多文件实现前按 `karpathy-guidelines` 建任务范围快照，收尾运行 `scripts/util-verify-task-scope.py check`。越界不得自行扩大白名单。
+
+数据库变更沿用现有唯一迁移体系；先读后端 Skill 的 `references/database-migrations.md`。本项目骨架不安装 Alembic、不自动连接或同步数据库。
