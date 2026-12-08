@@ -145,7 +145,9 @@ scripts/upgrade-existing-project.sh /path/to/existing-project --dry-run
 
 迁移协作规范已合入 `backend-development`，验收要求合入 `project-verification`：关注迁移历史不可改写、分支冲突、空库初始化、带数据升级、幂等执行及环境授权。详见[数据库迁移协作规范](assets/templates/omni-platform/.agents/skills/backend-development/references/database-migrations.md)。目录存在、Skill 安装成功和生成 SQL，都不等于表结构已同步。
 
-本轮审查保留 **16 个实体 Skill / 8 个 baseline / 8 个 Profile**；修复后端开发元数据误触发审查的职责混用，不删除有独立用途的设计、实现和审查能力。见[重复职责审查](docs/测试与验收/report-Skill重复职责审查-20260928.md)。
+2026-09-28 审查时保留 **16 个实体 Skill / 8 个 baseline / 8 个 Profile**；修复后端开发元数据误触发审查的职责混用，不删除有独立用途的设计、实现和审查能力。见[重复职责审查](docs/测试与验收/report-Skill重复职责审查-20260928.md)。
+
+当前母版随新项目复制 **20 个实体 Skill / 8 个 baseline / 12 个 Profile**。新增 Hallmark、Jakub’s Skills、Frontend Slides、AI Website Cloner 四个场景入口，不是所有页面都同时使用。见[场景与自动选择](references/codex-project-skills.md#页面技能按场景自动选择)。
 
 ### 8类动态 UI Profile
 

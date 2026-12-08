@@ -1,0 +1,44 @@
+"""Verify page-skill availability and routing in an actual offline scaffold."""
+import json
+from pathlib import Path
+import subprocess
+import tempfile
+import unittest
+
+ROOT = Path(__file__).resolve().parents[1]
+SCENARIOS = {
+    "brand-landing": "hallmark",
+    "interface-polish": "jakub-interface",
+    "presentation": "frontend-slides",
+    "reference-rebuild": "clone-website",
+}
+
+
+class ScenarioScaffold(unittest.TestCase):
+    def test_scaffold(self):
+        scratch = ROOT / "tmp"
+        scratch.mkdir(exist_ok=True)
+        with tempfile.TemporaryDirectory(dir=scratch) as folder:
+            def run(*args):
+                return subprocess.check_output(args, text=True)
+            run("bash", ROOT / "scripts/create-platform-project.sh",
+                "scenario-check-platform", folder, "Scenario Check", "技能验收")
+            project = Path(folder) / "scenario-check-platform"
+            skills = project / ".agents/skills"
+            manifest = json.loads((skills / "manifest.json").read_text())
+            self.assertEqual(len(manifest["baseline"]), 8)
+            self.assertIn("STATE=agent_ready_done", run("bash", project / "scripts/util-verify-agent-skills.sh"))
+            command = ["bash", project / "scripts/util-select-agent-profiles.sh",
+                       "--surface", "standard", "--stack", "react", "--motion", "none", "--phase", "build"]
+            for scenario, name in SCENARIOS.items():
+                with self.subTest(scenario=scenario):
+                    self.assertTrue((skills / name / "SKILL.md").is_file())
+                    self.assertTrue((skills / name / "LICENSE").is_file())
+                    self.assertIn(name, manifest["optional_skills"])
+                    out = run(*command, "--scenario", scenario).splitlines()
+                    self.assertEqual([k for k in SCENARIOS.values() if "SKILL="+k in out], [name])
+            for extra in ([], ["--artifact", "prototype"]):
+                out = run(*command, *extra).splitlines()
+                self.assertFalse(any("SKILL="+k in out for k in SCENARIOS.values()))
+            with self.assertRaises(subprocess.CalledProcessError):
+                run(*command, "--scenario", "unknown")

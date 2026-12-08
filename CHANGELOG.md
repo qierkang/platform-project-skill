@@ -6,6 +6,8 @@ All notable changes to this project are documented here. Format based on [Keep a
 
 ## [Unreleased]
 
+- New scaffolds include four offline, pinned page-design Skills selected by deliverable. The eight baseline Skills remain unchanged.
+
 ### 0.9.0 local hardening (2026-09-28; not released)
 - Upgrade, Spec Kit and template-sync entrypoints now default to plans; explicit apply supports hash-bound review, per-path no-follow checks, ignore rules, conflict detection, project locks, verified receipts and file rollback.
 - Source validation precedes template replacement/deletion. Spec Kit runs only in isolated project-local staging with argument-array invocation, fail-closed status checks and existing-artifact preservation.

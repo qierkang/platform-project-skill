@@ -29,7 +29,11 @@
     "speckit-plan",
     "speckit-specify",
     "speckit-tasks",
-    "speckit-taskstoissues"
+    "speckit-taskstoissues",
+    "hallmark",
+    "jakub-interface",
+    "frontend-slides",
+    "clone-website"
   ],
   "selection": {
     "required_facts": [
@@ -82,7 +86,17 @@
       "ui-prototype-html",
       "motion-gsap",
       "motion-gsap-advanced",
-      "ui-polish"
+      "ui-polish",
+      "brand-landing",
+      "interface-polish",
+      "presentation",
+      "reference-rebuild"
+    ],
+    "page_scenarios": [
+      "brand-landing",
+      "interface-polish",
+      "presentation",
+      "reference-rebuild"
     ]
   },
   "profiles": {
@@ -251,6 +265,38 @@
         "ui-visual-premium",
         "ui-mobile-premium"
       ]
+    },
+    "brand-landing": {
+      "kind": "composable",
+      "description": "Use for distinctive brand landing pages, art direction, marketing homepage redesign and anti-template visual style. 品牌落地页、展示页、去模板感。",
+      "skills": [
+        "hallmark"
+      ],
+      "conflicts_with": []
+    },
+    "interface-polish": {
+      "kind": "composable",
+      "description": "Use for dashboard interface polish, cards, spacing, typography, hierarchy, accessibility, controls and microinteractions. 工作台、卡片列表、字号间距、可读性、交互打磨。",
+      "skills": [
+        "jakub-interface"
+      ],
+      "conflicts_with": []
+    },
+    "presentation": {
+      "kind": "composable",
+      "description": "Use for HTML slide decks, presentations, slide-based pitches, PPTX to web and keyboard navigation. 网页演示文稿、路演、幻灯片。",
+      "skills": [
+        "frontend-slides"
+      ],
+      "conflicts_with": []
+    },
+    "reference-rebuild": {
+      "kind": "composable",
+      "description": "Use for authorized reference website replication, URL to responsive layout, screenshot recreation and visual comparison. 参考网站、截图还原、对照复刻。",
+      "skills": [
+        "clone-website"
+      ],
+      "conflicts_with": []
     }
   },
   "vendor_lock": "../vendor-skills.lock.json",

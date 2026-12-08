@@ -1,0 +1,6 @@
+interface:
+  display_name: "Jakub’s Skills"
+  short_description: "Use for dashboard interface polish, cards, spacing, typography, hierarchy, accessibility, controls and microinteractions"
+  default_prompt: "按项目场景使用 $jakub-interface，先核对目标和已有设计系统。"
+policy:
+  allow_implicit_invocation: true

@@ -1,0 +1,6 @@
+interface:
+  display_name: "Hallmark"
+  short_description: "Use for distinctive brand landing pages, art direction, marketing homepage redesign and anti-template visual style"
+  default_prompt: "按项目场景使用 $hallmark，先核对目标和已有设计系统。"
+policy:
+  allow_implicit_invocation: true

@@ -9,9 +9,10 @@ MOTION=""
 PHASE=""
 ARTIFACT="implementation"
 FORMAT="text"
+SCENARIO=""
 
 usage() {
-  echo "usage: util-select-agent-profiles.sh --surface <admin|data|brand|standard|mobile> --stack <react|other> --motion <none|micro|rich|advanced> --phase <plan|build|review> [--artifact <implementation|prototype|wireframe|design-system>] [--json]" >&2
+  echo "usage: util-select-agent-profiles.sh --surface <admin|data|brand|standard|mobile> --stack <react|other> --motion <none|micro|rich|advanced> --phase <plan|build|review> [--artifact <implementation|prototype|wireframe|design-system>] [--scenario <brand-landing|interface-polish|presentation|reference-rebuild>] [--json]" >&2
 }
 
 while [[ $# -gt 0 ]]; do
@@ -21,6 +22,7 @@ while [[ $# -gt 0 ]]; do
     --motion) MOTION="${2:-}"; shift 2 ;;
     --phase) PHASE="${2:-}"; shift 2 ;;
     --artifact) ARTIFACT="${2:-}"; shift 2 ;;
+    --scenario) SCENARIO="${2:-}"; shift 2 ;;
     --json) FORMAT="json"; shift ;;
     -h|--help) usage; exit 0 ;;
     *) echo "error: unsupported argument: $1" >&2; usage; exit 2 ;;
@@ -29,7 +31,7 @@ done
 
 [[ -n "$SURFACE" && -n "$STACK" && -n "$MOTION" && -n "$PHASE" ]] || { usage; exit 2; }
 
-node - "$MANIFEST" "$SURFACE" "$STACK" "$MOTION" "$PHASE" "$ARTIFACT" "$FORMAT" <<'NODE'
+node - "$MANIFEST" "$SURFACE" "$STACK" "$MOTION" "$PHASE" "$ARTIFACT" "$FORMAT" "$SCENARIO" <<'NODE'
 const fs = require('node:fs')
 const args = process.argv.slice(2)
 const manifest = JSON.parse(fs.readFileSync(args[0], 'utf8'))
@@ -64,6 +66,16 @@ else {
   if (motion === 'rich') profiles.push('motion-gsap')
   if (motion === 'advanced') profiles.push('motion-gsap-advanced')
   if (phase === 'review') profiles.push('ui-polish')
+}
+
+const scenario = args[7]
+if (scenario) {
+  assertChoice(scenario, selection.page_scenarios, 'scenario')
+  if (artifact !== 'implementation') {
+    console.error('Page scenarios apply to implementation deliverables, not isolated prototypes.')
+    process.exit(2)
+  }
+  profiles.push(scenario)
 }
 
 for (let i = 0; i < profiles.length; i += 1) {

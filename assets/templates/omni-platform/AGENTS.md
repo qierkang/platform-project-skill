@@ -167,3 +167,16 @@ docs/
 多文件实现前按 `karpathy-guidelines` 建任务范围快照，收尾运行 `scripts/util-verify-task-scope.py check`。越界不得自行扩大白名单。
 
 数据库变更沿用现有唯一迁移体系；先读后端 Skill 的 `references/database-migrations.md`。本项目骨架不安装 Alembic、不自动连接或同步数据库。
+
+### 页面技能按场景自动选择
+
+不要求用户点名技能；根据实际交付物给 `scripts/util-select-agent-profiles.sh` 补充至多一个 `--scenario`，读取对应项目级 SKILL.md：
+
+| 场景 | 参数 | 技能 |
+|---|---|---|
+| 品牌首页、营销落地页需要视觉方向 | brand-landing | hallmark |
+| 现有管理台、表单或卡片的可读性与交互打磨 | interface-polish | jakub-interface |
+| 交付逐页播放的 HTML 演示或路演稿 | presentation | frontend-slides |
+| 按有权复用的参考站或截图还原页面 | reference-rebuild | clone-website |
+
+优先按交付物区分：演示不是普通网页；明确要求还原时不另作风格重构。其他实现任务不传此参数；普通原型、线框图与设计系统预览沿用 Baoyu 原型流程，不叠加场景技能。纯后端工作不走 UI 路由。

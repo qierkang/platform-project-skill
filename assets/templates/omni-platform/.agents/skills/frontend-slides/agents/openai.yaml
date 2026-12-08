@@ -1,0 +1,6 @@
+interface:
+  display_name: "Frontend Slides"
+  short_description: "Use for HTML slide decks, presentations, slide-based pitches, PPTX to web and keyboard navigation"
+  default_prompt: "按项目场景使用 $frontend-slides，先核对目标和已有设计系统。"
+policy:
+  allow_implicit_invocation: true

@@ -13,3 +13,11 @@ Generated projects contain reviewed project-local guidance adapted from or infor
 | JimLiu baoyu-design | Copyright 2026 Jim Liu 宝玉 | MIT | Isolated HTML prototype and design-system preview workflow |
 
 Upstream repositories remain the authoritative license sources. Preserve this notice and vendor-skills.lock.json when redistributing the generated project Skills.
+
+- [hallmark](https://github.com/Nutlope/hallmark/tree/04977e15f3dfd6ee4b74c887dac3eb52665d6c92) — MIT; see `skills/hallmark/LICENSE`.
+
+- [jakub-interface](https://github.com/jakubkrehel/skills/tree/102958398bc713f27ac352d84c0d3efce0544e95) — MIT; see `skills/jakub-interface/LICENSE`.
+
+- [frontend-slides](https://github.com/zarazhangrui/frontend-slides/tree/9906a34d640d2111f724544cbc50f7f130569ae1) — MIT; see `skills/frontend-slides/LICENSE`.
+
+- [clone-website](https://github.com/JCodesMore/ai-website-cloner-template/tree/14085f8ba2a15b5e7f509c78dfc4017dbbfced6d) — MIT; see `skills/clone-website/LICENSE`.
