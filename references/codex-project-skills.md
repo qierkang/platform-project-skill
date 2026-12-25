@@ -40,12 +40,15 @@ Optional project Skills are bundled and validated but are not baseline defaults:
 - taste-visual-direction
 - ui-ux-pro-max-design-system
 - data-product-ux
+- frontend-interaction-components
 - gsap-motion
 - gsap-motion-advanced
 - impeccable-ui-polish
 - baoyu-design-prototyping
 
 No Profile may install a global MCP, provider hook, proxy, background service, or user configuration. Ant Design and GSAP dependencies remain opt-in until real implementation requires them.
+
+`ui-interaction-components` is added automatically only for `artifact=implementation` and selects `frontend-interaction-components`. It routes production React interaction needs (date, select/radio, toast, command menu, OTP, animated number, carousel, drag sort, upload, table, floating layer) to the right opt-in library. It is guidance: adding the Profile must not install packages. Existing design-system controls and native HTML come first; only a real gap justifies adding a library, and React/Node compatibility must be checked first. The prototype route never loads it.
 
 `taste-visual-direction` is not a copied upstream bundle. It keeps the project design contract authoritative and selectively applies brief inference, Greenfield/Preserve/Overhaul classification, three reasoned dials, anti-template checks, and pre-flight review. It must not import upstream stack defaults, fabricate realistic content, force image-to-code, or bypass Baoyu prototype and formal-image routes.
 

@@ -147,9 +147,9 @@ scripts/upgrade-existing-project.sh /path/to/existing-project --dry-run
 
 2026-09-28 审查时保留 **16 个实体 Skill / 8 个 baseline / 8 个 Profile**；修复后端开发元数据误触发审查的职责混用，不删除有独立用途的设计、实现和审查能力。见[重复职责审查](docs/测试与验收/report-Skill重复职责审查-20260928.md)。
 
-当前母版随新项目复制 **20 个实体 Skill / 8 个 baseline / 12 个 Profile**。新增 Hallmark、Jakub’s Skills、Frontend Slides、AI Website Cloner 四个场景入口，不是所有页面都同时使用。见[场景与自动选择](references/codex-project-skills.md#页面技能按场景自动选择)。
+当前母版随新项目复制 **21 个实体 Skill / 8 个 baseline / 13 个 Profile**。新增 Hallmark、Jakub’s Skills、Frontend Slides、AI Website Cloner 四个场景入口，以及按需接入组件库的生产交互组件 Profile。不是所有页面都同时使用。见[场景与自动选择](references/codex-project-skills.md#页面技能按场景自动选择)。
 
-### 8类动态 UI Profile
+### 动态 UI Profile
 
 Profile 由 surface、stack、motion、phase、artifact 五项事实决定，而不是由 Agent 凭感觉选择。`prototype / wireframe / design-system` 只进入隔离的 Baoyu HTML 工作流；`implementation` 才进入真实项目技术栈。
 
@@ -163,8 +163,11 @@ Profile 由 surface、stack、motion、phase、artifact 五项事实决定，而
 | motion-gsap | 协调过渡、数据变化、丰富交互 | GSAP core、React 生命周期和性能规则 |
 | motion-gsap-advanced | 时间线、滚动叙事、复杂联动 | GSAP Timeline、ScrollTrigger 和高级插件规则 |
 | ui-polish | 已经运行的页面 | Impeccable 安全精修 + findings-first 审查 |
+| ui-interaction-components | 生产 React 的日期、下拉/单选、消息、命令面板、OTP、数字滚动、轮播、拖拽排序、上传、表格、浮层 | `frontend-interaction-components`：先复用既有设计系统或原生控件，按真实缺口选装组件库 |
 
 普通 none/micro 动效优先使用 CSS；只有 rich/advanced 才启用 GSAP。ui-polish 只在页面已经真实运行后使用，因此设计、实现、动效和审查不会争夺同一个决策权。
+
+所有 `artifact=implementation` 路由还会自动叠加 `ui-interaction-components`，原型路由不会加载它。它只提供选型与交互验收规范，不会安装依赖：默认先复用 Ant Design 或原生控件，确有缺口才按需选装 sonner（toast）、cmdk（命令面板）、input-otp（验证码）、@number-flow/react（数字滚动）、embla-carousel-react（轮播）、dnd-kit（拖拽排序）、react-day-picker（日历）、react-dropzone（上传）、@tanstack/react-table（表格）、@floating-ui/react（浮层定位）。每个库的适用边界、版本兼容与交互配方见 [frontend-interaction-components/SKILL.md](assets/templates/omni-platform/.agents/skills/frontend-interaction-components/SKILL.md)。老项目只有显式 `--with-agent-skills` 才会获得这套项目本地规范，同样不会改依赖。
 
 ### 上游能力与 GitHub 来源
 
@@ -209,7 +212,7 @@ Profile 由 surface、stack、motion、phase、artifact 五项事实决定，而
 
     bash scripts/util-select-agent-profiles.sh --surface data --stack react --motion advanced --phase review --artifact implementation
 
-该组合会选择 ui-enterprise-react、motion-gsap-advanced 和 ui-polish，但不会加载移动端 Profile 或无关后端 Skill。
+该组合会选择 ui-enterprise-react、ui-interaction-components、motion-gsap-advanced 和 ui-polish，但不会加载移动端 Profile 或无关后端 Skill。
 
 ## 与同类方案对比
 
@@ -217,7 +220,7 @@ Profile 由 surface、stack、motion、phase、artifact 五项事实决定，而
 
 | 方案 | 目录规范 | 老项目处理 | Skill 路由 | 验证依据 | 跨会话约束 |
 |---|---|---|---|---|---|
-| **Platform Project Skill** | 内置中文母版 | 保守升级脚本 | 8 类 UI Profile 与项目 manifest | 分层脚本与证据契约 | 接手文档、可选 Spec Kit |
+| **Platform Project Skill** | 内置中文母版 | 保守升级脚本 | 确定性 UI Profile 与项目 manifest | 分层脚本与证据契约 | 接手文档、可选 Spec Kit |
 | 手动搭建 | 人工约定 | 人工判断 | 自行配置 | 自行补充 | 自行维护 |
 | 直接复制模板 | 继承模板内容 | 需额外设计迁移边界 | 取决于模板 | 取决于模板 | 取决于模板 |
 | 仅靠会话提示词 | 每次重新描述 | 容易遗漏已有边界 | 随会话决定 | 需另行留证 | 依赖交接完整性 |

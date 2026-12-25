@@ -40,5 +40,5 @@
 
 - reviewer 必须是真实人员或明确责任角色。
 - ci-fixture 只允许在显式回归环境变量开启时使用，不能进入真实项目验收。
-- Profile 名必须存在于项目 manifest；标准页面使用 baseline-only。
+- Profile 名必须存在于项目 manifest；按选择器实际输出登记（生产实现含 ui-interaction-components），不要手写或编造 Profile。
 - 浏览器证据必须是项目内 screenshots/ 或 assets/<subproject>/screenshots/ 下的真实文件。

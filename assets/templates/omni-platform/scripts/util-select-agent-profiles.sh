@@ -63,6 +63,9 @@ else {
   else if (surface === 'brand') profiles.push('ui-visual-premium')
   else if (surface === 'mobile') profiles.push('ui-mobile-premium')
 
+  // Production UI work always loads interaction-component guidance; it adds no dependency by itself.
+  profiles.push('ui-interaction-components')
+
   if (motion === 'rich') profiles.push('motion-gsap')
   if (motion === 'advanced') profiles.push('motion-gsap-advanced')
   if (phase === 'review') profiles.push('ui-polish')

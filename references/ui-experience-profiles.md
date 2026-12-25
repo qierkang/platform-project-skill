@@ -29,7 +29,8 @@ Run the generated project selector with all five facts. `artifact` defaults to `
 | admin or data plus another framework | ui-data-framework-neutral |
 | brand or showcase | ui-visual-premium |
 | mobile or H5 | ui-mobile-premium |
-| standard | baseline frontend-development only |
+| standard | baseline frontend-development (no primary UI Profile) |
+| any production implementation (`artifact=implementation`) | add ui-interaction-components |
 | rich motion | add motion-gsap |
 | advanced motion | add motion-gsap-advanced |
 | review phase | add ui-polish |
@@ -37,6 +38,8 @@ Run the generated project selector with all five facts. `artifact` defaults to `
 None and micro motion use CSS or native behavior first. UI polish is never an initial design source.
 
 `ui-prototype-html` uses the reviewed Baoyu Design adaptation and writes only to `docs/架构与设计/原型/`. It may inspect the real project design system, but it must not change production source, dependencies, or build tools. Once the user approves a prototype, switch to `artifact=implementation` for real application work.
+
+`ui-interaction-components` is always added for `artifact=implementation` and never for the isolated prototype route. It selects the `frontend-interaction-components` Skill: reuse the existing design system or native controls first, then opt in only to the listed component library the task actually needs (toast, command menu, OTP, animated number, carousel, drag sort, calendar, upload, table, anchored floating layer). It is guidance only and must not install dependencies, scaffold package changes, or alter the existing component system by itself.
 
 ## Quality Boundary
 

@@ -27,7 +27,7 @@ Create a new `*-platform` project that closely follows `assets/templates/omni-pl
 5. 在派生项目根运行 scripts/util-verify-agent-skills.sh --baseline 与 --profiles，两者都必须看到 STATE=agent_ready_done。
 6. 运行 scripts/util-verify-frontend-experience.sh --contract，必须看到 STATE=frontend_experience_contract_done；该状态只证明验收机制存在，不代表页面体验已完成。
 7. 用 scripts/util-select-agent-profiles.sh 验证两条路由：
-   - `--artifact implementation` 的 data/react/micro/plan 选择 ui-enterprise-react 且不会加载 GSAP；
+   - `--artifact implementation` 的 data/react/micro/plan 选择 ui-enterprise-react 与 ui-interaction-components 且不会加载 GSAP；
    - `--artifact prototype` 只选择 ui-prototype-html 与 baoyu-design-prototyping，不加载 frontend-development、GSAP 或 ui-polish。
 8. 确认 `AGENTS.md` 只负责常驻项目规则和 Skill 路由，专项工作流以 `.agents/skills/` 为单一真值源。
    - 根 `AGENTS.md`：项目结构、全局边界、Skill 路由。

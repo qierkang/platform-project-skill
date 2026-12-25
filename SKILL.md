@@ -36,6 +36,7 @@ When a path is provided, run `scripts/inspect-project.sh <path>` before choosing
 - Prefer shared PostgreSQL and Redis. Use standalone containers only when shared infrastructure is unavailable or isolation is explicit.
 - README images use direct Markdown; social preview PNG must remain below 1 MiB.
 - Public publishing, repository metadata, commits, tags, pushes, and releases require explicit approval.
+- WorkBuddy packaging must distinguish ordinary Skill ZIPs from Expert packages. For ordinary Skills, follow `references/workbuddy-skill-packaging.md`; do not require `.codebuddy-plugin/plugin.json` unless the target is explicitly the Expert upload flow.
 - Project governance and complex feature delivery use the optional Spec Kit route in `references/spec-kit-rules.md`.
 - Natural language such as “梳理项目原则 / 定项目方向” routes to constitution-only and must stop before code changes.
 - Natural language such as “按项目规范规划” routes to specify → plan → tasks; implementation requires explicit authorization.

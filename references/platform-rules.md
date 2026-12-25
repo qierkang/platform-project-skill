@@ -66,9 +66,6 @@ Detailed ownership and compatibility rules are defined in `docs-structure-rules.
 - Do not inspect `node_modules`, `dist`, `tmp`, screenshots, or generated caches unless needed.
 - For architecture questions, read `graphify-out/GRAPH_REPORT.md` first when it exists.
 
-## Author Rule
+## README Attribution
 
-Project-level README files must include:
-
-- `xyqierkang@gmail.com`
-- `https://github.com/qierkang`
+Do not add a personal author, GitHub profile, or contact email to generated README files by default. Preserve license-required notices and third-party attribution.

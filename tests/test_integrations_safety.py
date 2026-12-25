@@ -208,9 +208,11 @@ if args[:2]==['integration','install']:
         root = ROOT / "assets/templates/omni-platform/.agents/skills"
         manifest = json.loads((root / "manifest.json").read_bytes())
         skills = sorted(root.glob("*/SKILL.md"))
-        self.assertEqual(len(skills), 20)
+        self.assertEqual(len(skills), 21)
         self.assertEqual(len(manifest["baseline"]), 8)
-        self.assertEqual(len(manifest["profiles"]), 12)
+        self.assertEqual(len(manifest["profiles"]), 13)
+        self.assertIn("ui-interaction-components", manifest["profiles"])
+        self.assertTrue((root / "frontend-interaction-components" / "SKILL.md").is_file())
         self.assertEqual(len({hashlib.sha256(skill.read_bytes()).hexdigest() for skill in skills}), len(skills))
         self.assertFalse((root / "database-migrations").exists())
         self.assertFalse((ROOT / "assets/templates/omni-platform/database/alembic.ini").exists())

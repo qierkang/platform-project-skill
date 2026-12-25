@@ -22,9 +22,7 @@ omni-platform-mobile/    移动端基线（H5 / 移动 Web）
 - `assets/`：存放架构图、设计图、流程图和视觉资产
 - `docs/`：存放需求、设计、架构、测试、部署、接口与过程文档
 - `README.md`：必须按共享模板生成并通过 gate
-- 所有项目级 `README.md` 必须包含作者信息：
-  - 作者：`xyqierkang@gmail.com`
-  - GitHub：`https://github.com/qierkang`
+- 项目 README 默认不添加个人作者、GitHub 主页或联系邮箱；保留许可证要求的版权及第三方署名。
 - `AGENTS.md`：面向 Codex 的项目接手口径
 - `CLAUDE.md`：面向 Claude / 通用模型的项目接手口径
 - `.agents/skills/`：面向 Codex 的项目级 Skill 单一真值源；按任务匹配后再读取完整 `SKILL.md`
@@ -107,6 +105,7 @@ docs/
 | `project-verification` | 构建、测试、Docker、HTTP、浏览器验证 |
 | `handoff-project-safe` | 阶段收口、会话切换和项目内交接 |
 | `ui-experience-orchestrator` | 页面设计或实现前选择唯一主 UI Profile，并按需叠加动效与精修 |
+| `frontend-interaction-components` | 生产 React 页面的日期、下拉/单选、toast、命令面板、OTP、数字滚动、轮播、拖拽排序、上传、表格、浮层等交互组件选型与验收 |
 | `taste-visual-direction` | 品牌展示或移动 H5 的生产 UI 方向；先记录 Design Read、变更模式和三个视觉调节值，不接管原型或正式图片 |
 | `baoyu-design-prototyping` | 高保真 HTML 原型、线框、交互探索和设计系统预览；不得作为生产代码或正式图片 |
 
@@ -121,6 +120,7 @@ docs/
 - `SKILL.md` 只保留触发条件和执行骨架，详细清单放在 Skill 自己的 `references/`。
 - 修改任意项目 Skill 后运行 `pnpm verify:agents`；验证初始化必需集合时运行 `pnpm verify:agents:baseline`。
 - UI 工作开始前必须确定 surface、stack、motion、phase、artifact，并运行 scripts/util-select-agent-profiles.sh；prototype/wireframe/design-system 只选 ui-prototype-html，implementation 才进入生产 UI Profile。
+- implementation 自动叠加 `ui-interaction-components`：先复用既有设计系统或原生控件，再按真实缺口选择 sonner、cmdk、input-otp、number-flow、embla-carousel、dnd-kit、react-day-picker、react-dropzone、TanStack Table、Floating UI 中的合适库；不得一次装齐，不得把 cmdk 当表单下拉。初始化与 `--with-agent-skills` 升级只带规范，不安装依赖。
 - Ant Design 只用于 React 管理端或数据产品；移动端和既有其他组件体系不得被强制替换。
 - rich/advanced 动效才启用 GSAP；none/micro 优先 CSS。ui-polish 只在真实页面运行后启用。
 - `ui-visual-premium` 或 `ui-mobile-premium` 加载 Taste 时，已有项目默认 `Redesign - Preserve`；不得静默改路由、导航、表单字段、埋点、品牌或法律文案，正式实现前先更新 `docs/架构与设计/DESIGN.md`。

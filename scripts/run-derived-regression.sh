@@ -213,7 +213,8 @@ brand_profile_output="$(bash "$PROJECT/scripts/util-select-agent-profiles.sh" \
 [[ "$brand_profile_output" == *"PROFILE=ui-visual-premium"* ]]
 [[ "$brand_profile_output" == *"SKILL=taste-visual-direction"* ]]
 micro_profile_output="$(bash "$PROJECT/scripts/util-select-agent-profiles.sh"   --surface standard --stack react --motion micro --phase build)"
-[[ "$micro_profile_output" == *"PROFILE=baseline-only"* ]]
+[[ "$micro_profile_output" == *"PROFILE=ui-interaction-components"* ]]
+[[ "$micro_profile_output" == *"SKILL=frontend-interaction-components"* ]]
 [[ "$micro_profile_output" != *"motion-gsap"* ]]
 framework_neutral_output="$(bash "$PROJECT/scripts/util-select-agent-profiles.sh"   --surface data --stack other --motion none --phase plan)"
 [[ "$framework_neutral_output" == *"PROFILE=ui-data-framework-neutral"* ]]
@@ -225,6 +226,8 @@ prototype_profile_output="$(bash "$PROJECT/scripts/util-select-agent-profiles.sh
 [[ "$prototype_profile_output" != *"PROFILE=motion-gsap"* ]]
 [[ "$prototype_profile_output" != *"PROFILE=motion-gsap-advanced"* ]]
 [[ "$prototype_profile_output" != *"PROFILE=ui-polish"* ]]
+[[ "$prototype_profile_output" != *"PROFILE=ui-interaction-components"* ]]
+[[ "$prototype_profile_output" != *"SKILL=frontend-interaction-components"* ]]
 design_system_profile_output="$(bash "$PROJECT/scripts/util-select-agent-profiles.sh" \
   --surface brand --stack other --motion none --phase plan --artifact design-system)"
 [[ "$design_system_profile_output" == *"PROFILE=ui-prototype-html"* ]]

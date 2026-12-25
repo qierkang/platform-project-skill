@@ -1,0 +1,4 @@
+interface:
+  display_name: "Frontend Interaction Components"
+  short_description: "Route React UI needs to the right opt-in interaction component library"
+  default_prompt: "Use $frontend-interaction-components to choose and verify the right interaction component for this production React UI."

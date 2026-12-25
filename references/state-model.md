@@ -36,6 +36,7 @@
 - 每个发现的 Skill 都被 baseline 或 Profile 声明。
 - 所有 Skill 的 name、description、agents/openai.yaml 和相对路径有效。
 - UI Profile 的类型、Skill 引用、冲突关系和 surface/stack/motion/phase/artifact 确定性选择字段有效。
+- `artifact=implementation` 会自动叠加 `ui-interaction-components`（生产交互组件规范，不安装依赖）；`artifact=prototype` 不得选择它。
 - `artifact=prototype` 只选择 ui-prototype-html 与 baoyu-design-prototyping；不得加载生产 frontend-development、GSAP 或 ui-polish。
 - vendor lock 固定来源提交和许可证，并明确关闭自动安装、自动更新、全局 MCP 和 provider hooks。
 - scripts/util-verify-agent-skills.sh --baseline 与 --profiles 均输出 STATE=agent_ready_done。

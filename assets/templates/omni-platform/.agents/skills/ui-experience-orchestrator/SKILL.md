@@ -1,6 +1,6 @@
 ---
 name: ui-experience-orchestrator
-description: Route UI work to the correct HTML prototype, production implementation, data-experience, motion, and polish skills. Use before designing or implementing a page, interaction, dashboard, mobile surface, design system, or visual redesign so only compatible Profiles guide the work.
+description: Route UI work to the correct HTML prototype, production implementation, data-experience, interaction-component, motion, and polish skills. Use before designing or implementing a page, interaction, dashboard, mobile surface, design system, or visual redesign so only compatible Profiles guide the work.
 ---
 
 # UI Experience Orchestrator
@@ -24,8 +24,9 @@ Run scripts/util-select-agent-profiles.sh with all five facts when available. In
 1. Explicit user requirements and accessibility needs.
 2. Existing AGENTS.md, docs/架构与设计/DESIGN.md, tokens, and component system.
 3. For prototype, wireframe, or design-system artifacts: `ui-prototype-html` only.
-4. For implementation: one primary UI Profile and one optional motion Profile.
+4. For implementation: one primary UI Profile (or baseline `frontend-development` for `standard`) plus the `ui-interaction-components` Profile and an optional motion Profile.
 5. ui-polish only after a running production implementation exists.
+6. For production React interaction components — date picker, select/radio, toast, command menu, OTP, animated number, carousel, drag sort, upload, table, popover — load `frontend-interaction-components` and its matrix/recipes. Reuse the existing design system or native control before adding a dependency; loading that Skill installs nothing.
 
 ## Experience Contract
 

@@ -204,9 +204,18 @@ class UpgradeTests(unittest.TestCase):
         manifest = json.loads(location.read_bytes())
         self.assertEqual(manifest["schema_version"], 3)
         self.assertEqual(len(manifest["baseline"]), 8)
+        self.assertIn("ui-interaction-components", manifest["profiles"])
+        self.assertTrue((location.parent / "frontend-interaction-components/SKILL.md").is_file())
         self.assertEqual(manifest["custom_setting"], "keep")
         self.assertIn("business-rules", manifest["optional_skills"])
         self.assertEqual(custom.read_text(), "custom business instructions")
+        route = subprocess.check_output([
+            "bash", str(self.project / "scripts/util-select-agent-profiles.sh"),
+            "--surface", "data", "--stack", "react", "--motion", "micro",
+            "--phase", "build", "--artifact", "implementation",
+        ], text=True)
+        self.assertIn("PROFILE=ui-interaction-components", route)
+        self.assertIn("SKILL=frontend-interaction-components", route)
         second = json.loads(self.run_cli("--with-agent-skills", "--json").stdout)
         self.assertTrue(all(item["action"] == "keep" for item in second["entries"]))
 

@@ -248,11 +248,6 @@ pnpm dev
 - 服务端依赖：[`../omni-platform-server/README.md`](../omni-platform-server/README.md)
 - 移动端同级工程：[`../omni-platform-mobile/README.md`](../omni-platform-mobile/README.md)
 
-## 👤 作者
-
-- 作者：`xyqierkang@gmail.com`
-- GitHub：[https://github.com/qierkang](https://github.com/qierkang)
-
 ## 📄 许可证
 
 当前项目默认按内部模板仓库使用，许可证口径以根项目为准。

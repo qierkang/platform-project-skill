@@ -11,8 +11,20 @@ Generated projects contain reviewed project-local guidance adapted from or infor
 | Ant Design | Copyright 2015-present Ant UED | MIT | Opt-in React component integration guidance |
 | Matt Pocock skills | Copyright 2026 Matt Pocock | MIT | Project-local Handoff adaptation |
 | JimLiu baoyu-design | Copyright 2026 Jim Liu 宝玉 | MIT | Isolated HTML prototype and design-system preview workflow |
+| sonner | Copyright 2023 Emil Kowalski | MIT | Toast interaction guidance (opt-in) |
+| cmdk | Copyright 2022 Paco Coursey | MIT | Command menu interaction guidance (opt-in) |
+| input-otp | Copyright 2024 Guilherme Rodz | MIT | OTP input interaction guidance (opt-in) |
+| number-flow | Copyright 2024 Maxwell Barvian | MIT | Animated number interaction guidance (opt-in) |
+| embla-carousel | Copyright David Jerleke | MIT | Carousel interaction guidance (opt-in) |
+| dnd-kit | Copyright 2021 Claudéric Demers | MIT | Drag-and-drop sorting guidance (opt-in) |
+| react-day-picker | Copyright 2014-2026 Giampaolo Bellavite and contributors | MIT | Calendar interaction guidance (opt-in) |
+| react-dropzone | Copyright 2018 Param Aggarwal | MIT | File upload interaction guidance (opt-in) |
+| TanStack Table | Copyright 2016 Tanner Linsley | MIT | Headless table interaction guidance (opt-in) |
+| Floating UI | Copyright 2021 Floating UI contributors | MIT | Floating layer positioning guidance (opt-in) |
 
 Upstream repositories remain the authoritative license sources. Preserve this notice and vendor-skills.lock.json when redistributing the generated project Skills.
+
+The local `frontend-interaction-components` Skill is original guidance informed by these libraries' public documentation and package metadata. No upstream code or Skill text is bundled. Library versions and peer/engine ranges are a reviewed snapshot; dependency installation stays opt-in in the owning frontend task.
 
 - [hallmark](https://github.com/Nutlope/hallmark/tree/04977e15f3dfd6ee4b74c887dac3eb52665d6c92) — MIT; see `skills/hallmark/LICENSE`.
 

@@ -121,9 +121,8 @@ After the top structure, keep these sections in this order unless the project ty
     - for a new repository, publish the validated baseline first, add the real chart with `scripts/add-star-history.sh`, then validate and push a second documentation commit.
 20. `## 许可证`
     - license name and copyright owner.
-21. `## 作者`
-    - include `xyqierkang@gmail.com`.
-    - include `https://github.com/qierkang`.
+
+Do not copy the exemplar’s personal author or contact details into generated README files.
 
 ## Visual And Badge Rules
 

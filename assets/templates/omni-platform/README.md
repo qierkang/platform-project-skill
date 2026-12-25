@@ -59,12 +59,12 @@
 - **共享基础设施优先**：根目录预置 `docker-compose.yml`，默认复用共享 PostgreSQL / Redis；只有共享服务不可用时才启用独立容器 profile。
 - **适合继续二开**：当前既能做测试模板，也能继续派生真实业务平台项目。
 - **根级统一命令**：已经补齐 `pnpm doctor / install:all / build / docker:up / docker:down` 这类母版级统一入口。
-- **高级 UI Profile**：HTML 原型自动选择 Baoyu Design；真实实现再按页面类型选择 Ant Design、Taste、UI UX Pro Max、数据产品 UX、GSAP 和安全精修能力，不把原型与生产规则同时触发。
+- **高级 UI Profile**：HTML 原型自动选择 Baoyu Design；真实实现再按页面类型选择 Ant Design、Taste、UI UX Pro Max、数据产品 UX、交互组件规范、GSAP 和安全精修能力，不把原型与生产规则同时触发。
 - **体验证据门禁**：真实页面交付必须覆盖桌面/移动、数据状态、键盘焦点、减少动效、布局稳定和动效清理。
 
 ## 🤖 内置 AI 开发与高级 UI/UX 能力
 
-本项目不是只有目录骨架。初始化时已经注入8个基础 Skill、8类动态 UI Profile、外部来源锁和前端体验验收契约。Agent 会先判断页面类型、技术栈、动效等级、开发阶段和产物类型，再加载最小且兼容的能力组合。
+本项目不是只有目录骨架。初始化时已经注入8个基础 Skill、按需组合的动态 UI Profile、外部来源锁和前端体验验收契约。Agent 会先判断页面类型、技术栈、动效等级、开发阶段和产物类型，再加载最小且兼容的能力组合。
 
 基础 Skill 覆盖 karpathy-guidelines、前端开发与审查、后端开发与审查、项目验证、安全 Handoff 和 UI Experience Orchestrator；专项设计、数据与动效能力只在对应 Profile 中加载。
 
@@ -80,8 +80,11 @@
 | 丰富动效 | motion-gsap | GSAP 生命周期、性能和减少动效 |
 | 时间线与滚动联动 | motion-gsap-advanced | Timeline、ScrollTrigger 和高级动效 |
 | 页面完成后的精修 | ui-polish | Impeccable 安全审查与精修 |
+| 生产 React 交互组件 | ui-interaction-components | 先复用设计系统或原生控件；按真实缺口接入 sonner、cmdk、input-otp、number-flow、embla-carousel、dnd-kit、react-day-picker、react-dropzone、TanStack Table、Floating UI |
 
 none/micro 动效默认使用 CSS；rich/advanced 才使用 GSAP。Ant Design 只用于 React 企业端，不会强制进入移动端或其他框架。
+
+所有 `artifact=implementation` 路由都会自动叠加 `ui-interaction-components`，原型路由不加载。该 Profile 只提供组件选型、交互配方和验收要求（见 `.agents/skills/frontend-interaction-components/SKILL.md`），不会在初始化或升级时安装依赖；日期、下拉/单选优先用既有设计系统或原生控件，确实是能力缺口时才按需安装对应库，并先检查 React/Node 兼容范围。
 
 ### 能力来源
 
@@ -96,6 +99,8 @@ none/micro 动效默认使用 CSS；rich/advanced 才使用 GSAP。Ant Design �
 | Baoyu Design | [github.com/JimLiu/baoyu-design](https://github.com/JimLiu/baoyu-design) | 隔离的高保真 HTML 原型、线框和设计系统预览 |
 
 这些能力是经过审查的项目级安全适配，不会自动运行上游安装器、Hook、全局 MCP 或修改用户配置。来源 commit、许可证、本地 SHA256 和第三方声明分别记录在 .agents/vendor-skills.lock.json 与 .agents/VENDOR-NOTICES.md。
+
+交互组件库 sonner、cmdk、input-otp、number-flow、embla-carousel、dnd-kit、react-day-picker、react-dropzone、TanStack Table、Floating UI 同样以固定的来源 commit 和许可证登记在 vendor lock 中，是本地编写的按需选型规范，不复制上游代码。
 
 ### 使用方式
 
@@ -435,11 +440,6 @@ docker compose --profile standalone-infra up -d --build
 - 当前版本：`1.0.0-alpha`
 - 版本定位：平台型项目初始化模板验证版
 - 下一步建议：把该模板继续沉淀为可复用的正式平台母版
-
-## 👤 作者
-
-- 作者：`xyqierkang@gmail.com`
-- GitHub：[https://github.com/qierkang](https://github.com/qierkang)
 
 ## 📄 许可证
 

@@ -7,6 +7,7 @@ All notable changes to this project are documented here. Format based on [Keep a
 ## [Unreleased]
 
 - New scaffolds include four offline, pinned page-design Skills selected by deliverable. The eight baseline Skills remain unchanged.
+- Added the implementation-only `ui-interaction-components` Profile and `frontend-interaction-components` Skill. Production React routes now receive opt-in routing and interaction recipes for sonner, cmdk, input-otp, number-flow, embla-carousel, dnd-kit, react-day-picker, react-dropzone, TanStack Table, and Floating UI. Existing design-system/native controls remain first, dependency installation stays opt-in, and existing projects receive the guidance only through `--with-agent-skills`.
 
 ### 0.9.0 local hardening (2026-09-28; not released)
 - Upgrade, Spec Kit and template-sync entrypoints now default to plans; explicit apply supports hash-bound review, per-path no-follow checks, ignore rules, conflict detection, project locks, verified receipts and file rollback.

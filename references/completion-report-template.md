@@ -23,8 +23,8 @@
 - util-verify-agent-skills.sh --baseline → STATE=agent_ready_done
 - util-verify-agent-skills.sh --profiles → STATE=agent_ready_done
 - util-verify-frontend-experience.sh --contract → STATE=frontend_experience_contract_done
-- UI implementation 路由：surface=data/stack=react/motion=micro/phase=plan/artifact=implementation → ui-enterprise-react
-- HTML prototype 路由：surface=data/stack=react/motion=advanced/phase=review/artifact=prototype → ui-prototype-html（无 frontend-development/GSAP/ui-polish）
+- UI implementation 路由：surface=data/stack=react/motion=micro/phase=plan/artifact=implementation → ui-enterprise-react + ui-interaction-components
+- HTML prototype 路由：surface=data/stack=react/motion=advanced/phase=review/artifact=prototype → ui-prototype-html（无 frontend-development/interaction-components/GSAP/ui-polish）
 - codebase-memory-mcp：<not enabled by default / project-local enabled with approval / blocked>
 
 ### 3. 风格预览与方向
@@ -60,7 +60,7 @@
 
 ### 7. 校验 (STATE=validation_done)
 - util-verify-agent-skills baseline/profiles → STATE=agent_ready_done
-- util-select-agent-profiles implementation/prototype → ui-enterprise-react / ui-prototype-html
+- util-select-agent-profiles implementation/prototype → ui-enterprise-react + ui-interaction-components / ui-prototype-html
 - util-verify-frontend-experience --contract → STATE=frontend_experience_contract_done
 - verify-style-previews.py → STATE=style_preview_done
 - verify-style-direction.py → STATE=style_direction_done

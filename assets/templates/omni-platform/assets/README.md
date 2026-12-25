@@ -127,8 +127,3 @@ front、mobile、server 的 UI 图与模块图是按需项。只有生成并在�
 - 各自 README 通过相对路径引用
 
 这样后续派生真实项目时，结构最稳，也最不容易出现重复文件和路径混乱。
-
-## 作者
-
-- 作者：`xyqierkang@gmail.com`
-- GitHub：[https://github.com/qierkang](https://github.com/qierkang)

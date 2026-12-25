@@ -30,6 +30,10 @@ class ScenarioScaffold(unittest.TestCase):
             self.assertIn("STATE=agent_ready_done", run("bash", project / "scripts/util-verify-agent-skills.sh"))
             command = ["bash", project / "scripts/util-select-agent-profiles.sh",
                        "--surface", "standard", "--stack", "react", "--motion", "none", "--phase", "build"]
+            interaction_output = run(*command).splitlines()
+            self.assertIn("PROFILE=ui-interaction-components", interaction_output)
+            self.assertIn("SKILL=frontend-interaction-components", interaction_output)
+            self.assertTrue((skills / "frontend-interaction-components" / "SKILL.md").is_file())
             for scenario, name in SCENARIOS.items():
                 with self.subTest(scenario=scenario):
                     self.assertTrue((skills / name / "SKILL.md").is_file())
@@ -40,5 +44,8 @@ class ScenarioScaffold(unittest.TestCase):
             for extra in ([], ["--artifact", "prototype"]):
                 out = run(*command, *extra).splitlines()
                 self.assertFalse(any("SKILL="+k in out for k in SCENARIOS.values()))
+            prototype_output = run(*command, "--artifact", "prototype").splitlines()
+            self.assertNotIn("PROFILE=ui-interaction-components", prototype_output)
+            self.assertNotIn("SKILL=frontend-interaction-components", prototype_output)
             with self.assertRaises(subprocess.CalledProcessError):
                 run(*command, "--scenario", "unknown")

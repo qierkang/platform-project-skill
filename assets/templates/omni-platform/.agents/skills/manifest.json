@@ -90,7 +90,8 @@
       "brand-landing",
       "interface-polish",
       "presentation",
-      "reference-rebuild"
+      "reference-rebuild",
+      "ui-interaction-components"
     ],
     "page_scenarios": [
       "brand-landing",
@@ -239,6 +240,14 @@
       "skills": [
         "frontend-code-review",
         "impeccable-ui-polish"
+      ],
+      "conflicts_with": []
+    },
+    "ui-interaction-components": {
+      "kind": "composable",
+      "description": "Implementation-time routing for React interaction components: toasts, command search, OTP, animated numbers, carousels, drag sorting, calendars, uploads, tables, select/radio and floating layers.",
+      "skills": [
+        "frontend-interaction-components"
       ],
       "conflicts_with": []
     },

@@ -77,7 +77,6 @@ root_required = [
     "## 致谢",
     "## Star History",
     "## 许可证",
-    "## 作者",
 ]
 for token in root_required:
     if token not in root_text:

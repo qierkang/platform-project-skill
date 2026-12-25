@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-08-11",
+  "updated_at": "2026-12-25",
   "policy": {
     "mode": "project-local-adapted-guidance",
     "automatic_install": false,
@@ -542,6 +542,186 @@
         "clone-website/upstream/GUIDE.md": "sha256:f5e326e2a51b5af7646ddd42f680797cc5ba7aaa6bdbb4e8b371ea3805287e4c",
         "clone-website/upstream/references/framer-and-motion.md": "sha256:8c84ee7a399d7751f995018a44305ca470cf915a50ba95a20efabbdd078f3e52",
         "clone-website/upstream/references/inspection-guide.md": "sha256:cc86abb90f420019e5e111bab162718cc9a04592c0044687432d3b6dce2e8d4e"
+      }
+    },
+    {
+      "id": "interaction-sonner",
+      "repository": "https://github.com/emilkowalski/sonner",
+      "commit": "0d32cb4cdab9bba16d373bd2b73450c1ae4a321b",
+      "license": "MIT",
+      "upstream_type": "react-component-library",
+      "local_skills": [
+        "frontend-interaction-components"
+      ],
+      "adaptations": [
+        "authored local guidance from public library documentation and package metadata; no upstream code or Skill text is copied",
+        "opt-in dependency only; install only when the approved task needs this capability",
+        "no installer, provider hook, global MCP, proxy, or automatic update"
+      ],
+      "local_checksums": {
+        "frontend-interaction-components": "sha256:5e13314050791c47e671470490ae55ee5ca5c391dcb94a05acc32b4575ed7010"
+      }
+    },
+    {
+      "id": "interaction-cmdk",
+      "repository": "https://github.com/dip/cmdk",
+      "commit": "dd2250ed608443e8f32bafc5fa2d1d07a3746aa3",
+      "license": "MIT",
+      "upstream_type": "react-component-library",
+      "local_skills": [
+        "frontend-interaction-components"
+      ],
+      "adaptations": [
+        "authored local guidance from public library documentation and package metadata; no upstream code or Skill text is copied",
+        "opt-in dependency only; install only when the approved task needs this capability",
+        "no installer, provider hook, global MCP, proxy, or automatic update"
+      ],
+      "local_checksums": {
+        "frontend-interaction-components": "sha256:5e13314050791c47e671470490ae55ee5ca5c391dcb94a05acc32b4575ed7010"
+      }
+    },
+    {
+      "id": "interaction-input-otp",
+      "repository": "https://github.com/guilhermerodz/input-otp",
+      "commit": "cf81845e59ff43c5885c66b4755085a36f071cc1",
+      "license": "MIT",
+      "upstream_type": "react-component-library",
+      "local_skills": [
+        "frontend-interaction-components"
+      ],
+      "adaptations": [
+        "authored local guidance from public library documentation and package metadata; no upstream code or Skill text is copied",
+        "opt-in dependency only; install only when the approved task needs this capability",
+        "no installer, provider hook, global MCP, proxy, or automatic update"
+      ],
+      "local_checksums": {
+        "frontend-interaction-components": "sha256:5e13314050791c47e671470490ae55ee5ca5c391dcb94a05acc32b4575ed7010"
+      }
+    },
+    {
+      "id": "interaction-number-flow",
+      "repository": "https://github.com/barvian/number-flow",
+      "commit": "c5906cf35c86583e756a6b91e043291c10b416e0",
+      "license": "MIT",
+      "upstream_type": "react-component-library",
+      "local_skills": [
+        "frontend-interaction-components"
+      ],
+      "adaptations": [
+        "authored local guidance from public library documentation and package metadata; no upstream code or Skill text is copied",
+        "opt-in dependency only; install only when the approved task needs this capability",
+        "no installer, provider hook, global MCP, proxy, or automatic update"
+      ],
+      "local_checksums": {
+        "frontend-interaction-components": "sha256:5e13314050791c47e671470490ae55ee5ca5c391dcb94a05acc32b4575ed7010"
+      }
+    },
+    {
+      "id": "interaction-embla-carousel",
+      "repository": "https://github.com/davidjerleke/embla-carousel",
+      "commit": "c543bb7d557d5b5ddc4d781e8d3f3d4785e602bd",
+      "license": "MIT",
+      "upstream_type": "react-component-library",
+      "local_skills": [
+        "frontend-interaction-components"
+      ],
+      "adaptations": [
+        "authored local guidance from public library documentation and package metadata; no upstream code or Skill text is copied",
+        "opt-in dependency only; install only when the approved task needs this capability",
+        "no installer, provider hook, global MCP, proxy, or automatic update"
+      ],
+      "local_checksums": {
+        "frontend-interaction-components": "sha256:5e13314050791c47e671470490ae55ee5ca5c391dcb94a05acc32b4575ed7010"
+      }
+    },
+    {
+      "id": "interaction-dnd-kit",
+      "repository": "https://github.com/clauderic/dnd-kit",
+      "commit": "5fb553acf8c1b76812db82f595290903ebd56508",
+      "license": "MIT",
+      "upstream_type": "react-component-library",
+      "local_skills": [
+        "frontend-interaction-components"
+      ],
+      "adaptations": [
+        "authored local guidance from public library documentation and package metadata; no upstream code or Skill text is copied",
+        "opt-in dependency only; install only when the approved task needs this capability",
+        "no installer, provider hook, global MCP, proxy, or automatic update"
+      ],
+      "local_checksums": {
+        "frontend-interaction-components": "sha256:5e13314050791c47e671470490ae55ee5ca5c391dcb94a05acc32b4575ed7010"
+      }
+    },
+    {
+      "id": "interaction-react-day-picker",
+      "repository": "https://github.com/gpbl/react-day-picker",
+      "commit": "a555a010b250f1f72a669e2553a863755c1626f8",
+      "license": "MIT",
+      "upstream_type": "react-component-library",
+      "local_skills": [
+        "frontend-interaction-components"
+      ],
+      "adaptations": [
+        "authored local guidance from public library documentation and package metadata; no upstream code or Skill text is copied",
+        "opt-in dependency only; install only when the approved task needs this capability",
+        "no installer, provider hook, global MCP, proxy, or automatic update"
+      ],
+      "local_checksums": {
+        "frontend-interaction-components": "sha256:5e13314050791c47e671470490ae55ee5ca5c391dcb94a05acc32b4575ed7010"
+      }
+    },
+    {
+      "id": "interaction-react-dropzone",
+      "repository": "https://github.com/react-dropzone/react-dropzone",
+      "commit": "bbc17647f06d61102584530ba21f66bd29c6f0e0",
+      "license": "MIT",
+      "upstream_type": "react-component-library",
+      "local_skills": [
+        "frontend-interaction-components"
+      ],
+      "adaptations": [
+        "authored local guidance from public library documentation and package metadata; no upstream code or Skill text is copied",
+        "opt-in dependency only; install only when the approved task needs this capability",
+        "no installer, provider hook, global MCP, proxy, or automatic update"
+      ],
+      "local_checksums": {
+        "frontend-interaction-components": "sha256:5e13314050791c47e671470490ae55ee5ca5c391dcb94a05acc32b4575ed7010"
+      }
+    },
+    {
+      "id": "interaction-tanstack-table",
+      "repository": "https://github.com/TanStack/table",
+      "commit": "1c9b27536fba1a39c809392a47a0554dbcabbf9e",
+      "license": "MIT",
+      "upstream_type": "react-component-library",
+      "local_skills": [
+        "frontend-interaction-components"
+      ],
+      "adaptations": [
+        "authored local guidance from public library documentation and package metadata; no upstream code or Skill text is copied",
+        "opt-in dependency only; install only when the approved task needs this capability",
+        "no installer, provider hook, global MCP, proxy, or automatic update"
+      ],
+      "local_checksums": {
+        "frontend-interaction-components": "sha256:5e13314050791c47e671470490ae55ee5ca5c391dcb94a05acc32b4575ed7010"
+      }
+    },
+    {
+      "id": "interaction-floating-ui",
+      "repository": "https://github.com/floating-ui/floating-ui",
+      "commit": "799dfa3c01a50f6e777ea5bf543e5d9865f4cc9c",
+      "license": "MIT",
+      "upstream_type": "react-component-library",
+      "local_skills": [
+        "frontend-interaction-components"
+      ],
+      "adaptations": [
+        "authored local guidance from public library documentation and package metadata; no upstream code or Skill text is copied",
+        "opt-in dependency only; install only when the approved task needs this capability",
+        "no installer, provider hook, global MCP, proxy, or automatic update"
+      ],
+      "local_checksums": {
+        "frontend-interaction-components": "sha256:5e13314050791c47e671470490ae55ee5ca5c391dcb94a05acc32b4575ed7010"
       }
     }
   ]
