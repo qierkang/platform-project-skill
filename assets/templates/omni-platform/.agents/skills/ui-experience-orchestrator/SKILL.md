@@ -1,6 +1,6 @@
 ---
 name: ui-experience-orchestrator
-description: Route UI work to the correct HTML prototype, production implementation, data-experience, interaction-component, motion, and polish skills. Use before designing or implementing a page, interaction, dashboard, mobile surface, design system, or visual redesign so only compatible Profiles guide the work.
+description: Use before UI design or redesign of pages, dashboards, mobile surfaces and design systems. Route HTML prototype, production implementation, data, interaction, motion and polish Profiles. Covers menu navigation, Sliding Active Indicator, AI Blueprint Reveal and Agent Build cursor animation. 菜单、标签、滑动选中、蓝图渐进显现、多鼠标构建。
 ---
 
 # UI Experience Orchestrator
@@ -30,6 +30,7 @@ Run scripts/util-select-agent-profiles.sh with all five facts when available. In
 
 ## Experience Contract
 
+- For single-select menus, sidebars or tabs, read [motion patterns](references/motion-patterns.md) and prefer a Sliding Active Indicator. For explicitly designated progressive reveals, use AI Blueprint Reveal, optionally with Agent Build cursors. Never infer a full-page animation from the dashboard type alone.
 - Prioritize task completion, hierarchy, feedback, and recovery over decoration.
 - Treat loading, empty, error, success, disabled, permission, and stale-data states as behavior.
 - Use image_gen when the requested deliverable is a design image.

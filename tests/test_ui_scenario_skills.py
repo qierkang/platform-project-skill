@@ -34,6 +34,25 @@ class ScenarioScaffold(unittest.TestCase):
             self.assertIn("PROFILE=ui-interaction-components", interaction_output)
             self.assertIn("SKILL=frontend-interaction-components", interaction_output)
             self.assertTrue((skills / "frontend-interaction-components" / "SKILL.md").is_file())
+            orchestrator = skills / "ui-experience-orchestrator"
+            guide = orchestrator / "references/motion-patterns.md"
+            self.assertIn("references/motion-patterns.md", (orchestrator / "SKILL.md").read_text())
+            source = ROOT / "assets/templates/omni-platform" / guide.relative_to(project)
+            self.assertEqual(guide.read_bytes(), source.read_bytes())
+            for name in ("Sliding Active Indicator", "AI Blueprint Reveal", "Agent Build"):
+                self.assertIn(name, guide.read_text())
+            for surface, motion, artifact, expected in (
+                ("admin", "micro", "implementation", False),
+                ("data", "rich", "implementation", True),
+                ("data", "none", "implementation", False),
+                ("brand", "rich", "prototype", False),
+            ):
+                with self.subTest(surface=surface, motion=motion, artifact=artifact):
+                    selected = run("bash", project / "scripts/util-select-agent-profiles.sh",
+                                   "--surface", surface, "--stack", "react", "--motion", motion,
+                                   "--phase", "build", "--artifact", artifact).splitlines()
+                    self.assertIn("SKILL=ui-experience-orchestrator", selected)
+                    self.assertEqual("PROFILE=motion-gsap" in selected, expected)
             for scenario, name in SCENARIOS.items():
                 with self.subTest(scenario=scenario):
                     self.assertTrue((skills / name / "SKILL.md").is_file())

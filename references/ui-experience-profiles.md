@@ -37,6 +37,10 @@ Run the generated project selector with all five facts. `artifact` defaults to `
 
 None and micro motion use CSS or native behavior first. UI polish is never an initial design source.
 
+## 菜单与指定页面动效
+
+设计单选导航、标签切换或指定页面的渐进构建时，读取项目内 `.agents/skills/ui-experience-orchestrator/references/motion-patterns.md`（[母版原文](../assets/templates/omni-platform/.agents/skills/ui-experience-orchestrator/references/motion-patterns.md)）。单选切换优先用 Sliding Active Indicator；AI Blueprint Reveal 按页面指定，Agent Build 是可选的多鼠标协作表现，不是实际代理。将适用页面、触发和跳过条件写入项目设计规范。不要因初始化或补齐指南而自动改写已有 UI。
+
 `ui-prototype-html` uses the reviewed Baoyu Design adaptation and writes only to `docs/架构与设计/原型/`. It may inspect the real project design system, but it must not change production source, dependencies, or build tools. Once the user approves a prototype, switch to `artifact=implementation` for real application work.
 
 `ui-interaction-components` is always added for `artifact=implementation` and never for the isolated prototype route. It selects the `frontend-interaction-components` Skill: reuse the existing design system or native controls first, then opt in only to the listed component library the task actually needs (toast, command menu, OTP, animated number, carousel, drag sort, calendar, upload, table, anchored floating layer). It is guidance only and must not install dependencies, scaffold package changes, or alter the existing component system by itself.

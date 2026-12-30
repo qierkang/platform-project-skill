@@ -16,6 +16,7 @@ metadata:
 | Copied public repository | `references/workflow-open-source-fork.md` |
 | README, assets, or graphify only | `references/INDEX.md` |
 | Project principles, requirements, or complex feature delivery | `references/spec-kit-rules.md` |
+| Menu selection transitions, AI Blueprint Reveal or Agent Build on designated pages | `references/ui-experience-profiles.md` → project-local motion patterns |
 
 When a path is provided, run `scripts/inspect-project.sh <path>` before choosing a route.
 
